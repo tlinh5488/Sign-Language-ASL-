@@ -1,0 +1,21 @@
+﻿true_id,pred_id,true_label,pred_label,count,rate_of_true_class
+1,5,chị,cô,3,0.25
+73,4,đẹp (vật),mẹ,3,0.375
+0,3,anh,bố,2,0.167
+0,52,anh,thích,2,0.167
+3,0,bố,anh,2,0.2
+5,1,cô,chị,2,0.167
+14,76,ngày,đắt,2,0.154
+15,16,mùa xuân,mùa hè,2,0.2
+16,50,mùa hè,nghe,2,0.118
+30,52,muốn,thích,2,0.154
+62,52,mệt,thích,2,0.25
+74,13,mới,bây giờ,2,0.25
+0,26,anh,xin lỗi,1,0.083
+1,0,chị,anh,1,0.083
+1,50,chị,nghe,1,0.083
+2,78,em,gần,1,0.083
+5,50,cô,nghe,1,0.083
+5,52,cô,thích,1,0.083
+6,2,cậu,em,1,0.091
+6,49,cậu,nghỉ ngơi,1,0.091

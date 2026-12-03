@@ -1,0 +1,2 @@
+- 2026-12-03T20:05:33 | bigru_l2_seed2024 | test | acc=0.8961 macro-F1=0.901 | artifacts\compare_80\bigru_l2_seed2024\best_model.pt
+- 2026-12-03T20:05:39 | bilstm_l2_seed2024_ban_giao | test | acc=0.8803 macro-F1=0.8844 | artifacts\final\best_model.pt
