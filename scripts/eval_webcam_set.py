@@ -14,7 +14,9 @@ Ví dụ:
     python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded --out outputs/webcam_eval
     python scripts/eval_webcam_set.py --from-split test --limit 160 --out outputs/check_test
 
-Kết quả trong ``--out``: predictions.csv (từng video), per_class.csv, per_signer.csv, summary.json.
+Kết quả trong ``--out``: predictions.csv (từng video), per_class.csv, per_signer.csv, summary.json,
+report.md. Nếu có kết quả test của cùng mô hình (``--compare-test``, mặc định docs/test_eval/<mô hình bàn
+giao>), per_class.csv và report.md so sánh từng từ với tập test để đo LỆCH MIỀN studio -> webcam.
 """
 
 from __future__ import annotations
@@ -86,6 +88,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--top-k", type=int, default=3)
     ap.add_argument("--out", default="outputs/webcam_eval")
+    ap.add_argument("--compare-test", default="auto",
+                    help="Thư mục kết quả scripts/evaluate.py của cùng mô hình ('auto' = theo model_card, 'none' = bỏ qua)")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -146,9 +150,87 @@ def main(argv: list[str] | None = None) -> int:
         "weakest_classes": per_class.head(10)["accuracy"].to_dict(),
         "per_signer": per_signer["accuracy"].to_dict(),
     }
+    test_dir = resolve_test_dir(args.compare_test, model_path)
+    if test_dir is not None:
+        per_class, gap = compare_with_test(df, per_class, test_dir, args.top_k)
+        per_class.to_csv(out / "per_class.csv", encoding="utf-8-sig")
+        summary["domain_gap"] = gap
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_report(out / "report.md", summary, per_class, per_signer, args)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
+
+
+def resolve_test_dir(opt: str, model_path: Path) -> Path | None:
+    """Thư mục kết quả test (scripts/evaluate.py) của đúng mô hình đang đánh giá."""
+    if opt == "none":
+        return None
+    if opt != "auto":
+        d = Path(opt) if Path(opt).is_absolute() else REPO_ROOT / opt
+        return d if (d / "predictions.csv").exists() else None
+    card = model_path.parent / "model_card.json"
+    if not card.exists():
+        return None
+    run = Path(json.loads(card.read_text(encoding="utf-8")).get("source_run", "")).name
+    d = REPO_ROOT / "docs" / "test_eval" / run
+    return d if run and (d / "predictions.csv").exists() else None
+
+
+def compare_with_test(df: pd.DataFrame, per_class: pd.DataFrame, test_dir: Path, top_k: int
+                      ) -> tuple[pd.DataFrame, dict]:
+    """Ghép accuracy test (video studio) của cùng các từ để đo lệch miền."""
+    t = pd.read_csv(test_dir / "predictions.csv", encoding="utf-8-sig")
+    t["in_top3"] = [str(l) in [x.rsplit(":", 1)[0] for x in str(s).split(" | ")] for l, s in zip(t["label"], t["top3"])]
+    tc = t.groupby("label").agg(test_n=("correct", "size"), test_accuracy=("correct", "mean"),
+                                test_top3=("in_top3", "mean"))
+    pc = per_class.join(tc, how="left")
+    pc["gap"] = pc["accuracy"] - pc["test_accuracy"]
+    pc = pc.round(3)
+    same = t[t["label"].isin(df["label"].unique())]
+    web_acc = float(df["correct"].mean())
+    test_acc = float(same["correct"].mean()) if len(same) else float("nan")
+    gap_pts = round((web_acc - test_acc) * 100, 1)
+    if gap_pts >= -10:
+        verdict = "Lệch miền nhỏ (≤ 10 điểm %): dùng được ngay."
+    elif gap_pts >= -20:
+        verdict = "Lệch miền vừa (10–20 điểm %): bỏ các từ yếu khỏi câu trình bày; cân nhắc Bước 13 (cắt khung quanh người)."
+    else:
+        verdict = "Lệch miền lớn (> 20 điểm %): làm Bước 13 (cắt khung) và/hoặc Bước 14 (fine-tune với video tự quay)."
+    gap = {"test_eval": str(test_dir.relative_to(REPO_ROOT)).replace("\\", "/") if test_dir.is_relative_to(REPO_ROOT) else str(test_dir),
+           "webcam_accuracy": round(web_acc, 4),
+           "test_accuracy_same_words": round(test_acc, 4), "test_n_same_words": int(len(same)),
+           "gap_points": gap_pts, "verdict": verdict}
+    if top_k == 3:
+        gap["webcam_top3"] = round(float(df["in_top3"].mean()), 4)
+        gap["test_top3_same_words"] = round(float(same["in_top3"].mean()), 4) if len(same) else None
+    return pc, gap
+
+
+def write_report(path: Path, summary: dict, per_class: pd.DataFrame, per_signer: pd.DataFrame,
+                 args: argparse.Namespace) -> None:
+    k = args.top_k
+    lines = [f"# Kết quả trên bộ video tự quay ({summary['n_videos']} video)", "",
+             f"- Mô hình: `{summary['model']}`",
+             f"- Accuracy: **{summary['accuracy']:.3f}**, top-{k}: {summary[f'top{k}_accuracy']:.3f}",
+             f"- Tỉ lệ frame thấy tay trung bình: {summary['mean_hand_ratio']:.2f} (thấp -> kiểm tra ánh sáng/khung hình)", ""]
+    g = summary.get("domain_gap")
+    if g:
+        lines += ["## Lệch miền so với tập test (cùng các từ, video studio)", "",
+                  f"- Webcam: {g['webcam_accuracy']:.3f} — Test: {g['test_accuracy_same_words']:.3f} "
+                  f"({g['test_n_same_words']} mẫu) — chênh **{g['gap_points']:+.1f} điểm %**",
+                  f"- Đánh giá: {g['verdict']}", ""]
+    lines += ["## Theo người ký", "", "| Người ký | Số video | Accuracy | Top-k |", "|---|---:|---:|---:|"]
+    lines += [f"| {s} | {int(r.n)} | {r.accuracy:.3f} | {r.topk:.3f} |" for s, r in per_signer.iterrows()]
+    has_test = "test_accuracy" in per_class.columns
+    lines += ["", "## Theo từ (yếu nhất trước)", "",
+              "| Từ | Số video | Accuracy | Top-k | Tay thấy | " + ("Test acc | Chênh |" if has_test else ""),
+              "|---|---:|---:|---:|---:|" + ("---:|---:|" if has_test else "")]
+    for lab, r in per_class.iterrows():
+        row = f"| {lab} | {int(r.n)} | {r.accuracy:.2f} | {r.topk:.2f} | {r.hand_ratio:.2f} | "
+        if has_test:
+            row += f"{r.test_accuracy:.2f} | {r.gap:+.2f} |" if pd.notna(r.test_accuracy) else "— | — |"
+        lines.append(row)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

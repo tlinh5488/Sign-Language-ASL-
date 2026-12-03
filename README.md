@@ -277,7 +277,7 @@ Hướng dẫn đầy đủ (lệnh chạy, quay video tự kiểm tra, danh sá
 - `src/inference/predictor.py` (`VSLRealtimePredictor`): dùng chung chuẩn hóa và xử lý cửa sổ với Phần 2, lấy tên lớp từ `model_card.json` và báo lỗi nếu số lớp của mô hình không khớp nhãn.
 - Chốt từ theo từng ký hiệu trọn vẹn (hạ tay xuống thì chốt), giống cách tạo mẫu huấn luyện. Kiểm tra trên video ghép câu của 4 người ở tập test: 17/20 câu đúng hoàn toàn.
 - Chỉ chạy trực tiếp bằng webcam: xem lệnh trong hướng dẫn trên.
-- Đo độ chính xác trên video tự quay: `python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded`.
+- Bộ kiểm tra webcam tự quay: mỗi người chạy `python scripts/record_webcam_set.py --signer <mã>` (14 từ × 3 lần, cấu hình ở `configs/webcam_test_set.yaml`), rồi `python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded` để đo accuracy theo từ/người và mức lệch miền so với tập test. Video tự quay không nằm trong git, cần sao lưu lên Drive.
 
 ---
 

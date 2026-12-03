@@ -33,27 +33,47 @@ Tham số chỉnh khi chạy (trong config dùng dấu gạch dưới, vd. `end_
 
 Tham khảo ngưỡng (đo trên 760 mẫu test, chưa qua EMA): mẫu đúng có xác suất trung vị 0.96, mẫu sai 0.66. Giữ dự đoán ≥ 0.65 thì giữ lại 90% mẫu với độ chính xác 93%; ≥ 0.8 giữ 86% mẫu với độ chính xác 95%.
 
-## 2. Đo độ chính xác trên video tự quay (bắt buộc trước buổi trình bày)
+## 2. Bộ kiểm tra webcam tự quay (bắt buộc trước buổi trình bày)
 
-Dữ liệu huấn luyện là video studio 224×224 cắt sát người, nên webcam laptop có thể kém hơn số liệu trên. Cần quay và đo lại:
+Dữ liệu huấn luyện là video studio 224×224 cắt sát người, nên webcam laptop có thể kém hơn số liệu trên. Mỗi thành viên (3–4 người) tự quay các từ sẽ dùng khi trình bày, **trên đúng laptop/webcam và trong phòng giống lúc trình bày**, rồi đo lệch miền.
+
+**Bước 2.1 — Quay (mỗi người khoảng 8–10 phút).** Danh sách từ, số lần quay (3), độ dài clip (2,5 s) nằm trong `configs/webcam_test_set.yaml`.
 
 ```powershell
-# Quay 5 lần cho mỗi từ (lặp lại với từng class-id cần dùng)
-python -m src.data.collect_videos --signer-id signer_linh --class-id 9 --num-takes 5 --duration 2.5 --fps 30
+python scripts/record_webcam_set.py --signer signer_hieu --dry-run   # xem còn phải quay những từ nào
+python scripts/record_webcam_set.py --signer signer_hieu             # quay lần lượt 14 từ x 3 lần
+```
 
-# Đo trên toàn bộ video đã quay (data/raw/self_recorded/<slug>/<signer>_<slug>_<time>.mp4)
+- Mã người ký viết không dấu, mỗi người một mã (`signer_hieu`, `signer_linh`, `signer_thien`, `signer_quy`).
+- Mỗi lần quay: SPACE/Enter để đếm ngược → **bắt đầu ở tư thế tay hạ**, ký một lần, **hạ tay về** trước khi hết 2,5 s → xem lại: `s`/Enter lưu, `r` quay lại, `q` thoát.
+- Bị ngắt giữa chừng thì chạy lại đúng lệnh cũ; từ nào đủ 3 lần sẽ được bỏ qua.
+- Video lưu ở `data/raw/self_recorded/<từ>/<người>_<từ>_<thời gian>.mp4`. **Thư mục này không nằm trong git: nén lại và tải lên Google Drive của nhóm** sau mỗi buổi quay.
+
+**Bước 2.2 — Đo.**
+
+```powershell
 python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded --out outputs/webcam_eval
 ```
 
-Kết quả ở `outputs/webcam_eval/`: `predictions.csv` (từng video, top-3), `per_class.csv`, `per_signer.csv`, `summary.json`. Từ nào accuracy thấp thì bỏ khỏi câu trình bày hoặc quay lại với tư thế khác.
+Mở `outputs/webcam_eval/report.md`:
 
-Kiểm tra lại script trên chính video gốc tập test (phải gần với số liệu của Phần 3):
+- **Lệch miền**: accuracy trên video tự quay so với accuracy trên tập test **của cùng các từ** (tự lấy từ `docs/test_eval/<mô hình bàn giao>`). Với 14 từ trong danh sách, mô hình đạt 0,98 trên tập test.
+
+  | Chênh lệch | Ý nghĩa | Việc cần làm |
+  |---|---|---|
+  | ≤ 10 điểm % | Lệch miền nhỏ | Dùng được ngay |
+  | 10–20 điểm % | Lệch miền vừa | Bỏ các từ yếu khỏi câu trình bày; cân nhắc Bước 13 (cắt khung quanh người) |
+  | > 20 điểm % | Lệch miền lớn | Làm Bước 13 và/hoặc Bước 14 (fine-tune với video tự quay) |
+
+- **Theo người ký**: nếu chỉ một người thấp, thường do cách ký hoặc khung hình của người đó; xem lại video của họ.
+- **Theo từ**: cột "Tay thấy" thấp (< 0,8) nghĩa là MediaPipe hay mất tay (thiếu sáng, tay ra khỏi khung, tay áo che); sửa môi trường trước khi kết luận mô hình kém.
+- Chi tiết từng video (top-3, độ tin cậy) ở `predictions.csv`.
+
+Kiểm tra nhanh script trên video gốc tập test (kết quả phải gần số liệu của Phần 3):
 
 ```powershell
 python scripts/eval_webcam_set.py --from-split test --limit 160 --out outputs/check_test
 ```
-
-Lưu ý: `data/raw/self_recorded/` không nằm trong git (đã bỏ `*.mp4`), cần tự sao lưu.
 
 ## 3. Câu gợi ý cho buổi trình bày
 
