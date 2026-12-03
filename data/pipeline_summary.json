@@ -2,7 +2,7 @@
   "mode": "production_kaggle_only",
   "kaggle_only": true,
   "quality_report": {
-    "generated_at": "2026-11-24T08:57:17.922949+00:00",
+    "generated_at": "2026-12-02T00:45:33.905488+00:00",
     "mode": "kaggle_only",
     "kaggle_sources_supported": [
       "kaggle_vsl",
@@ -12,166 +12,316 @@
       "kaggle_vsl",
       "kaggle_vsl_v2"
     ],
-    "total_samples": 2020,
-    "valid_samples": 2020,
+    "total_samples": 5090,
+    "valid_samples": 5090,
     "invalid_samples": 0,
     "duplicates_removed": 0,
-    "num_classes": 30,
+    "num_classes": 80,
     "num_signers": 31,
     "counts_per_class": {
+      "anh": 84,
+      "buổi chiều": 58,
       "buổi sáng": 60,
       "buổi trưa": 60,
       "buổi tối": 58,
+      "báo cáo": 65,
+      "bây giờ": 74,
+      "bố": 74,
+      "cao (người)": 56,
+      "cao (đồ vật)": 57,
+      "chăm chỉ": 56,
+      "chạy": 59,
+      "chậm chạp": 65,
       "chị": 84,
-      "con chó": 67,
-      "con mèo": 60,
+      "có": 58,
+      "cô": 77,
+      "công ty": 61,
       "công viên": 67,
-      "dỗi": 64,
+      "cũ": 56,
+      "cười": 56,
+      "cảm thấy": 59,
+      "cảm ơn": 57,
+      "cần": 58,
+      "cậu": 69,
+      "dài": 72,
+      "dũng cảm": 59,
+      "dụng cụ học tập": 58,
+      "dừng lại": 59,
+      "em": 84,
       "giúp đỡ": 69,
-      "gạo": 60,
-      "hứa": 60,
-      "không cho": 64,
+      "giỏi": 57,
+      "giới thiệu": 58,
+      "gần": 60,
+      "học": 56,
+      "học sinh": 54,
+      "không cần": 59,
       "không nên": 68,
       "không quen": 61,
-      "kẹo": 65,
+      "khỏe": 56,
+      "laptop": 62,
+      "làm bài tập": 64,
+      "làm việc": 80,
+      "lười biếng": 66,
       "muốn": 81,
       "mùa hè": 96,
+      "mùa thu": 71,
+      "mùa xuân": 64,
+      "mùa đông": 73,
+      "mũ bảo hiểm": 60,
+      "mạnh": 57,
+      "mẹ": 57,
+      "mệt": 56,
       "mới": 60,
-      "phở": 60,
-      "quả dừa": 60,
-      "sữa": 62,
-      "thông minh": 64,
-      "thơm": 85,
-      "tiếp tục": 74,
-      "trứng": 66,
+      "nghe": 77,
+      "nghỉ ngơi": 58,
+      "ngày": 89,
+      "nhà": 62,
+      "nhà trọ": 64,
+      "nhầm lẫn": 57,
+      "nói": 57,
+      "nước": 58,
+      "sinh viên": 54,
+      "sách": 62,
+      "thay đổi": 58,
+      "thích": 77,
+      "trường đại học": 68,
+      "trễ": 60,
+      "tìm": 57,
       "từ chối": 74,
-      "xem": 73,
-      "yếu": 59,
-      "ông ngoại": 69,
-      "ông nội": 70
+      "uống": 56,
+      "viết": 54,
+      "xin lỗi": 61,
+      "ăn": 57,
+      "đau": 72,
+      "đi": 57,
+      "đắt": 58,
+      "đẹp (người)": 63,
+      "đẹp (vật)": 62,
+      "đọc": 57,
+      "đồng ý": 56
     },
     "counts_per_signer": {
-      "qipedc_signer_01": 32,
-      "qipedc_signer_02": 16,
-      "qipedc_signer_03": 33,
-      "qipedc_signer_04": 5,
-      "qipedc_signer_05": 4,
-      "vsl2_signer_001": 67,
-      "vsl2_signer_002": 63,
-      "vsl2_signer_003": 61,
-      "vsl2_signer_004": 68,
-      "vsl2_signer_006": 68,
-      "vsl2_signer_007": 61,
-      "vsl2_signer_008": 60,
-      "vsl2_signer_009": 81,
-      "vsl2_signer_010": 73,
-      "vsl2_signer_011": 73,
-      "vsl2_signer_012": 71,
-      "vsl2_signer_013": 62,
-      "vsl2_signer_014": 75,
-      "vsl2_signer_015": 87,
-      "vsl2_signer_016": 66,
-      "vsl2_signer_018": 63,
-      "vsl2_signer_019": 62,
-      "vsl2_signer_020": 84,
-      "vsl2_signer_021": 63,
-      "vsl2_signer_022": 66,
-      "vsl2_signer_023": 67,
-      "vsl2_signer_024": 138,
-      "vsl2_signer_025": 80,
-      "vsl2_signer_026": 156,
-      "vsl2_signer_027": 60,
-      "vsl2_signer_028": 55
+      "qipedc_signer_01": 18,
+      "qipedc_signer_02": 15,
+      "qipedc_signer_03": 23,
+      "qipedc_signer_04": 2,
+      "qipedc_signer_05": 3,
+      "vsl2_signer_001": 173,
+      "vsl2_signer_002": 169,
+      "vsl2_signer_003": 166,
+      "vsl2_signer_004": 170,
+      "vsl2_signer_006": 168,
+      "vsl2_signer_007": 163,
+      "vsl2_signer_008": 165,
+      "vsl2_signer_009": 212,
+      "vsl2_signer_010": 187,
+      "vsl2_signer_011": 199,
+      "vsl2_signer_012": 174,
+      "vsl2_signer_013": 165,
+      "vsl2_signer_014": 199,
+      "vsl2_signer_015": 244,
+      "vsl2_signer_016": 175,
+      "vsl2_signer_018": 163,
+      "vsl2_signer_019": 162,
+      "vsl2_signer_020": 211,
+      "vsl2_signer_021": 165,
+      "vsl2_signer_022": 172,
+      "vsl2_signer_023": 174,
+      "vsl2_signer_024": 354,
+      "vsl2_signer_025": 208,
+      "vsl2_signer_026": 380,
+      "vsl2_signer_027": 160,
+      "vsl2_signer_028": 151
     },
     "counts_per_source": {
-      "kaggle_vsl": 90,
-      "kaggle_vsl_v2": 1930
+      "kaggle_vsl": 61,
+      "kaggle_vsl_v2": 5029
     },
     "signers_per_class": {
+      "anh": 26,
+      "buổi chiều": 27,
       "buổi sáng": 28,
       "buổi trưa": 28,
       "buổi tối": 28,
+      "báo cáo": 27,
+      "bây giờ": 26,
+      "bố": 27,
+      "cao (người)": 27,
+      "cao (đồ vật)": 26,
+      "chăm chỉ": 26,
+      "chạy": 27,
+      "chậm chạp": 27,
       "chị": 28,
-      "con chó": 28,
-      "con mèo": 28,
+      "có": 26,
+      "cô": 26,
+      "công ty": 26,
       "công viên": 28,
-      "dỗi": 27,
+      "cũ": 26,
+      "cười": 26,
+      "cảm thấy": 26,
+      "cảm ơn": 26,
+      "cần": 26,
+      "cậu": 26,
+      "dài": 27,
+      "dũng cảm": 27,
+      "dụng cụ học tập": 26,
+      "dừng lại": 27,
+      "em": 26,
       "giúp đỡ": 28,
-      "gạo": 28,
-      "hứa": 27,
-      "không cho": 27,
+      "giỏi": 27,
+      "giới thiệu": 27,
+      "gần": 26,
+      "học": 26,
+      "học sinh": 26,
+      "không cần": 27,
       "không nên": 27,
       "không quen": 27,
-      "kẹo": 28,
+      "khỏe": 26,
+      "laptop": 26,
+      "làm bài tập": 27,
+      "làm việc": 27,
+      "lười biếng": 26,
       "muốn": 28,
       "mùa hè": 29,
+      "mùa thu": 27,
+      "mùa xuân": 28,
+      "mùa đông": 27,
+      "mũ bảo hiểm": 26,
+      "mạnh": 26,
+      "mẹ": 26,
+      "mệt": 26,
       "mới": 28,
-      "phở": 28,
-      "quả dừa": 28,
-      "sữa": 28,
-      "thông minh": 28,
-      "thơm": 28,
-      "tiếp tục": 28,
-      "trứng": 29,
+      "nghe": 27,
+      "nghỉ ngơi": 27,
+      "ngày": 25,
+      "nhà": 26,
+      "nhà trọ": 26,
+      "nhầm lẫn": 26,
+      "nói": 26,
+      "nước": 26,
+      "sinh viên": 26,
+      "sách": 27,
+      "thay đổi": 26,
+      "thích": 26,
+      "trường đại học": 26,
+      "trễ": 26,
+      "tìm": 26,
       "từ chối": 27,
-      "xem": 27,
-      "yếu": 28,
-      "ông ngoại": 28,
-      "ông nội": 29
+      "uống": 26,
+      "viết": 26,
+      "xin lỗi": 27,
+      "ăn": 26,
+      "đau": 26,
+      "đi": 27,
+      "đắt": 26,
+      "đẹp (người)": 26,
+      "đẹp (vật)": 26,
+      "đọc": 26,
+      "đồng ý": 26
     },
     "classes_with_3plus_signers": [
+      "anh",
+      "buổi chiều",
       "buổi sáng",
       "buổi trưa",
       "buổi tối",
+      "báo cáo",
+      "bây giờ",
+      "bố",
+      "cao (người)",
+      "cao (đồ vật)",
+      "chăm chỉ",
+      "chạy",
+      "chậm chạp",
       "chị",
-      "con chó",
-      "con mèo",
+      "có",
+      "cô",
+      "công ty",
       "công viên",
-      "dỗi",
+      "cũ",
+      "cười",
+      "cảm thấy",
+      "cảm ơn",
+      "cần",
+      "cậu",
+      "dài",
+      "dũng cảm",
+      "dụng cụ học tập",
+      "dừng lại",
+      "em",
       "giúp đỡ",
-      "gạo",
-      "hứa",
-      "không cho",
+      "giỏi",
+      "giới thiệu",
+      "gần",
+      "học",
+      "học sinh",
+      "không cần",
       "không nên",
       "không quen",
-      "kẹo",
+      "khỏe",
+      "laptop",
+      "làm bài tập",
+      "làm việc",
+      "lười biếng",
       "muốn",
       "mùa hè",
+      "mùa thu",
+      "mùa xuân",
+      "mùa đông",
+      "mũ bảo hiểm",
+      "mạnh",
+      "mẹ",
+      "mệt",
       "mới",
-      "phở",
-      "quả dừa",
-      "sữa",
-      "thông minh",
-      "thơm",
-      "tiếp tục",
-      "trứng",
+      "nghe",
+      "nghỉ ngơi",
+      "ngày",
+      "nhà",
+      "nhà trọ",
+      "nhầm lẫn",
+      "nói",
+      "nước",
+      "sinh viên",
+      "sách",
+      "thay đổi",
+      "thích",
+      "trường đại học",
+      "trễ",
+      "tìm",
       "từ chối",
-      "xem",
-      "yếu",
-      "ông ngoại",
-      "ông nội"
+      "uống",
+      "viết",
+      "xin lỗi",
+      "ăn",
+      "đau",
+      "đi",
+      "đắt",
+      "đẹp (người)",
+      "đẹp (vật)",
+      "đọc",
+      "đồng ý"
     ],
-    "num_classes_with_3plus_signers": 30,
+    "num_classes_with_3plus_signers": 80,
     "invalid_videos": [],
     "missing_signer_count": 0,
     "missing_label_count": 0,
     "duration_stats": {
-      "min": 1.2,
-      "max": 7.3407,
-      "mean": 2.5598,
-      "median": 2.52,
-      "std": 0.4437,
-      "p10": 2.12,
-      "p90": 3.04
+      "min": 1.4,
+      "max": 10.8775,
+      "mean": 2.4764,
+      "median": 2.4,
+      "std": 0.4311,
+      "p10": 2.04,
+      "p90": 3.0
     },
     "fps_stats": {
       "min": 23.98,
       "max": 29.97,
-      "mean": 25.22
+      "mean": 25.06
     },
     "resolution_counts": {
-      "224x224": 1930,
-      "1280x720": 90
+      "224x224": 5029,
+      "1280x720": 61
     },
     "class_imbalance_warnings": [],
     "is_ready_for_split": true,
@@ -182,171 +332,34 @@
     "kaggle_only": true,
     "effective_min_samples": 3,
     "effective_min_signers": 3,
-    "input_samples": 2020,
-    "output_samples": 2020,
+    "input_samples": 5090,
+    "output_samples": 5090,
     "dropped_non_kaggle_samples": 0,
     "dropped_invalid_samples": 0,
     "dropped_out_of_scope_samples": 0,
-    "num_classes_configured": 30,
-    "num_classes_present": 30,
+    "num_classes_configured": 80,
+    "num_classes_present": 80,
     "missing_classes": [],
     "num_unique_signers": 31,
     "classes": [
       {
         "class_id": 0,
-        "label": "giúp đỡ",
-        "slug": "giup_do",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 66,
-        "action_description": "Bàn tay không thuận mở ngửa trước ngực làm đế đỡ, tay thuận nắm hờ đặt lên trên (hoặc đỡ dưới cổ tay) rồi cùng nâng nhẹ lên phía trước theo động tác nâng đỡ."
+        "label": "anh",
+        "slug": "anh",
+        "category": "people_family",
+        "grammar_role": "person",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 84,
+        "action_description": "Tay thuận đặt ngang tầm thái dương/vai làm dấu nam giới bậc anh rồi đưa nhẹ ra trước ngực."
       },
       {
         "class_id": 1,
-        "label": "muốn",
-        "slug": "muon",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 78,
-        "action_description": "Hai bàn tay mở ngửa, các ngón hơi khum cong đặt trước ngực rồi kéo nhẹ về phía thân người (hoặc vuốt nhẹ ngực theo biến thể QIPEDC vùng B/T/N) biểu thị mong muốn."
-      },
-      {
-        "class_id": 2,
-        "label": "tiếp tục",
-        "slug": "tiep_tuc",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 71,
-        "action_description": "Hai bàn tay đặt trước ngực (hai ngón cái/ngón trỏ nối tiếp hoặc lòng bàn tay nối nhau) cùng đẩy thẳng đều về phía trước 1–2 nhịp biểu thị sự tiếp diễn liên tục."
-      },
-      {
-        "class_id": 3,
-        "label": "từ chối",
-        "slug": "tu_choi",
-        "category": "communication",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 71,
-        "action_description": "Bàn tay thuận mở thẳng (hoặc hai tay) đặt trước ngực, lòng bàn tay hướng ra ngoài rồi đẩy gạt dứt khoát sang bên kết hợp lắc đầu nhẹ biểu thị sự từ chối."
-      },
-      {
-        "class_id": 4,
-        "label": "hứa",
-        "slug": "hua",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57,
-        "action_description": "Ngón trỏ tay thuận chạm nhẹ gần môi/cằm rồi hạ xuống đặt bàn tay thuận áp lên lòng hoặc mu bàn tay không thuận trước ngực (hoặc móc ngón út cam kết theo vùng B/T/N)."
-      },
-      {
-        "class_id": 5,
-        "label": "không nên",
-        "slug": "khong_nen",
-        "category": "communication",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 65,
-        "action_description": "Thực hiện ký hiệu 'không' (lắc nhẹ ngón trỏ hoặc xua bàn tay trước ngực) kết hợp động tác khuyên ngăn dứt khoát cùng biểu cảm lắc đầu nhẹ."
-      },
-      {
-        "class_id": 6,
-        "label": "không cho",
-        "slug": "khong_cho",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 61,
-        "action_description": "Tay thực hiện ký hiệu phủ định 'không' trước ngực nối tiếp động tác thu tay về/gạt ngang thay vì đưa ra trước (phủ định hành động 'cho') kèm lắc đầu nhẹ."
-      },
-      {
-        "class_id": 7,
-        "label": "không quen",
-        "slug": "khong_quen",
-        "category": "communication",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 58,
-        "action_description": "Thực hiện ký hiệu 'quen' (đưa tay gần thái dương/ngực) rồi chuyển ngay sang động tác phủ định 'không' (lắc cổ tay/xua tay ra ngoài) kèm biểu cảm lạ lẫm."
-      },
-      {
-        "class_id": 8,
-        "label": "xem",
-        "slug": "xem",
-        "category": "actions",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 70,
-        "action_description": "Tay thuận duỗi ngón trỏ và ngón giữa tạo chữ V đặt gần đuôi mắt, đầu ngón tay hướng thẳng ra phía trước rồi đẩy nhẹ theo hướng nhìn."
-      },
-      {
-        "class_id": 9,
-        "label": "dỗi",
-        "slug": "doi",
-        "category": "emotions",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 61,
-        "action_description": "Bàn tay thuận đặt gần má/miệng hoặc khoanh/hất nhẹ trước ngực kết hợp ngoảnh nhẹ mặt và biểu cảm hờn dỗi đặc trưng theo chuẩn QIPEDC vùng B/T/N."
-      },
-      {
-        "class_id": 10,
         "label": "chị",
         "slug": "chi",
         "category": "people_family",
+        "grammar_role": "person",
         "handedness": "1_tay",
         "qipedc_variants": [
           "B",
@@ -355,238 +368,100 @@
         ],
         "kaggle_clip_count": 3,
         "kaggle_v2_clip_count": 81,
-        "action_description": "Tay thuận đặt gần má/tai làm dấu giới tính nữ theo chuẩn VSL rồi đưa nhẹ sang bên/lên ngang vai (biểu thị bậc chị lớn hơn) theo biến thể vùng B/T/N."
+        "action_description": "Tay thuận đặt gần má/tai làm dấu nữ giới theo chuẩn VSL rồi đưa nhẹ sang bên ngang vai biểu thị bậc chị."
       },
       {
-        "class_id": 11,
-        "label": "ông nội",
-        "slug": "ong_noi",
+        "class_id": 2,
+        "label": "em",
+        "slug": "em",
         "category": "people_family",
+        "grammar_role": "person",
         "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 67,
-        "action_description": "Tay thuận thực hiện ký hiệu 'ông' (vuốt nhẹ vùng cằm/trán mô phỏng râu hoặc bậc cao tuổi) nối tiếp ký hiệu 'nội' (hướng về phía trong/bên bố) theo chuẩn vùng B/T/N."
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 84,
+        "action_description": "Bàn tay thuận úp ngang trước ngực ở vị trí thấp hơn vai, hạ nhẹ xuống biểu thị người nhỏ tuổi hơn (em)."
       },
       {
-        "class_id": 12,
-        "label": "ông ngoại",
-        "slug": "ong_ngoai",
+        "class_id": 3,
+        "label": "bố",
+        "slug": "bo",
         "category": "people_family",
+        "grammar_role": "person",
         "handedness": "1_tay",
         "qipedc_variants": [
-          "B",
-          "T",
-          "N"
+          "common"
         ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 66,
-        "action_description": "Tay thuận thực hiện ký hiệu 'ông' trước vùng mặt/cằm nối tiếp ký hiệu 'ngoại' (đưa tay hướng ra phía ngoài/bên mẹ) theo biến thể QIPEDC vùng B/T/N."
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 73,
+        "action_description": "Bàn tay thuận mở hoặc khép nhẹ chạm ngón cái/ngón trỏ vùng trán hoặc cằm 1–2 nhịp dứt khoát biểu thị người cha."
       },
       {
-        "class_id": 13,
-        "label": "thông minh",
-        "slug": "thong_minh",
-        "category": "qualities",
+        "class_id": 4,
+        "label": "mẹ",
+        "slug": "me",
+        "category": "people_family",
+        "grammar_role": "person",
         "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 61,
-        "action_description": "Ngón trỏ (hoặc ngón giữa) tay thuận chạm nhẹ vùng trán/thái dương rồi bật mở nhanh hướng ra phía trước kèm nét mặt sáng sủa biểu thị sự lanh lợi, thông minh."
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Tay thuận chạm nhẹ vùng má/cằm theo dấu nữ giới người mẹ kết hợp nét mặt hiền hòa trước ngực."
       },
       {
-        "class_id": 14,
-        "label": "thơm",
-        "slug": "thom",
-        "category": "qualities",
+        "class_id": 5,
+        "label": "cô",
+        "slug": "co",
+        "category": "people_family",
+        "grammar_role": "person",
         "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 82,
-        "action_description": "Bàn tay thuận mở nhẹ đặt gần mũi, phẩy nhẹ mùi hương về phía mũi 1–2 nhịp kết hợp biểu cảm khoan khoái, hài lòng."
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 77,
+        "action_description": "Tay thuận làm dấu nữ giới gần má/tai rồi đưa nhẹ ra trước ngực chỉ người cô trong gia đình hoặc xưng hô."
       },
       {
-        "class_id": 15,
-        "label": "mới",
-        "slug": "moi",
-        "category": "qualities",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57,
-        "action_description": "Bàn tay không thuận mở ngửa hơi khum trước ngực, mu bàn tay thuận lướt nhẹ quét qua lòng bàn tay không thuận hướng lên trên 1 nhịp biểu thị đồ vật mới tinh."
-      },
-      {
-        "class_id": 16,
-        "label": "yếu",
-        "slug": "yeu",
-        "category": "qualities",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 56,
-        "action_description": "Bàn tay không thuận mở ngửa trước ngực, hai ngón tay (trỏ và giữa) của tay thuận đứng lên lòng bàn tay không thuận rồi gập khuỵu xuống kèm nét mặt mệt mỏi."
-      },
-      {
-        "class_id": 17,
-        "label": "phở",
-        "slug": "pho",
-        "category": "objects_food",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57,
-        "action_description": "Bàn tay không thuận khum trước ngực giả cầm bát phở, tay thuận dùng hai ngón tay (trỏ và giữa) gắp sợi phở nâng lên đưa về phía miệng 1–2 nhịp theo vùng B/T/N."
-      },
-      {
-        "class_id": 18,
-        "label": "sữa",
-        "slug": "sua",
-        "category": "objects_food",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 59,
-        "action_description": "Hai bàn tay (hoặc tay thuận) đặt trước ngực, nắm-mở luân phiên dứt khoát 2–3 nhịp (mô phỏng động tác vắt sữa) kết hợp động tác uống nếu có theo chuẩn vùng B/T/N."
-      },
-      {
-        "class_id": 19,
-        "label": "trứng",
-        "slug": "trung",
-        "category": "objects_food",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 63,
-        "action_description": "Ngón trỏ và ngón giữa hai bàn tay khép gõ nhẹ vào nhau trước ngực rồi tách mở xoay xuống dưới hai bên (mô phỏng động tác đập tách vỏ quả trứng)."
-      },
-      {
-        "class_id": 20,
-        "label": "kẹo",
-        "slug": "keo",
-        "category": "objects_food",
+        "class_id": 6,
+        "label": "cậu",
+        "slug": "cau",
+        "category": "people_family",
+        "grammar_role": "person",
         "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 62,
-        "action_description": "Đầu ngón trỏ tay thuận chạm nhẹ lên vùng má gần khóe miệng rồi xoay tròn cổ tay nhẹ 1–2 nhịp (mô phỏng vị ngọt của viên kẹo theo chuẩn VSL vùng B/T/N)."
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 69,
+        "action_description": "Tay thuận làm dấu nam giới vùng trán/thái dương kết hợp động tác chỉ bậc cậu trước ngực."
       },
       {
-        "class_id": 21,
-        "label": "gạo",
-        "slug": "gao",
-        "category": "objects_food",
+        "class_id": 7,
+        "label": "học sinh",
+        "slug": "hoc_sinh",
+        "category": "education",
+        "grammar_role": "role",
         "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57,
-        "action_description": "Hai bàn tay đặt trước ngực mô phỏng hạt gạo nhỏ hoặc động tác vo gạo nhẹ nhàng giữa hai lòng bàn tay theo biến thể QIPEDC vùng B/T/N."
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 54,
+        "action_description": "Hai tay thực hiện động tác 'học' (đưa kiến thức từ lòng bàn tay lên trán) kết hợp dấu chỉ người nhỏ tuổi đến trường."
       },
       {
-        "class_id": 22,
-        "label": "quả dừa",
-        "slug": "qua_dua",
-        "category": "objects_food",
+        "class_id": 8,
+        "label": "sinh viên",
+        "slug": "sinh_vien",
+        "category": "education",
+        "grammar_role": "role",
         "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57,
-        "action_description": "Hai bàn tay khum tròn trước ngực/gần tai giả cầm quả dừa rồi lắc nhẹ sang hai bên (mô phỏng tiếng nước dừa lắc bên trong) theo chuẩn QIPEDC vùng B/T/N."
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 54,
+        "action_description": "Thực hiện ký hiệu bậc đại học/cao đẳng (tay nâng cao ngang trán) nối tiếp dấu hiệu người đi học."
       },
       {
-        "class_id": 23,
-        "label": "con chó",
-        "slug": "con_cho",
-        "category": "animals",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 64,
-        "action_description": "Tay thuận vỗ nhẹ lên đùi/hông hoặc gập ngón tay gần miệng/tai mô phỏng đôi tai hoặc tiếng gọi chó 2 nhịp (theo đúng biến thể vùng B/T/N)."
-      },
-      {
-        "class_id": 24,
-        "label": "con mèo",
-        "slug": "con_meo",
-        "category": "animals",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57,
-        "action_description": "Ngón cái và ngón trỏ hai bàn tay chạm gần khóe miệng/má rồi vuốt nhẹ ra hai bên 1–2 nhịp mô phỏng hàng ria mép của con mèo."
-      },
-      {
-        "class_id": 25,
-        "label": "công viên",
-        "slug": "cong_vien",
-        "category": "places",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 64,
-        "action_description": "Hai bàn tay đặt trước ngực mô phỏng không gian cây xanh và lối đi dạo trong công viên (kết hợp ký hiệu cây/khuôn viên rộng) theo chuẩn QIPEDC vùng B/T/N."
-      },
-      {
-        "class_id": 26,
+        "class_id": 9,
         "label": "buổi sáng",
         "slug": "buoi_sang",
         "category": "time",
+        "grammar_role": "time",
         "handedness": "2_tay",
         "qipedc_variants": [
           "B",
@@ -595,13 +470,14 @@
         ],
         "kaggle_clip_count": 3,
         "kaggle_v2_clip_count": 57,
-        "action_description": "Cánh tay không thuận đặt ngang trước bụng làm đường chân trời, bàn tay thuận mở dần nâng từ dưới lên cao ngang vai mô phỏng mặt trời mọc buổi sáng."
+        "action_description": "Cánh tay không thuận đặt ngang trước bụng làm đường chân trời, bàn tay thuận mở dần nâng từ dưới lên cao ngang vai mô phỏng mặt trời mọc."
       },
       {
-        "class_id": 27,
+        "class_id": 10,
         "label": "buổi trưa",
         "slug": "buoi_trua",
         "category": "time",
+        "grammar_role": "time",
         "handedness": "2_tay",
         "qipedc_variants": [
           "B",
@@ -610,13 +486,28 @@
         ],
         "kaggle_clip_count": 3,
         "kaggle_v2_clip_count": 57,
-        "action_description": "Cánh tay không thuận đặt ngang trước ngực làm đường chân trời, khuỷu tay thuận tựa lên rồi dựng thẳng cẳng tay thuận vuông góc lên trên (mô phỏng mặt trời đứng bóng buổi trưa)."
+        "action_description": "Cánh tay không thuận đặt ngang trước ngực làm chân trời, khuỷu tay thuận tựa lên dựng thẳng cẳng tay vuông góc mô phỏng mặt trời đứng bóng."
       },
       {
-        "class_id": 28,
+        "class_id": 11,
+        "label": "buổi chiều",
+        "slug": "buoi_chieu",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Cánh tay không thuận đặt ngang trước ngực làm chân trời, cẳng tay thuận nghiêng chếch dần xuống bên hướng mặt trời xế chiều."
+      },
+      {
+        "class_id": 12,
         "label": "buổi tối",
         "slug": "buoi_toi",
         "category": "time",
+        "grammar_role": "time",
         "handedness": "2_tay",
         "qipedc_variants": [
           "B",
@@ -625,13 +516,54 @@
         ],
         "kaggle_clip_count": 3,
         "kaggle_v2_clip_count": 55,
-        "action_description": "Hai bàn tay mở đặt cao ngang mặt/vai rồi khép hạ dần che ngang trước ngực (hoặc bàn tay thuận hạ xuống dưới cánh tay không thuận mô phỏng mặt trời lặn, trời tối)."
+        "action_description": "Hai bàn tay mở đặt cao ngang mặt/vai rồi khép hạ dần che ngang trước ngực mô phỏng mặt trời lặn, trời tối."
       },
       {
-        "class_id": 29,
+        "class_id": 13,
+        "label": "bây giờ",
+        "slug": "bay_gio",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 74,
+        "action_description": "Hai bàn tay ngửa (hoặc dáng chữ Y) đặt ngang trước bụng/ngực rồi nhấn nhẹ đồng thời xuống dưới 1–2 nhịp chỉ thời điểm hiện tại."
+      },
+      {
+        "class_id": 14,
+        "label": "ngày",
+        "slug": "ngay",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 89,
+        "action_description": "Tay không thuận đặt ngang làm chân trời, ngón trỏ/bàn tay thuận vạch cung tròn từ bên này sang bên kia mô phỏng một ngày mặt trời đi qua."
+      },
+      {
+        "class_id": 15,
+        "label": "mùa xuân",
+        "slug": "mua_xuan",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 61,
+        "action_description": "Tay không thuận khum làm búp/chậu, các ngón tay thuận chụm từ dưới đâm chồi nở xòe hướng lên trên biểu thị cây cối đâm chồi mùa xuân."
+      },
+      {
+        "class_id": 16,
         "label": "mùa hè",
         "slug": "mua_he",
         "category": "time",
+        "grammar_role": "time",
         "handedness": "1_tay",
         "qipedc_variants": [
           "B",
@@ -640,232 +572,863 @@
         ],
         "kaggle_clip_count": 3,
         "kaggle_v2_clip_count": 93,
-        "action_description": "Ngón trỏ tay thuận vuốt ngang qua trán từ trái sang phải (mô phỏng gạt mồ hôi trời nóng) hoặc quạt nhẹ trước mặt theo biến thể QIPEDC vùng B/T/N."
+        "action_description": "Ngón trỏ tay thuận vuốt ngang qua trán từ trái sang phải mô phỏng gạt mồ hôi trời nắng nóng mùa hè."
+      },
+      {
+        "class_id": 17,
+        "label": "mùa thu",
+        "slug": "mua_thu",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 70,
+        "action_description": "Tay không thuận dựng làm thân/cành cây, bàn tay thuận phẩy nhẹ rơi nghiêng xuống dưới mô phỏng lá vàng rơi mùa thu."
+      },
+      {
+        "class_id": 18,
+        "label": "mùa đông",
+        "slug": "mua_dong",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 72,
+        "action_description": "Hai tay nắm hờ co sát trước ngực, rung nhẹ hai cánh tay và vai kèm biểu cảm xuýt xoa lạnh giá mùa đông."
+      },
+      {
+        "class_id": 19,
+        "label": "nhà",
+        "slug": "nha",
+        "category": "places",
+        "grammar_role": "place",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 62,
+        "action_description": "Hai bàn tay khép thẳng, chụm các đầu ngón tay vào nhau tạo hình mái nhà nhọn cân đối trước ngực."
+      },
+      {
+        "class_id": 20,
+        "label": "nhà trọ",
+        "slug": "nha_tro",
+        "category": "places",
+        "grammar_role": "place",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 64,
+        "action_description": "Hai tay chụm tạo hình mái nhà trước ngực nối tiếp ký hiệu thuê/ở tạm theo chuẩn từ vựng VSL."
+      },
+      {
+        "class_id": 21,
+        "label": "trường đại học",
+        "slug": "truong_dai_hoc",
+        "category": "places",
+        "grammar_role": "place",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 68,
+        "action_description": "Thực hiện ký hiệu 'trường' (vỗ nhẹ hai lòng bàn tay/mái trường) kết hợp nâng tay cao ngang trán biểu thị bậc đại học."
+      },
+      {
+        "class_id": 22,
+        "label": "công ty",
+        "slug": "cong_ty",
+        "category": "places",
+        "grammar_role": "place",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 61,
+        "action_description": "Hai tay thực hiện động tác làm việc/tổ chức xoay vòng nhẹ hoặc dựng khung trụ sở trước ngực biểu thị nơi làm việc công ty."
+      },
+      {
+        "class_id": 23,
+        "label": "công viên",
+        "slug": "cong_vien",
+        "category": "places",
+        "grammar_role": "place",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 64,
+        "action_description": "Hai bàn tay đặt trước ngực mô phỏng cây xanh tỏa tán và khuôn viên rộng rãi để dạo chơi."
+      },
+      {
+        "class_id": 24,
+        "label": "giới thiệu",
+        "slug": "gioi_thieu",
+        "category": "communication",
+        "grammar_role": "comm",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Hai bàn tay mở ngửa đưa từ hai bên hướng vào giữa trước ngực (hoặc hướng từ ngực ra người đối diện) với cử chỉ lịch sự."
+      },
+      {
+        "class_id": 25,
+        "label": "cảm ơn",
+        "slug": "cam_on",
+        "category": "greetings",
+        "grammar_role": "comm",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Đầu các ngón tay thuận khép thẳng chạm nhẹ gần cằm/môi rồi mở đưa hướng ra phía người đối diện kèm nụ cười trân trọng."
+      },
+      {
+        "class_id": 26,
+        "label": "xin lỗi",
+        "slug": "xin_loi",
+        "category": "greetings",
+        "grammar_role": "comm",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 60,
+        "action_description": "Bàn tay thuận nắm hờ hoặc áp lòng bàn tay lên giữa ngực, xoay tròn nhẹ 1–2 vòng kết hợp nét mặt hối lỗi."
+      },
+      {
+        "class_id": 27,
+        "label": "giúp đỡ",
+        "slug": "giup_do",
+        "category": "communication",
+        "grammar_role": "comm",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 66,
+        "action_description": "Bàn tay không thuận mở ngửa trước ngực làm đế đỡ, tay thuận nắm hờ đặt lên trên rồi cùng nâng nhẹ lên phía trước."
+      },
+      {
+        "class_id": 28,
+        "label": "đồng ý",
+        "slug": "dong_y",
+        "category": "communication",
+        "grammar_role": "comm",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Tay thuận chạm nhẹ trán/thái dương rồi gật/hạ bàn tay xác nhận đồng thuận trước ngực kết hợp gật đầu nhẹ."
+      },
+      {
+        "class_id": 29,
+        "label": "từ chối",
+        "slug": "tu_choi",
+        "category": "communication",
+        "grammar_role": "comm",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 71,
+        "action_description": "Bàn tay thuận mở thẳng trước ngực, lòng bàn tay hướng ra ngoài rồi gạt đẩy dứt khoát sang bên kèm lắc đầu nhẹ."
+      },
+      {
+        "class_id": 30,
+        "label": "muốn",
+        "slug": "muon",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 78,
+        "action_description": "Hai bàn tay mở ngửa hơi khum cong đặt trước ngực rồi kéo nhẹ về phía thân người biểu thị sự mong muốn."
+      },
+      {
+        "class_id": 31,
+        "label": "cần",
+        "slug": "can",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Ngón trỏ tay thuận uốn cong móc nhẹ (hoặc bàn tay khum) nhấn xuống/kéo về phía ngực 2 nhịp dứt khoát biểu thị sự cần thiết."
+      },
+      {
+        "class_id": 32,
+        "label": "không cần",
+        "slug": "khong_can",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Thực hiện ký hiệu 'cần' trước ngực rồi xua/lắc bàn tay sang hai bên phủ định dứt khoát kết hợp lắc đầu nhẹ."
+      },
+      {
+        "class_id": 33,
+        "label": "không nên",
+        "slug": "khong_nen",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 65,
+        "action_description": "Lắc nhẹ ngón trỏ hoặc xua bàn tay trước ngực khuyên ngăn kết hợp biểu cảm nghiêm nghị lắc đầu nhẹ."
+      },
+      {
+        "class_id": 34,
+        "label": "có",
+        "slug": "co_so_huu",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Tay thuận nắm hờ hoặc chụm ngón gật xác nhận xuống một nhịp rõ ràng trước ngực biểu thị sự hiện hữu/sở hữu."
+      },
+      {
+        "class_id": 35,
+        "label": "đi",
+        "slug": "di",
+        "category": "actions",
+        "grammar_role": "verb_move",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Hai ngón trỏ (hoặc bàn tay) đặt trước ngực thực hiện động tác bước/di chuyển tiến về phía trước."
+      },
+      {
+        "class_id": 36,
+        "label": "chạy",
+        "slug": "chay",
+        "category": "actions",
+        "grammar_role": "verb_move",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Hai tay nắm hờ co khuỷu hai bên sườn/ngực, đánh tay luân phiên nhanh như tư thế đang chạy bộ."
+      },
+      {
+        "class_id": 37,
+        "label": "dừng lại",
+        "slug": "dung_lai",
+        "category": "actions",
+        "grammar_role": "verb_move",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Bàn tay không thuận mở ngửa nằm ngang trước ngực, cạnh bàn tay thuận chặt nhẹ vuông góc dừng dứt khoát lên lòng bàn tay không thuận."
+      },
+      {
+        "class_id": 38,
+        "label": "ăn",
+        "slug": "an",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Các đầu ngón tay thuận chụm lại đưa hướng vào gần miệng 2 nhịp tự nhiên mô phỏng động tác ăn."
+      },
+      {
+        "class_id": 39,
+        "label": "uống",
+        "slug": "uong",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Bàn tay thuận khum hình chữ C giả cầm cốc nước đưa lên nghiêng nhẹ gần miệng mô phỏng động tác uống."
+      },
+      {
+        "class_id": 40,
+        "label": "học",
+        "slug": "hoc",
+        "category": "education",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Bàn tay không thuận mở ngửa trước ngực làm trang sách, tay thuận chụm lấy chữ từ lòng bàn tay đưa lên trán."
+      },
+      {
+        "class_id": 41,
+        "label": "làm bài tập",
+        "slug": "lam_bai_tap",
+        "category": "education",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "N",
+          "common"
+        ],
+        "kaggle_clip_count": 2,
+        "kaggle_v2_clip_count": 62,
+        "action_description": "Bàn tay không thuận mở ngửa làm vở, tay thuận chụm giả cầm bút viết và làm bài trên lòng bàn tay không thuận."
+      },
+      {
+        "class_id": 42,
+        "label": "làm việc",
+        "slug": "lam_viec",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 79,
+        "action_description": "Hai bàn tay nắm hờ đặt trước ngực, cổ tay thuận gõ nhẹ 2 nhịp lên mu cổ tay không thuận biểu thị lao động làm việc."
+      },
+      {
+        "class_id": 43,
+        "label": "đọc",
+        "slug": "doc",
+        "category": "education",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Bàn tay không thuận mở ngửa làm trang sách, ngón trỏ và ngón giữa tay thuận duỗi chữ V quét nhìn dọc trang sách."
+      },
+      {
+        "class_id": 44,
+        "label": "viết",
+        "slug": "viet",
+        "category": "education",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 54,
+        "action_description": "Bàn tay không thuận mở ngửa làm mặt giấy, ngón cái và ngón trỏ tay thuận chụm cầm bút đưa nét viết sang ngang."
+      },
+      {
+        "class_id": 45,
+        "label": "nói",
+        "slug": "noi",
+        "category": "communication",
+        "grammar_role": "verb_action",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Ngón trỏ (hoặc các ngón tay thuận) đặt trước miệng xoay/đưa nhẹ ra phía trước mô phỏng lời nói phát ra."
+      },
+      {
+        "class_id": 46,
+        "label": "báo cáo",
+        "slug": "bao_cao",
+        "category": "communication",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 64,
+        "action_description": "Hai tay đặt gần miệng/ngực mở đưa trang trọng hướng ra phía trước như trình bày thông tin báo cáo."
+      },
+      {
+        "class_id": 47,
+        "label": "tìm",
+        "slug": "tim",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Bàn tay thuận khum chữ C đặt ngang tầm mắt/trước mặt rồi xoay vòng tròn nhỏ như đang quan sát tìm kiếm."
+      },
+      {
+        "class_id": 48,
+        "label": "thay đổi",
+        "slug": "thay_doi",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Hai tay nắm hờ đặt đối xứng trước ngực rồi xoay cổ tay đổi vị trí trên-dưới cho nhau một nhịp dứt khoát."
+      },
+      {
+        "class_id": 49,
+        "label": "nghỉ ngơi",
+        "slug": "nghi_ngoi",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Hai cánh tay khoanh nhẹ hoặc đặt thư giãn lên ngực, hạ vai thở nhẹ kèm nét mặt thư thái nghỉ ngơi."
+      },
+      {
+        "class_id": 50,
+        "label": "nghe",
+        "slug": "nghe",
+        "category": "communication",
+        "grammar_role": "verb_sense",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 76,
+        "action_description": "Bàn tay thuận khum nhẹ đặt vành ngoài sát sau tai, hơi nghiêng đầu lắng nghe âm thanh."
+      },
+      {
+        "class_id": 51,
+        "label": "cảm thấy",
+        "slug": "cam_thay",
+        "category": "emotions",
+        "grammar_role": "verb_sense",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 59,
+        "action_description": "Ngón giữa tay thuận chạm nhẹ lên giữa ngực rồi vuốt hướng lên trên một nhịp biểu thị cảm nhận nội tâm."
+      },
+      {
+        "class_id": 52,
+        "label": "thích",
+        "slug": "thich",
+        "category": "emotions",
+        "grammar_role": "verb_sense",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 77,
+        "action_description": "Ngón cái và ngón giữa tay thuận đặt trước ngực rồi kéo chụm nhẹ ra phía trước kèm nét mặt hài lòng yêu thích."
+      },
+      {
+        "class_id": 53,
+        "label": "sách",
+        "slug": "sach",
+        "category": "objects_food",
+        "grammar_role": "object",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 61,
+        "action_description": "Hai bàn tay úp áp lòng vào nhau trước ngực rồi mở hai lòng bàn tay ngửa sang hai bên như mở quyển sách."
+      },
+      {
+        "class_id": 54,
+        "label": "nước",
+        "slug": "nuoc",
+        "category": "objects_food",
+        "grammar_role": "object",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Tay thuận tạo dáng ba ngón (hoặc khum cốc) chạm nhẹ gần cằm/miệng biểu thị nước uống sinh hoạt."
+      },
+      {
+        "class_id": 55,
+        "label": "laptop",
+        "slug": "laptop",
+        "category": "objects_food",
+        "grammar_role": "object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 62,
+        "action_description": "Hai bàn tay úp chồng ngang trước ngực rồi mở bàn tay trên dựng nghiêng 90 độ như mở màn hình laptop và gõ phím."
+      },
+      {
+        "class_id": 56,
+        "label": "dụng cụ học tập",
+        "slug": "dung_cu_hoc_tap",
+        "category": "education",
+        "grammar_role": "object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Thực hiện động tác mô phỏng bút thước/đồ dùng đặt trên bàn tay kết hợp ký hiệu học tập trước ngực."
+      },
+      {
+        "class_id": 57,
+        "label": "mũ bảo hiểm",
+        "slug": "mu_bao_hiem",
+        "category": "objects_food",
+        "grammar_role": "object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 60,
+        "action_description": "Hai bàn tay khum hai bên đầu đưa từ trên chụp xuống đội mũ rồi gài quai dưới cằm."
+      },
+      {
+        "class_id": 58,
+        "label": "cười",
+        "slug": "cuoi",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Ngón trỏ hai tay (hoặc tay thuận) đặt hai bên khóe miệng vuốt cong nhẹ hướng lên má kèm nụ cười tươi."
+      },
+      {
+        "class_id": 59,
+        "label": "nhầm lẫn",
+        "slug": "nham_lan",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Hai tay đưa lên gần trán/thái dương đan chéo đổi chiều nhẹ kèm biểu cảm bối rối nhận ra sự nhầm lẫn."
+      },
+      {
+        "class_id": 60,
+        "label": "không quen",
+        "slug": "khong_quen",
+        "category": "communication",
+        "grammar_role": "feeling",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Đưa tay chạm nhẹ thái dương/ngực ('quen') rồi lắc xua bàn tay phủ định ('không') kèm nét mặt lạ lẫm."
+      },
+      {
+        "class_id": 61,
+        "label": "khỏe",
+        "slug": "khoe",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Hai bàn tay nắm chặt co hai cánh tay gồng nhẹ hai bên ngực kèm gương mặt tươi tắn tràn đầy sức khỏe."
+      },
+      {
+        "class_id": 62,
+        "label": "mệt",
+        "slug": "met",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Đầu các ngón tay hai bàn tay chạm trước ngực rồi buông rũ vai và tay hạ trễ xuống kèm nét mặt uể oải mệt mỏi."
+      },
+      {
+        "class_id": 63,
+        "label": "đau",
+        "slug": "dau",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 72,
+        "action_description": "Hai ngón trỏ hướng đầu vào nhau trước ngực (hoặc vùng đau) rồi chọc nhói nhẹ vào nhau 2 nhịp kèm nét mặt nhăn đau."
+      },
+      {
+        "class_id": 64,
+        "label": "cao (người)",
+        "slug": "cao_nguoi",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 55,
+        "action_description": "Bàn tay thuận đặt nằm ngang lòng úp xuống ngang ngực rồi nâng cao vượt lên ngang đầu chỉ chiều cao vóc dáng người."
+      },
+      {
+        "class_id": 65,
+        "label": "đẹp (người)",
+        "slug": "dep_nguoi",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 63,
+        "action_description": "Bàn tay thuận mở xòe xoay vòng nhẹ quanh khuôn mặt rồi chụm các đầu ngón tay trước cằm kèm nụ cười khen đẹp."
+      },
+      {
+        "class_id": 66,
+        "label": "chăm chỉ",
+        "slug": "cham_chi",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Hai tay thực hiện động tác làm việc/ghi chép liên tục đều đặn trước ngực với nét mặt tập trung cần mẫn."
+      },
+      {
+        "class_id": 67,
+        "label": "lười biếng",
+        "slug": "luoi_bieng",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 66,
+        "action_description": "Bàn tay thuận đặt hờ lên ngực/vai buông thõng hoặc tựa cằm uể oải kèm nét mặt chán nản ngại làm việc."
+      },
+      {
+        "class_id": 68,
+        "label": "giỏi",
+        "slug": "gioi",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Tay thuận nắm lại giơ ngón cái hướng thẳng lên trên (dấu khen giỏi/tốt) đưa dứt khoát ra trước ngực."
+      },
+      {
+        "class_id": 69,
+        "label": "dũng cảm",
+        "slug": "dung_cam",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Hai tay đặt từ hai bên ngực kéo nắm mạnh mẽ ra phía trước đồng thời ưỡn ngực thể hiện khí phách can đảm."
+      },
+      {
+        "class_id": 70,
+        "label": "mạnh",
+        "slug": "manh",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Tay thuận (hoặc hai tay) nắm chặt gập khuỷu tay khoe bắp tay rắn chắc ngang vai biểu thị sức mạnh."
+      },
+      {
+        "class_id": 71,
+        "label": "chậm chạp",
+        "slug": "cham_chap",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 64,
+        "action_description": "Cánh tay không thuận duỗi ra trước, các ngón bàn tay thuận vuốt trượt thật chậm rãi dọc từ mu bàn tay lên khuỷu tay kia."
+      },
+      {
+        "class_id": 72,
+        "label": "cao (đồ vật)",
+        "slug": "cao_do_vat",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Bàn tay không thuận đặt làm mặt nền, bàn tay thuận dựng/nâng thẳng lên cao biểu thị độ cao của tòa nhà/đồ vật."
+      },
+      {
+        "class_id": 73,
+        "label": "đẹp (vật)",
+        "slug": "dep_vat",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 62,
+        "action_description": "Tay chỉ nhẹ vào đối tượng trước ngực rồi thực hiện động tác mở chụm ngón tay khen hình thức đồ vật đẹp mắt."
+      },
+      {
+        "class_id": 74,
+        "label": "mới",
+        "slug": "moi",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 57,
+        "action_description": "Bàn tay không thuận mở ngửa hơi khum trước ngực, mu bàn tay thuận lướt quét nhẹ qua lòng bàn tay kia hướng lên trên."
+      },
+      {
+        "class_id": 75,
+        "label": "cũ",
+        "slug": "cu",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56,
+        "action_description": "Bàn tay thuận nắm nhẹ dưới cằm kéo vuốt xuống như chòm râu dài lâu năm biểu thị đồ vật đã cũ."
+      },
+      {
+        "class_id": 76,
+        "label": "đắt",
+        "slug": "dat",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58,
+        "action_description": "Tay thuận chụm ngón chỉ tiền trên lòng bàn tay không thuận rồi nhấc bung/ném mạnh ra ngoài biểu thị giá tiền đắt đỏ."
+      },
+      {
+        "class_id": 77,
+        "label": "dài",
+        "slug": "dai",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 71,
+        "action_description": "Cánh tay không thuận duỗi thẳng ra trước, ngón trỏ tay thuận chấm từ vai kéo trượt dài suốt đến đầu ngón tay kia."
+      },
+      {
+        "class_id": 78,
+        "label": "gần",
+        "slug": "gan",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 60,
+        "action_description": "Hai bàn tay mở dựng song song trước ngực, đưa bàn tay thuận dịch sát lại gần bàn tay không thuận."
+      },
+      {
+        "class_id": 79,
+        "label": "trễ",
+        "slug": "tre",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 60,
+        "action_description": "Cánh tay thuận buông ngang bên hông/trước bụng vẩy lắc nhẹ ra phía sau (hoặc chỉ cổ tay đồng hồ quá giờ) biểu thị sự muộn/trễ."
       }
     ],
     "per_class_stats": [
       {
         "class_id": 0,
-        "label": "giúp đỡ",
-        "slug": "giup_do",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Bàn tay không thuận mở ngửa trước ngực làm đế đỡ, tay thuận nắm hờ đặt lên trên (hoặc đỡ dưới cổ tay) rồi cùng nâng nhẹ lên phía trước theo động tác nâng đỡ.",
-        "num_samples": 69,
-        "num_signers": 28,
+        "label": "anh",
+        "slug": "anh",
+        "category": "people_family",
+        "grammar_role": "person",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay thuận đặt ngang tầm thái dương/vai làm dấu nam giới bậc anh rồi đưa nhẹ ra trước ngực.",
+        "num_samples": 84,
+        "num_signers": 26,
         "sources": {
-          "kaggle_vsl_v2": 66,
-          "kaggle_vsl": 3
+          "kaggle_vsl_v2": 84
         },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 66
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 84
       },
       {
         "class_id": 1,
-        "label": "muốn",
-        "slug": "muon",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Hai bàn tay mở ngửa, các ngón hơi khum cong đặt trước ngực rồi kéo nhẹ về phía thân người (hoặc vuốt nhẹ ngực theo biến thể QIPEDC vùng B/T/N) biểu thị mong muốn.",
-        "num_samples": 81,
-        "num_signers": 28,
-        "sources": {
-          "kaggle_vsl_v2": 78,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 78
-      },
-      {
-        "class_id": 2,
-        "label": "tiếp tục",
-        "slug": "tiep_tuc",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Hai bàn tay đặt trước ngực (hai ngón cái/ngón trỏ nối tiếp hoặc lòng bàn tay nối nhau) cùng đẩy thẳng đều về phía trước 1–2 nhịp biểu thị sự tiếp diễn liên tục.",
-        "num_samples": 74,
-        "num_signers": 28,
-        "sources": {
-          "kaggle_vsl_v2": 71,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 71
-      },
-      {
-        "class_id": 3,
-        "label": "từ chối",
-        "slug": "tu_choi",
-        "category": "communication",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Bàn tay thuận mở thẳng (hoặc hai tay) đặt trước ngực, lòng bàn tay hướng ra ngoài rồi đẩy gạt dứt khoát sang bên kết hợp lắc đầu nhẹ biểu thị sự từ chối.",
-        "num_samples": 74,
-        "num_signers": 27,
-        "sources": {
-          "kaggle_vsl_v2": 71,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 71
-      },
-      {
-        "class_id": 4,
-        "label": "hứa",
-        "slug": "hua",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Ngón trỏ tay thuận chạm nhẹ gần môi/cằm rồi hạ xuống đặt bàn tay thuận áp lên lòng hoặc mu bàn tay không thuận trước ngực (hoặc móc ngón út cam kết theo vùng B/T/N).",
-        "num_samples": 60,
-        "num_signers": 27,
-        "sources": {
-          "kaggle_vsl_v2": 57,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57
-      },
-      {
-        "class_id": 5,
-        "label": "không nên",
-        "slug": "khong_nen",
-        "category": "communication",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Thực hiện ký hiệu 'không' (lắc nhẹ ngón trỏ hoặc xua bàn tay trước ngực) kết hợp động tác khuyên ngăn dứt khoát cùng biểu cảm lắc đầu nhẹ.",
-        "num_samples": 68,
-        "num_signers": 27,
-        "sources": {
-          "kaggle_vsl_v2": 65,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 65
-      },
-      {
-        "class_id": 6,
-        "label": "không cho",
-        "slug": "khong_cho",
-        "category": "communication",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Tay thực hiện ký hiệu phủ định 'không' trước ngực nối tiếp động tác thu tay về/gạt ngang thay vì đưa ra trước (phủ định hành động 'cho') kèm lắc đầu nhẹ.",
-        "num_samples": 64,
-        "num_signers": 27,
-        "sources": {
-          "kaggle_vsl_v2": 61,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 61
-      },
-      {
-        "class_id": 7,
-        "label": "không quen",
-        "slug": "khong_quen",
-        "category": "communication",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Thực hiện ký hiệu 'quen' (đưa tay gần thái dương/ngực) rồi chuyển ngay sang động tác phủ định 'không' (lắc cổ tay/xua tay ra ngoài) kèm biểu cảm lạ lẫm.",
-        "num_samples": 61,
-        "num_signers": 27,
-        "sources": {
-          "kaggle_vsl_v2": 58,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 58
-      },
-      {
-        "class_id": 8,
-        "label": "xem",
-        "slug": "xem",
-        "category": "actions",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Tay thuận duỗi ngón trỏ và ngón giữa tạo chữ V đặt gần đuôi mắt, đầu ngón tay hướng thẳng ra phía trước rồi đẩy nhẹ theo hướng nhìn.",
-        "num_samples": 73,
-        "num_signers": 27,
-        "sources": {
-          "kaggle_vsl_v2": 70,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 70
-      },
-      {
-        "class_id": 9,
-        "label": "dỗi",
-        "slug": "doi",
-        "category": "emotions",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Bàn tay thuận đặt gần má/miệng hoặc khoanh/hất nhẹ trước ngực kết hợp ngoảnh nhẹ mặt và biểu cảm hờn dỗi đặc trưng theo chuẩn QIPEDC vùng B/T/N.",
-        "num_samples": 64,
-        "num_signers": 27,
-        "sources": {
-          "kaggle_vsl_v2": 61,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 61
-      },
-      {
-        "class_id": 10,
         "label": "chị",
         "slug": "chi",
         "category": "people_family",
+        "grammar_role": "person",
         "handedness": "1_tay",
         "qipedc_variants": [
           "B",
           "T",
           "N"
         ],
-        "action_description": "Tay thuận đặt gần má/tai làm dấu giới tính nữ theo chuẩn VSL rồi đưa nhẹ sang bên/lên ngang vai (biểu thị bậc chị lớn hơn) theo biến thể vùng B/T/N.",
+        "action_description": "Tay thuận đặt gần má/tai làm dấu nữ giới theo chuẩn VSL rồi đưa nhẹ sang bên ngang vai biểu thị bậc chị.",
         "num_samples": 84,
         "num_signers": 28,
         "sources": {
@@ -876,59 +1439,260 @@
         "kaggle_v2_clip_count": 81
       },
       {
-        "class_id": 11,
-        "label": "ông nội",
-        "slug": "ong_noi",
+        "class_id": 2,
+        "label": "em",
+        "slug": "em",
         "category": "people_family",
+        "grammar_role": "person",
         "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay thuận úp ngang trước ngực ở vị trí thấp hơn vai, hạ nhẹ xuống biểu thị người nhỏ tuổi hơn (em).",
+        "num_samples": 84,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 84
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 84
+      },
+      {
+        "class_id": 3,
+        "label": "bố",
+        "slug": "bo",
+        "category": "people_family",
+        "grammar_role": "person",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Bàn tay thuận mở hoặc khép nhẹ chạm ngón cái/ngón trỏ vùng trán hoặc cằm 1–2 nhịp dứt khoát biểu thị người cha.",
+        "num_samples": 74,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 73,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 73
+      },
+      {
+        "class_id": 4,
+        "label": "mẹ",
+        "slug": "me",
+        "category": "people_family",
+        "grammar_role": "person",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay thuận chạm nhẹ vùng má/cằm theo dấu nữ giới người mẹ kết hợp nét mặt hiền hòa trước ngực.",
+        "num_samples": 57,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 57
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 5,
+        "label": "cô",
+        "slug": "co",
+        "category": "people_family",
+        "grammar_role": "person",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay thuận làm dấu nữ giới gần má/tai rồi đưa nhẹ ra trước ngực chỉ người cô trong gia đình hoặc xưng hô.",
+        "num_samples": 77,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 77
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 77
+      },
+      {
+        "class_id": 6,
+        "label": "cậu",
+        "slug": "cau",
+        "category": "people_family",
+        "grammar_role": "person",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay thuận làm dấu nam giới vùng trán/thái dương kết hợp động tác chỉ bậc cậu trước ngực.",
+        "num_samples": 69,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 69
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 69
+      },
+      {
+        "class_id": 7,
+        "label": "học sinh",
+        "slug": "hoc_sinh",
+        "category": "education",
+        "grammar_role": "role",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai tay thực hiện động tác 'học' (đưa kiến thức từ lòng bàn tay lên trán) kết hợp dấu chỉ người nhỏ tuổi đến trường.",
+        "num_samples": 54,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 54
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 54
+      },
+      {
+        "class_id": 8,
+        "label": "sinh viên",
+        "slug": "sinh_vien",
+        "category": "education",
+        "grammar_role": "role",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Thực hiện ký hiệu bậc đại học/cao đẳng (tay nâng cao ngang trán) nối tiếp dấu hiệu người đi học.",
+        "num_samples": 54,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 54
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 54
+      },
+      {
+        "class_id": 9,
+        "label": "buổi sáng",
+        "slug": "buoi_sang",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
         "qipedc_variants": [
           "B",
           "T",
           "N"
         ],
-        "action_description": "Tay thuận thực hiện ký hiệu 'ông' (vuốt nhẹ vùng cằm/trán mô phỏng râu hoặc bậc cao tuổi) nối tiếp ký hiệu 'nội' (hướng về phía trong/bên bố) theo chuẩn vùng B/T/N.",
-        "num_samples": 70,
-        "num_signers": 29,
+        "action_description": "Cánh tay không thuận đặt ngang trước bụng làm đường chân trời, bàn tay thuận mở dần nâng từ dưới lên cao ngang vai mô phỏng mặt trời mọc.",
+        "num_samples": 60,
+        "num_signers": 28,
         "sources": {
-          "kaggle_vsl_v2": 67,
+          "kaggle_vsl_v2": 57,
           "kaggle_vsl": 3
         },
         "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 67
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 10,
+        "label": "buổi trưa",
+        "slug": "buoi_trua",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "action_description": "Cánh tay không thuận đặt ngang trước ngực làm chân trời, khuỷu tay thuận tựa lên dựng thẳng cẳng tay vuông góc mô phỏng mặt trời đứng bóng.",
+        "num_samples": 60,
+        "num_signers": 28,
+        "sources": {
+          "kaggle_vsl_v2": 57,
+          "kaggle_vsl": 3
+        },
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 11,
+        "label": "buổi chiều",
+        "slug": "buoi_chieu",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Cánh tay không thuận đặt ngang trước ngực làm chân trời, cẳng tay thuận nghiêng chếch dần xuống bên hướng mặt trời xế chiều.",
+        "num_samples": 58,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 57,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 57
       },
       {
         "class_id": 12,
-        "label": "ông ngoại",
-        "slug": "ong_ngoai",
-        "category": "people_family",
-        "handedness": "1_tay",
+        "label": "buổi tối",
+        "slug": "buoi_toi",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
         "qipedc_variants": [
           "B",
           "T",
           "N"
         ],
-        "action_description": "Tay thuận thực hiện ký hiệu 'ông' trước vùng mặt/cằm nối tiếp ký hiệu 'ngoại' (đưa tay hướng ra phía ngoài/bên mẹ) theo biến thể QIPEDC vùng B/T/N.",
-        "num_samples": 69,
+        "action_description": "Hai bàn tay mở đặt cao ngang mặt/vai rồi khép hạ dần che ngang trước ngực mô phỏng mặt trời lặn, trời tối.",
+        "num_samples": 58,
         "num_signers": 28,
         "sources": {
-          "kaggle_vsl_v2": 66,
+          "kaggle_vsl_v2": 55,
           "kaggle_vsl": 3
         },
         "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 66
+        "kaggle_v2_clip_count": 55
       },
       {
         "class_id": 13,
-        "label": "thông minh",
-        "slug": "thong_minh",
-        "category": "qualities",
-        "handedness": "1_tay",
+        "label": "bây giờ",
+        "slug": "bay_gio",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai bàn tay ngửa (hoặc dáng chữ Y) đặt ngang trước bụng/ngực rồi nhấn nhẹ đồng thời xuống dưới 1–2 nhịp chỉ thời điểm hiện tại.",
+        "num_samples": 74,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 74
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 74
+      },
+      {
+        "class_id": 14,
+        "label": "ngày",
+        "slug": "ngay",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay không thuận đặt ngang làm chân trời, ngón trỏ/bàn tay thuận vạch cung tròn từ bên này sang bên kia mô phỏng một ngày mặt trời đi qua.",
+        "num_samples": 89,
+        "num_signers": 25,
+        "sources": {
+          "kaggle_vsl_v2": 89
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 89
+      },
+      {
+        "class_id": 15,
+        "label": "mùa xuân",
+        "slug": "mua_xuan",
+        "category": "time",
+        "grammar_role": "time",
+        "handedness": "2_tay",
         "qipedc_variants": [
           "B",
           "T",
           "N"
         ],
-        "action_description": "Ngón trỏ (hoặc ngón giữa) tay thuận chạm nhẹ vùng trán/thái dương rồi bật mở nhanh hướng ra phía trước kèm nét mặt sáng sủa biểu thị sự lanh lợi, thông minh.",
+        "action_description": "Tay không thuận khum làm búp/chậu, các ngón tay thuận chụm từ dưới đâm chồi nở xòe hướng lên trên biểu thị cây cối đâm chồi mùa xuân.",
         "num_samples": 64,
         "num_signers": 28,
         "sources": {
@@ -939,206 +1703,148 @@
         "kaggle_v2_clip_count": 61
       },
       {
-        "class_id": 14,
-        "label": "thơm",
-        "slug": "thom",
-        "category": "qualities",
+        "class_id": 16,
+        "label": "mùa hè",
+        "slug": "mua_he",
+        "category": "time",
+        "grammar_role": "time",
         "handedness": "1_tay",
         "qipedc_variants": [
           "B",
           "T",
           "N"
         ],
-        "action_description": "Bàn tay thuận mở nhẹ đặt gần mũi, phẩy nhẹ mùi hương về phía mũi 1–2 nhịp kết hợp biểu cảm khoan khoái, hài lòng.",
-        "num_samples": 85,
-        "num_signers": 28,
+        "action_description": "Ngón trỏ tay thuận vuốt ngang qua trán từ trái sang phải mô phỏng gạt mồ hôi trời nắng nóng mùa hè.",
+        "num_samples": 96,
+        "num_signers": 29,
         "sources": {
-          "kaggle_vsl_v2": 82,
+          "kaggle_vsl_v2": 93,
           "kaggle_vsl": 3
         },
         "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 82
-      },
-      {
-        "class_id": 15,
-        "label": "mới",
-        "slug": "moi",
-        "category": "qualities",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Bàn tay không thuận mở ngửa hơi khum trước ngực, mu bàn tay thuận lướt nhẹ quét qua lòng bàn tay không thuận hướng lên trên 1 nhịp biểu thị đồ vật mới tinh.",
-        "num_samples": 60,
-        "num_signers": 28,
-        "sources": {
-          "kaggle_vsl_v2": 57,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57
-      },
-      {
-        "class_id": 16,
-        "label": "yếu",
-        "slug": "yeu",
-        "category": "qualities",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Bàn tay không thuận mở ngửa trước ngực, hai ngón tay (trỏ và giữa) của tay thuận đứng lên lòng bàn tay không thuận rồi gập khuỵu xuống kèm nét mặt mệt mỏi.",
-        "num_samples": 59,
-        "num_signers": 28,
-        "sources": {
-          "kaggle_vsl_v2": 56,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 56
+        "kaggle_v2_clip_count": 93
       },
       {
         "class_id": 17,
-        "label": "phở",
-        "slug": "pho",
-        "category": "objects_food",
+        "label": "mùa thu",
+        "slug": "mua_thu",
+        "category": "time",
+        "grammar_role": "time",
         "handedness": "2_tay",
         "qipedc_variants": [
-          "B",
-          "T",
-          "N"
+          "common"
         ],
-        "action_description": "Bàn tay không thuận khum trước ngực giả cầm bát phở, tay thuận dùng hai ngón tay (trỏ và giữa) gắp sợi phở nâng lên đưa về phía miệng 1–2 nhịp theo vùng B/T/N.",
-        "num_samples": 60,
-        "num_signers": 28,
+        "action_description": "Tay không thuận dựng làm thân/cành cây, bàn tay thuận phẩy nhẹ rơi nghiêng xuống dưới mô phỏng lá vàng rơi mùa thu.",
+        "num_samples": 71,
+        "num_signers": 27,
         "sources": {
-          "kaggle_vsl_v2": 57,
-          "kaggle_vsl": 3
+          "kaggle_vsl_v2": 70,
+          "kaggle_vsl": 1
         },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 70
       },
       {
         "class_id": 18,
-        "label": "sữa",
-        "slug": "sua",
-        "category": "objects_food",
+        "label": "mùa đông",
+        "slug": "mua_dong",
+        "category": "time",
+        "grammar_role": "time",
         "handedness": "2_tay",
         "qipedc_variants": [
-          "B",
-          "T",
-          "N"
+          "common"
         ],
-        "action_description": "Hai bàn tay (hoặc tay thuận) đặt trước ngực, nắm-mở luân phiên dứt khoát 2–3 nhịp (mô phỏng động tác vắt sữa) kết hợp động tác uống nếu có theo chuẩn vùng B/T/N.",
-        "num_samples": 62,
-        "num_signers": 28,
+        "action_description": "Hai tay nắm hờ co sát trước ngực, rung nhẹ hai cánh tay và vai kèm biểu cảm xuýt xoa lạnh giá mùa đông.",
+        "num_samples": 73,
+        "num_signers": 27,
         "sources": {
-          "kaggle_vsl_v2": 59,
-          "kaggle_vsl": 3
+          "kaggle_vsl_v2": 72,
+          "kaggle_vsl": 1
         },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 59
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 72
       },
       {
         "class_id": 19,
-        "label": "trứng",
-        "slug": "trung",
-        "category": "objects_food",
+        "label": "nhà",
+        "slug": "nha",
+        "category": "places",
+        "grammar_role": "place",
         "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Ngón trỏ và ngón giữa hai bàn tay khép gõ nhẹ vào nhau trước ngực rồi tách mở xoay xuống dưới hai bên (mô phỏng động tác đập tách vỏ quả trứng).",
-        "num_samples": 66,
-        "num_signers": 29,
+        "qipedc_variants": [],
+        "action_description": "Hai bàn tay khép thẳng, chụm các đầu ngón tay vào nhau tạo hình mái nhà nhọn cân đối trước ngực.",
+        "num_samples": 62,
+        "num_signers": 26,
         "sources": {
-          "kaggle_vsl_v2": 63,
-          "kaggle_vsl": 3
+          "kaggle_vsl_v2": 62
         },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 63
-      },
-      {
-        "class_id": 20,
-        "label": "kẹo",
-        "slug": "keo",
-        "category": "objects_food",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Đầu ngón trỏ tay thuận chạm nhẹ lên vùng má gần khóe miệng rồi xoay tròn cổ tay nhẹ 1–2 nhịp (mô phỏng vị ngọt của viên kẹo theo chuẩn VSL vùng B/T/N).",
-        "num_samples": 65,
-        "num_signers": 28,
-        "sources": {
-          "kaggle_vsl_v2": 62,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
+        "kaggle_clip_count": 0,
         "kaggle_v2_clip_count": 62
       },
       {
-        "class_id": 21,
-        "label": "gạo",
-        "slug": "gao",
-        "category": "objects_food",
+        "class_id": 20,
+        "label": "nhà trọ",
+        "slug": "nha_tro",
+        "category": "places",
+        "grammar_role": "place",
         "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Hai bàn tay đặt trước ngực mô phỏng hạt gạo nhỏ hoặc động tác vo gạo nhẹ nhàng giữa hai lòng bàn tay theo biến thể QIPEDC vùng B/T/N.",
-        "num_samples": 60,
-        "num_signers": 28,
+        "qipedc_variants": [],
+        "action_description": "Hai tay chụm tạo hình mái nhà trước ngực nối tiếp ký hiệu thuê/ở tạm theo chuẩn từ vựng VSL.",
+        "num_samples": 64,
+        "num_signers": 26,
         "sources": {
-          "kaggle_vsl_v2": 57,
-          "kaggle_vsl": 3
+          "kaggle_vsl_v2": 64
         },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 64
+      },
+      {
+        "class_id": 21,
+        "label": "trường đại học",
+        "slug": "truong_dai_hoc",
+        "category": "places",
+        "grammar_role": "place",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Thực hiện ký hiệu 'trường' (vỗ nhẹ hai lòng bàn tay/mái trường) kết hợp nâng tay cao ngang trán biểu thị bậc đại học.",
+        "num_samples": 68,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 68
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 68
       },
       {
         "class_id": 22,
-        "label": "quả dừa",
-        "slug": "qua_dua",
-        "category": "objects_food",
+        "label": "công ty",
+        "slug": "cong_ty",
+        "category": "places",
+        "grammar_role": "place",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai tay thực hiện động tác làm việc/tổ chức xoay vòng nhẹ hoặc dựng khung trụ sở trước ngực biểu thị nơi làm việc công ty.",
+        "num_samples": 61,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 61
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 61
+      },
+      {
+        "class_id": 23,
+        "label": "công viên",
+        "slug": "cong_vien",
+        "category": "places",
+        "grammar_role": "place",
         "handedness": "2_tay",
         "qipedc_variants": [
           "B",
           "T",
           "N"
         ],
-        "action_description": "Hai bàn tay khum tròn trước ngực/gần tai giả cầm quả dừa rồi lắc nhẹ sang hai bên (mô phỏng tiếng nước dừa lắc bên trong) theo chuẩn QIPEDC vùng B/T/N.",
-        "num_samples": 60,
-        "num_signers": 28,
-        "sources": {
-          "kaggle_vsl_v2": 57,
-          "kaggle_vsl": 3
-        },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57
-      },
-      {
-        "class_id": 23,
-        "label": "con chó",
-        "slug": "con_cho",
-        "category": "animals",
-        "handedness": "1_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Tay thuận vỗ nhẹ lên đùi/hông hoặc gập ngón tay gần miệng/tai mô phỏng đôi tai hoặc tiếng gọi chó 2 nhịp (theo đúng biến thể vùng B/T/N).",
+        "action_description": "Hai bàn tay đặt trước ngực mô phỏng cây xanh tỏa tán và khuôn viên rộng rãi để dạo chơi.",
         "num_samples": 67,
         "num_signers": 28,
         "sources": {
@@ -1150,200 +1856,1111 @@
       },
       {
         "class_id": 24,
-        "label": "con mèo",
-        "slug": "con_meo",
-        "category": "animals",
+        "label": "giới thiệu",
+        "slug": "gioi_thieu",
+        "category": "communication",
+        "grammar_role": "comm",
         "handedness": "2_tay",
         "qipedc_variants": [
-          "B",
-          "T",
-          "N"
+          "common"
         ],
-        "action_description": "Ngón cái và ngón trỏ hai bàn tay chạm gần khóe miệng/má rồi vuốt nhẹ ra hai bên 1–2 nhịp mô phỏng hàng ria mép của con mèo.",
-        "num_samples": 60,
-        "num_signers": 28,
+        "action_description": "Hai bàn tay mở ngửa đưa từ hai bên hướng vào giữa trước ngực (hoặc hướng từ ngực ra người đối diện) với cử chỉ lịch sự.",
+        "num_samples": 58,
+        "num_signers": 27,
         "sources": {
           "kaggle_vsl_v2": 57,
-          "kaggle_vsl": 3
+          "kaggle_vsl": 1
         },
-        "kaggle_clip_count": 3,
+        "kaggle_clip_count": 1,
         "kaggle_v2_clip_count": 57
       },
       {
         "class_id": 25,
-        "label": "công viên",
-        "slug": "cong_vien",
-        "category": "places",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Hai bàn tay đặt trước ngực mô phỏng không gian cây xanh và lối đi dạo trong công viên (kết hợp ký hiệu cây/khuôn viên rộng) theo chuẩn QIPEDC vùng B/T/N.",
-        "num_samples": 67,
-        "num_signers": 28,
+        "label": "cảm ơn",
+        "slug": "cam_on",
+        "category": "greetings",
+        "grammar_role": "comm",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Đầu các ngón tay thuận khép thẳng chạm nhẹ gần cằm/môi rồi mở đưa hướng ra phía người đối diện kèm nụ cười trân trọng.",
+        "num_samples": 57,
+        "num_signers": 26,
         "sources": {
-          "kaggle_vsl_v2": 64,
-          "kaggle_vsl": 3
+          "kaggle_vsl_v2": 57
         },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 64
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57
       },
       {
         "class_id": 26,
-        "label": "buổi sáng",
-        "slug": "buoi_sang",
-        "category": "time",
-        "handedness": "2_tay",
+        "label": "xin lỗi",
+        "slug": "xin_loi",
+        "category": "greetings",
+        "grammar_role": "comm",
+        "handedness": "1_tay",
         "qipedc_variants": [
-          "B",
-          "T",
-          "N"
+          "common"
         ],
-        "action_description": "Cánh tay không thuận đặt ngang trước bụng làm đường chân trời, bàn tay thuận mở dần nâng từ dưới lên cao ngang vai mô phỏng mặt trời mọc buổi sáng.",
-        "num_samples": 60,
-        "num_signers": 28,
+        "action_description": "Bàn tay thuận nắm hờ hoặc áp lòng bàn tay lên giữa ngực, xoay tròn nhẹ 1–2 vòng kết hợp nét mặt hối lỗi.",
+        "num_samples": 61,
+        "num_signers": 27,
         "sources": {
-          "kaggle_vsl_v2": 57,
-          "kaggle_vsl": 3
+          "kaggle_vsl_v2": 60,
+          "kaggle_vsl": 1
         },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 60
       },
       {
         "class_id": 27,
-        "label": "buổi trưa",
-        "slug": "buoi_trua",
-        "category": "time",
+        "label": "giúp đỡ",
+        "slug": "giup_do",
+        "category": "communication",
+        "grammar_role": "comm",
         "handedness": "2_tay",
         "qipedc_variants": [
           "B",
           "T",
           "N"
         ],
-        "action_description": "Cánh tay không thuận đặt ngang trước ngực làm đường chân trời, khuỷu tay thuận tựa lên rồi dựng thẳng cẳng tay thuận vuông góc lên trên (mô phỏng mặt trời đứng bóng buổi trưa).",
-        "num_samples": 60,
+        "action_description": "Bàn tay không thuận mở ngửa trước ngực làm đế đỡ, tay thuận nắm hờ đặt lên trên rồi cùng nâng nhẹ lên phía trước.",
+        "num_samples": 69,
         "num_signers": 28,
         "sources": {
-          "kaggle_vsl_v2": 57,
+          "kaggle_vsl_v2": 66,
           "kaggle_vsl": 3
         },
         "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 57
+        "kaggle_v2_clip_count": 66
       },
       {
         "class_id": 28,
-        "label": "buổi tối",
-        "slug": "buoi_toi",
-        "category": "time",
-        "handedness": "2_tay",
-        "qipedc_variants": [
-          "B",
-          "T",
-          "N"
-        ],
-        "action_description": "Hai bàn tay mở đặt cao ngang mặt/vai rồi khép hạ dần che ngang trước ngực (hoặc bàn tay thuận hạ xuống dưới cánh tay không thuận mô phỏng mặt trời lặn, trời tối).",
-        "num_samples": 58,
-        "num_signers": 28,
+        "label": "đồng ý",
+        "slug": "dong_y",
+        "category": "communication",
+        "grammar_role": "comm",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay thuận chạm nhẹ trán/thái dương rồi gật/hạ bàn tay xác nhận đồng thuận trước ngực kết hợp gật đầu nhẹ.",
+        "num_samples": 56,
+        "num_signers": 26,
         "sources": {
-          "kaggle_vsl_v2": 55,
-          "kaggle_vsl": 3
+          "kaggle_vsl_v2": 56
         },
-        "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 55
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56
       },
       {
         "class_id": 29,
-        "label": "mùa hè",
-        "slug": "mua_he",
-        "category": "time",
+        "label": "từ chối",
+        "slug": "tu_choi",
+        "category": "communication",
+        "grammar_role": "comm",
         "handedness": "1_tay",
         "qipedc_variants": [
           "B",
           "T",
           "N"
         ],
-        "action_description": "Ngón trỏ tay thuận vuốt ngang qua trán từ trái sang phải (mô phỏng gạt mồ hôi trời nóng) hoặc quạt nhẹ trước mặt theo biến thể QIPEDC vùng B/T/N.",
-        "num_samples": 96,
-        "num_signers": 29,
+        "action_description": "Bàn tay thuận mở thẳng trước ngực, lòng bàn tay hướng ra ngoài rồi gạt đẩy dứt khoát sang bên kèm lắc đầu nhẹ.",
+        "num_samples": 74,
+        "num_signers": 27,
         "sources": {
-          "kaggle_vsl_v2": 93,
+          "kaggle_vsl_v2": 71,
           "kaggle_vsl": 3
         },
         "kaggle_clip_count": 3,
-        "kaggle_v2_clip_count": 93
+        "kaggle_v2_clip_count": 71
+      },
+      {
+        "class_id": 30,
+        "label": "muốn",
+        "slug": "muon",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "action_description": "Hai bàn tay mở ngửa hơi khum cong đặt trước ngực rồi kéo nhẹ về phía thân người biểu thị sự mong muốn.",
+        "num_samples": 81,
+        "num_signers": 28,
+        "sources": {
+          "kaggle_vsl_v2": 78,
+          "kaggle_vsl": 3
+        },
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 78
+      },
+      {
+        "class_id": 31,
+        "label": "cần",
+        "slug": "can",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Ngón trỏ tay thuận uốn cong móc nhẹ (hoặc bàn tay khum) nhấn xuống/kéo về phía ngực 2 nhịp dứt khoát biểu thị sự cần thiết.",
+        "num_samples": 58,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 58
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 32,
+        "label": "không cần",
+        "slug": "khong_can",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Thực hiện ký hiệu 'cần' trước ngực rồi xua/lắc bàn tay sang hai bên phủ định dứt khoát kết hợp lắc đầu nhẹ.",
+        "num_samples": 59,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 58,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 33,
+        "label": "không nên",
+        "slug": "khong_nen",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "action_description": "Lắc nhẹ ngón trỏ hoặc xua bàn tay trước ngực khuyên ngăn kết hợp biểu cảm nghiêm nghị lắc đầu nhẹ.",
+        "num_samples": 68,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 65,
+          "kaggle_vsl": 3
+        },
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 65
+      },
+      {
+        "class_id": 34,
+        "label": "có",
+        "slug": "co_so_huu",
+        "category": "communication",
+        "grammar_role": "modal",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay thuận nắm hờ hoặc chụm ngón gật xác nhận xuống một nhịp rõ ràng trước ngực biểu thị sự hiện hữu/sở hữu.",
+        "num_samples": 58,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 58
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 35,
+        "label": "đi",
+        "slug": "di",
+        "category": "actions",
+        "grammar_role": "verb_move",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Hai ngón trỏ (hoặc bàn tay) đặt trước ngực thực hiện động tác bước/di chuyển tiến về phía trước.",
+        "num_samples": 57,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 56,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 56
+      },
+      {
+        "class_id": 36,
+        "label": "chạy",
+        "slug": "chay",
+        "category": "actions",
+        "grammar_role": "verb_move",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Hai tay nắm hờ co khuỷu hai bên sườn/ngực, đánh tay luân phiên nhanh như tư thế đang chạy bộ.",
+        "num_samples": 59,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 58,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 37,
+        "label": "dừng lại",
+        "slug": "dung_lai",
+        "category": "actions",
+        "grammar_role": "verb_move",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Bàn tay không thuận mở ngửa nằm ngang trước ngực, cạnh bàn tay thuận chặt nhẹ vuông góc dừng dứt khoát lên lòng bàn tay không thuận.",
+        "num_samples": 59,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 58,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 38,
+        "label": "ăn",
+        "slug": "an",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Các đầu ngón tay thuận chụm lại đưa hướng vào gần miệng 2 nhịp tự nhiên mô phỏng động tác ăn.",
+        "num_samples": 57,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 57
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 39,
+        "label": "uống",
+        "slug": "uong",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay thuận khum hình chữ C giả cầm cốc nước đưa lên nghiêng nhẹ gần miệng mô phỏng động tác uống.",
+        "num_samples": 56,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 56
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56
+      },
+      {
+        "class_id": 40,
+        "label": "học",
+        "slug": "hoc",
+        "category": "education",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay không thuận mở ngửa trước ngực làm trang sách, tay thuận chụm lấy chữ từ lòng bàn tay đưa lên trán.",
+        "num_samples": 56,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 56
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56
+      },
+      {
+        "class_id": 41,
+        "label": "làm bài tập",
+        "slug": "lam_bai_tap",
+        "category": "education",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "N",
+          "common"
+        ],
+        "action_description": "Bàn tay không thuận mở ngửa làm vở, tay thuận chụm giả cầm bút viết và làm bài trên lòng bàn tay không thuận.",
+        "num_samples": 64,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 62,
+          "kaggle_vsl": 2
+        },
+        "kaggle_clip_count": 2,
+        "kaggle_v2_clip_count": 62
+      },
+      {
+        "class_id": 42,
+        "label": "làm việc",
+        "slug": "lam_viec",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Hai bàn tay nắm hờ đặt trước ngực, cổ tay thuận gõ nhẹ 2 nhịp lên mu cổ tay không thuận biểu thị lao động làm việc.",
+        "num_samples": 80,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 79,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 79
+      },
+      {
+        "class_id": 43,
+        "label": "đọc",
+        "slug": "doc",
+        "category": "education",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay không thuận mở ngửa làm trang sách, ngón trỏ và ngón giữa tay thuận duỗi chữ V quét nhìn dọc trang sách.",
+        "num_samples": 57,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 57
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 44,
+        "label": "viết",
+        "slug": "viet",
+        "category": "education",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay không thuận mở ngửa làm mặt giấy, ngón cái và ngón trỏ tay thuận chụm cầm bút đưa nét viết sang ngang.",
+        "num_samples": 54,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 54
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 54
+      },
+      {
+        "class_id": 45,
+        "label": "nói",
+        "slug": "noi",
+        "category": "communication",
+        "grammar_role": "verb_action",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Ngón trỏ (hoặc các ngón tay thuận) đặt trước miệng xoay/đưa nhẹ ra phía trước mô phỏng lời nói phát ra.",
+        "num_samples": 57,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 57
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 46,
+        "label": "báo cáo",
+        "slug": "bao_cao",
+        "category": "communication",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Hai tay đặt gần miệng/ngực mở đưa trang trọng hướng ra phía trước như trình bày thông tin báo cáo.",
+        "num_samples": 65,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 64,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 64
+      },
+      {
+        "class_id": 47,
+        "label": "tìm",
+        "slug": "tim",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay thuận khum chữ C đặt ngang tầm mắt/trước mặt rồi xoay vòng tròn nhỏ như đang quan sát tìm kiếm.",
+        "num_samples": 57,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 57
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 48,
+        "label": "thay đổi",
+        "slug": "thay_doi",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai tay nắm hờ đặt đối xứng trước ngực rồi xoay cổ tay đổi vị trí trên-dưới cho nhau một nhịp dứt khoát.",
+        "num_samples": 58,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 58
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 49,
+        "label": "nghỉ ngơi",
+        "slug": "nghi_ngoi",
+        "category": "actions",
+        "grammar_role": "verb_action",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Hai cánh tay khoanh nhẹ hoặc đặt thư giãn lên ngực, hạ vai thở nhẹ kèm nét mặt thư thái nghỉ ngơi.",
+        "num_samples": 58,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 57,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 50,
+        "label": "nghe",
+        "slug": "nghe",
+        "category": "communication",
+        "grammar_role": "verb_sense",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Bàn tay thuận khum nhẹ đặt vành ngoài sát sau tai, hơi nghiêng đầu lắng nghe âm thanh.",
+        "num_samples": 77,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 76,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 76
+      },
+      {
+        "class_id": 51,
+        "label": "cảm thấy",
+        "slug": "cam_thay",
+        "category": "emotions",
+        "grammar_role": "verb_sense",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Ngón giữa tay thuận chạm nhẹ lên giữa ngực rồi vuốt hướng lên trên một nhịp biểu thị cảm nhận nội tâm.",
+        "num_samples": 59,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 59
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 59
+      },
+      {
+        "class_id": 52,
+        "label": "thích",
+        "slug": "thich",
+        "category": "emotions",
+        "grammar_role": "verb_sense",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Ngón cái và ngón giữa tay thuận đặt trước ngực rồi kéo chụm nhẹ ra phía trước kèm nét mặt hài lòng yêu thích.",
+        "num_samples": 77,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 77
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 77
+      },
+      {
+        "class_id": 53,
+        "label": "sách",
+        "slug": "sach",
+        "category": "objects_food",
+        "grammar_role": "object",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Hai bàn tay úp áp lòng vào nhau trước ngực rồi mở hai lòng bàn tay ngửa sang hai bên như mở quyển sách.",
+        "num_samples": 62,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 61,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 61
+      },
+      {
+        "class_id": 54,
+        "label": "nước",
+        "slug": "nuoc",
+        "category": "objects_food",
+        "grammar_role": "object",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay thuận tạo dáng ba ngón (hoặc khum cốc) chạm nhẹ gần cằm/miệng biểu thị nước uống sinh hoạt.",
+        "num_samples": 58,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 58
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 55,
+        "label": "laptop",
+        "slug": "laptop",
+        "category": "objects_food",
+        "grammar_role": "object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai bàn tay úp chồng ngang trước ngực rồi mở bàn tay trên dựng nghiêng 90 độ như mở màn hình laptop và gõ phím.",
+        "num_samples": 62,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 62
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 62
+      },
+      {
+        "class_id": 56,
+        "label": "dụng cụ học tập",
+        "slug": "dung_cu_hoc_tap",
+        "category": "education",
+        "grammar_role": "object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Thực hiện động tác mô phỏng bút thước/đồ dùng đặt trên bàn tay kết hợp ký hiệu học tập trước ngực.",
+        "num_samples": 58,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 58
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 57,
+        "label": "mũ bảo hiểm",
+        "slug": "mu_bao_hiem",
+        "category": "objects_food",
+        "grammar_role": "object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai bàn tay khum hai bên đầu đưa từ trên chụp xuống đội mũ rồi gài quai dưới cằm.",
+        "num_samples": 60,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 60
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 60
+      },
+      {
+        "class_id": 58,
+        "label": "cười",
+        "slug": "cuoi",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Ngón trỏ hai tay (hoặc tay thuận) đặt hai bên khóe miệng vuốt cong nhẹ hướng lên má kèm nụ cười tươi.",
+        "num_samples": 56,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 56
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56
+      },
+      {
+        "class_id": 59,
+        "label": "nhầm lẫn",
+        "slug": "nham_lan",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai tay đưa lên gần trán/thái dương đan chéo đổi chiều nhẹ kèm biểu cảm bối rối nhận ra sự nhầm lẫn.",
+        "num_samples": 57,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 57
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 60,
+        "label": "không quen",
+        "slug": "khong_quen",
+        "category": "communication",
+        "grammar_role": "feeling",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "action_description": "Đưa tay chạm nhẹ thái dương/ngực ('quen') rồi lắc xua bàn tay phủ định ('không') kèm nét mặt lạ lẫm.",
+        "num_samples": 61,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 58,
+          "kaggle_vsl": 3
+        },
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 61,
+        "label": "khỏe",
+        "slug": "khoe",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai bàn tay nắm chặt co hai cánh tay gồng nhẹ hai bên ngực kèm gương mặt tươi tắn tràn đầy sức khỏe.",
+        "num_samples": 56,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 56
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56
+      },
+      {
+        "class_id": 62,
+        "label": "mệt",
+        "slug": "met",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Đầu các ngón tay hai bàn tay chạm trước ngực rồi buông rũ vai và tay hạ trễ xuống kèm nét mặt uể oải mệt mỏi.",
+        "num_samples": 56,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 56
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56
+      },
+      {
+        "class_id": 63,
+        "label": "đau",
+        "slug": "dau",
+        "category": "emotions",
+        "grammar_role": "feeling",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai ngón trỏ hướng đầu vào nhau trước ngực (hoặc vùng đau) rồi chọc nhói nhẹ vào nhau 2 nhịp kèm nét mặt nhăn đau.",
+        "num_samples": 72,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 72
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 72
+      },
+      {
+        "class_id": 64,
+        "label": "cao (người)",
+        "slug": "cao_nguoi",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Bàn tay thuận đặt nằm ngang lòng úp xuống ngang ngực rồi nâng cao vượt lên ngang đầu chỉ chiều cao vóc dáng người.",
+        "num_samples": 56,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 55,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 55
+      },
+      {
+        "class_id": 65,
+        "label": "đẹp (người)",
+        "slug": "dep_nguoi",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay thuận mở xòe xoay vòng nhẹ quanh khuôn mặt rồi chụm các đầu ngón tay trước cằm kèm nụ cười khen đẹp.",
+        "num_samples": 63,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 63
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 63
+      },
+      {
+        "class_id": 66,
+        "label": "chăm chỉ",
+        "slug": "cham_chi",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai tay thực hiện động tác làm việc/ghi chép liên tục đều đặn trước ngực với nét mặt tập trung cần mẫn.",
+        "num_samples": 56,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 56
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56
+      },
+      {
+        "class_id": 67,
+        "label": "lười biếng",
+        "slug": "luoi_bieng",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay thuận đặt hờ lên ngực/vai buông thõng hoặc tựa cằm uể oải kèm nét mặt chán nản ngại làm việc.",
+        "num_samples": 66,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 66
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 66
+      },
+      {
+        "class_id": 68,
+        "label": "giỏi",
+        "slug": "gioi",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "1_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Tay thuận nắm lại giơ ngón cái hướng thẳng lên trên (dấu khen giỏi/tốt) đưa dứt khoát ra trước ngực.",
+        "num_samples": 57,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 56,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 56
+      },
+      {
+        "class_id": 69,
+        "label": "dũng cảm",
+        "slug": "dung_cam",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Hai tay đặt từ hai bên ngực kéo nắm mạnh mẽ ra phía trước đồng thời ưỡn ngực thể hiện khí phách can đảm.",
+        "num_samples": 59,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 58,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 70,
+        "label": "mạnh",
+        "slug": "manh",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay thuận (hoặc hai tay) nắm chặt gập khuỷu tay khoe bắp tay rắn chắc ngang vai biểu thị sức mạnh.",
+        "num_samples": 57,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 57
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 71,
+        "label": "chậm chạp",
+        "slug": "cham_chap",
+        "category": "qualities",
+        "grammar_role": "adj_person",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Cánh tay không thuận duỗi ra trước, các ngón bàn tay thuận vuốt trượt thật chậm rãi dọc từ mu bàn tay lên khuỷu tay kia.",
+        "num_samples": 65,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 64,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 64
+      },
+      {
+        "class_id": 72,
+        "label": "cao (đồ vật)",
+        "slug": "cao_do_vat",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay không thuận đặt làm mặt nền, bàn tay thuận dựng/nâng thẳng lên cao biểu thị độ cao của tòa nhà/đồ vật.",
+        "num_samples": 57,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 57
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 73,
+        "label": "đẹp (vật)",
+        "slug": "dep_vat",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay chỉ nhẹ vào đối tượng trước ngực rồi thực hiện động tác mở chụm ngón tay khen hình thức đồ vật đẹp mắt.",
+        "num_samples": 62,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 62
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 62
+      },
+      {
+        "class_id": 74,
+        "label": "mới",
+        "slug": "moi",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "B",
+          "T",
+          "N"
+        ],
+        "action_description": "Bàn tay không thuận mở ngửa hơi khum trước ngực, mu bàn tay thuận lướt quét nhẹ qua lòng bàn tay kia hướng lên trên.",
+        "num_samples": 60,
+        "num_signers": 28,
+        "sources": {
+          "kaggle_vsl_v2": 57,
+          "kaggle_vsl": 3
+        },
+        "kaggle_clip_count": 3,
+        "kaggle_v2_clip_count": 57
+      },
+      {
+        "class_id": 75,
+        "label": "cũ",
+        "slug": "cu",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Bàn tay thuận nắm nhẹ dưới cằm kéo vuốt xuống như chòm râu dài lâu năm biểu thị đồ vật đã cũ.",
+        "num_samples": 56,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 56
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 56
+      },
+      {
+        "class_id": 76,
+        "label": "đắt",
+        "slug": "dat",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Tay thuận chụm ngón chỉ tiền trên lòng bàn tay không thuận rồi nhấc bung/ném mạnh ra ngoài biểu thị giá tiền đắt đỏ.",
+        "num_samples": 58,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 58
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 58
+      },
+      {
+        "class_id": 77,
+        "label": "dài",
+        "slug": "dai",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [
+          "common"
+        ],
+        "action_description": "Cánh tay không thuận duỗi thẳng ra trước, ngón trỏ tay thuận chấm từ vai kéo trượt dài suốt đến đầu ngón tay kia.",
+        "num_samples": 72,
+        "num_signers": 27,
+        "sources": {
+          "kaggle_vsl_v2": 71,
+          "kaggle_vsl": 1
+        },
+        "kaggle_clip_count": 1,
+        "kaggle_v2_clip_count": 71
+      },
+      {
+        "class_id": 78,
+        "label": "gần",
+        "slug": "gan",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "2_tay",
+        "qipedc_variants": [],
+        "action_description": "Hai bàn tay mở dựng song song trước ngực, đưa bàn tay thuận dịch sát lại gần bàn tay không thuận.",
+        "num_samples": 60,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 60
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 60
+      },
+      {
+        "class_id": 79,
+        "label": "trễ",
+        "slug": "tre",
+        "category": "qualities",
+        "grammar_role": "adj_object",
+        "handedness": "1_tay",
+        "qipedc_variants": [],
+        "action_description": "Cánh tay thuận buông ngang bên hông/trước bụng vẩy lắc nhẹ ra phía sau (hoặc chỉ cổ tay đồng hồ quá giờ) biểu thị sự muộn/trễ.",
+        "num_samples": 60,
+        "num_signers": 26,
+        "sources": {
+          "kaggle_vsl_v2": 60
+        },
+        "kaggle_clip_count": 0,
+        "kaggle_v2_clip_count": 60
       }
     ],
     "warnings": []
   },
   "signer_verification_report": {
-    "schema_version": "1.0",
-    "total_verified_clips": 2020,
-    "total_valid_clips": 2020,
-    "total_classes": 30,
+    "schema_version": "2.0",
+    "total_verified_clips": 5090,
+    "total_valid_clips": 5090,
+    "total_classes": 80,
     "total_verified_unique_signers": 31,
     "unverified_online_clips_included": 0,
     "raw_disk_usage": {
-      "kaggle_vsl_mp4_count": 90,
-      "kaggle_vsl_mp4_mb": 47.13,
-      "kaggle_vsl_v2_mp4_count": 1930,
-      "kaggle_vsl_v2_mp4_mb": 222.79,
-      "total_raw_mp4_count": 2020,
-      "total_raw_mp4_mb": 269.92,
-      "total_data_raw_dir_mb": 278.23
+      "kaggle_vsl_mp4_count": 61,
+      "kaggle_vsl_mp4_mb": 36.64,
+      "kaggle_vsl_v2_mp4_count": 5029,
+      "kaggle_vsl_v2_mp4_mb": 557.97,
+      "total_raw_mp4_count": 5090,
+      "total_raw_mp4_mb": 594.61,
+      "total_data_raw_dir_mb": 602.92
     },
     "per_class_clip_stats": {
-      "combined_min": 58,
+      "combined_min": 54,
       "combined_max": 96,
-      "combined_mean": 67.33,
-      "kaggle_vsl_v2_min": 55,
+      "combined_mean": 63.62,
+      "kaggle_vsl_v2_min": 54,
       "kaggle_vsl_v2_max": 93,
-      "kaggle_vsl_v2_mean": 64.33,
-      "kaggle_vsl_per_class": 3
+      "kaggle_vsl_v2_mean": 62.86,
+      "kaggle_vsl_min": 0,
+      "kaggle_vsl_max": 3,
+      "kaggle_vsl_classes_present": 34
     },
     "sources": {
       "kaggle_vsl": {
         "dataset_slug": "aresusayhi/vsl-vietnamese-sign-languages",
-        "verification_method": "Direct visual face/appearance inspection of mid-frame contact sheets and zoomed face crops across all 90 in-scope 720p QIPEDC videos, plus cross-variant pixel MAD duplicate analysis.",
+        "verification_method": "Direct visual face/appearance inspection of neutral & mid-frame contact sheets and zoomed face crops across all 61 in-scope 720p QIPEDC videos (80-class vocabulary), plus cross-variant pixel MAD duplicate analysis.",
         "signer_map_path": "configs/qipedc_signer_map.json",
-        "num_clips": 90,
+        "num_clips": 61,
+        "num_classes_covered": 34,
         "num_verified_signers": 5,
         "actor_profiles": {
-          "qipedc_signer_01": "Female demonstrator, dark hair side-parted or high top bun (W01743B), no glasses (32 clips across 20 classes: 20 B, 7 T, 5 N)",
-          "qipedc_signer_02": "Male demonstrator, short cropped hair or shaved head (D0103/D0165), no glasses (16 clips across 10 classes: 10 B, 4 T, 2 N)",
-          "qipedc_signer_03": "Young male demonstrator, fuller swept-over dark hair, no glasses (33 clips across 20 classes: 0 B, 13 T, 20 N)",
-          "qipedc_signer_04": "Female demonstrator with bangs and round glasses (5 clips across 4 classes: 0 B, 4 T, 1 N)",
-          "qipedc_signer_05": "Young male demonstrator with rectangular glasses (4 clips across 2 classes: 0 B, 2 T, 2 N)"
+          "qipedc_signer_01": "Female demonstrator, dark hair side-parted or tied back, no glasses (18 clips across 12 classes: 8 B, 4 T, 2 N, 4 common)",
+          "qipedc_signer_02": "Male demonstrator, short cropped hair or shaved head (D0034/D0103), no glasses (15 clips across 13 classes: 5 B, 1 T, 1 N, 8 common)",
+          "qipedc_signer_03": "Young male demonstrator, fuller swept-over dark hair, no glasses (23 clips across 15 classes: 7 T, 11 N, 5 common)",
+          "qipedc_signer_04": "Female demonstrator with bangs and round dark-rimmed glasses (2 clips across 2 classes: 1 T, 1 common)",
+          "qipedc_signer_05": "Young male demonstrator with bangs and rectangular glasses (3 clips across 3 classes: 3 common)"
         },
         "signers": [
           {
             "signer_id": "qipedc_signer_01",
-            "num_clips": 32,
-            "num_classes_covered": 20
+            "num_clips": 18,
+            "num_classes_covered": 12
           },
           {
             "signer_id": "qipedc_signer_02",
-            "num_clips": 16,
-            "num_classes_covered": 10
+            "num_clips": 15,
+            "num_classes_covered": 13
           },
           {
             "signer_id": "qipedc_signer_03",
-            "num_clips": 33,
-            "num_classes_covered": 20
+            "num_clips": 23,
+            "num_classes_covered": 15
           },
           {
             "signer_id": "qipedc_signer_04",
-            "num_clips": 5,
-            "num_classes_covered": 4
+            "num_clips": 2,
+            "num_classes_covered": 2
           },
           {
             "signer_id": "qipedc_signer_05",
-            "num_clips": 4,
-            "num_classes_covered": 2
+            "num_clips": 3,
+            "num_classes_covered": 3
           }
         ],
-        "near_identical_re_watermarked_duplicate_pairs_count": 26,
+        "near_identical_re_watermarked_duplicate_pairs_count": 11,
         "all_duplicates_grouped_under_same_signer": true,
         "near_identical_duplicate_pairs": [
           {
@@ -1353,7 +2970,7 @@
             "verified_signer_a": "qipedc_signer_03",
             "verified_signer_b": "qipedc_signer_03",
             "same_verified_signer": true,
-            "mid_frame_mad": 0.1893
+            "mid_frame_mad": 0.6174
           },
           {
             "label": "buổi trưa",
@@ -1362,7 +2979,7 @@
             "verified_signer_a": "qipedc_signer_01",
             "verified_signer_b": "qipedc_signer_01",
             "same_verified_signer": true,
-            "mid_frame_mad": 1.4417
+            "mid_frame_mad": 1.9387
           },
           {
             "label": "buổi tối",
@@ -1371,7 +2988,7 @@
             "verified_signer_a": "qipedc_signer_03",
             "verified_signer_b": "qipedc_signer_03",
             "same_verified_signer": true,
-            "mid_frame_mad": 0.1554
+            "mid_frame_mad": 0.5501
           },
           {
             "label": "chị",
@@ -1380,25 +2997,7 @@
             "verified_signer_a": "qipedc_signer_01",
             "verified_signer_b": "qipedc_signer_01",
             "same_verified_signer": true,
-            "mid_frame_mad": 0.147
-          },
-          {
-            "label": "con chó",
-            "video_a": "W00739N.mp4",
-            "video_b": "W00739T.mp4",
-            "verified_signer_a": "qipedc_signer_03",
-            "verified_signer_b": "qipedc_signer_03",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1854
-          },
-          {
-            "label": "con mèo",
-            "video_a": "W00772N.mp4",
-            "video_b": "W00772T.mp4",
-            "verified_signer_a": "qipedc_signer_03",
-            "verified_signer_b": "qipedc_signer_03",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1662
+            "mid_frame_mad": 0.6043
           },
           {
             "label": "công viên",
@@ -1407,16 +3006,7 @@
             "verified_signer_a": "qipedc_signer_03",
             "verified_signer_b": "qipedc_signer_03",
             "same_verified_signer": true,
-            "mid_frame_mad": 0.1531
-          },
-          {
-            "label": "dỗi",
-            "video_a": "D0271N.mp4",
-            "video_b": "D0271T.mp4",
-            "verified_signer_a": "qipedc_signer_01",
-            "verified_signer_b": "qipedc_signer_01",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1403
+            "mid_frame_mad": 0.5549
           },
           {
             "label": "giúp đỡ",
@@ -1425,34 +3015,7 @@
             "verified_signer_a": "qipedc_signer_03",
             "verified_signer_b": "qipedc_signer_03",
             "same_verified_signer": true,
-            "mid_frame_mad": 0.1509
-          },
-          {
-            "label": "gạo",
-            "video_a": "W01384N.mp4",
-            "video_b": "W01384T.mp4",
-            "verified_signer_a": "qipedc_signer_03",
-            "verified_signer_b": "qipedc_signer_03",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1546
-          },
-          {
-            "label": "hứa",
-            "video_a": "D0165N.mp4",
-            "video_b": "D0165T.mp4",
-            "verified_signer_a": "qipedc_signer_02",
-            "verified_signer_b": "qipedc_signer_02",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1663
-          },
-          {
-            "label": "không cho",
-            "video_a": "D0033N.mp4",
-            "video_b": "D0033T.mp4",
-            "verified_signer_a": "qipedc_signer_01",
-            "verified_signer_b": "qipedc_signer_01",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1059
+            "mid_frame_mad": 0.5513
           },
           {
             "label": "không quen",
@@ -1461,16 +3024,7 @@
             "verified_signer_a": "qipedc_signer_01",
             "verified_signer_b": "qipedc_signer_01",
             "same_verified_signer": true,
-            "mid_frame_mad": 0.1494
-          },
-          {
-            "label": "kẹo",
-            "video_a": "W01743N.mp4",
-            "video_b": "W01743T.mp4",
-            "verified_signer_a": "qipedc_signer_03",
-            "verified_signer_b": "qipedc_signer_03",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.0894
+            "mid_frame_mad": 0.6154
           },
           {
             "label": "muốn",
@@ -1479,7 +3033,16 @@
             "verified_signer_a": "qipedc_signer_03",
             "verified_signer_b": "qipedc_signer_03",
             "same_verified_signer": true,
-            "mid_frame_mad": 0.1761
+            "mid_frame_mad": 0.5754
+          },
+          {
+            "label": "mùa xuân",
+            "video_a": "W02272N.mp4",
+            "video_b": "W02272T.mp4",
+            "verified_signer_a": "qipedc_signer_03",
+            "verified_signer_b": "qipedc_signer_03",
+            "same_verified_signer": true,
+            "mid_frame_mad": 0.5521
           },
           {
             "label": "mới",
@@ -1488,61 +3051,7 @@
             "verified_signer_a": "qipedc_signer_03",
             "verified_signer_b": "qipedc_signer_03",
             "same_verified_signer": true,
-            "mid_frame_mad": 0.2887
-          },
-          {
-            "label": "phở",
-            "video_a": "W02696N.mp4",
-            "video_b": "W02696T.mp4",
-            "verified_signer_a": "qipedc_signer_03",
-            "verified_signer_b": "qipedc_signer_03",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1484
-          },
-          {
-            "label": "quả dừa",
-            "video_a": "W02732N.mp4",
-            "video_b": "W02732T.mp4",
-            "verified_signer_a": "qipedc_signer_03",
-            "verified_signer_b": "qipedc_signer_03",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.0893
-          },
-          {
-            "label": "sữa",
-            "video_a": "W03042B.mp4",
-            "video_b": "W03042T.mp4",
-            "verified_signer_a": "qipedc_signer_02",
-            "verified_signer_b": "qipedc_signer_02",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1422
-          },
-          {
-            "label": "thông minh",
-            "video_a": "W03288N.mp4",
-            "video_b": "W03288T.mp4",
-            "verified_signer_a": "qipedc_signer_03",
-            "verified_signer_b": "qipedc_signer_03",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1447
-          },
-          {
-            "label": "thơm",
-            "video_a": "W03314N.mp4",
-            "video_b": "W03314T.mp4",
-            "verified_signer_a": "qipedc_signer_05",
-            "verified_signer_b": "qipedc_signer_05",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1041
-          },
-          {
-            "label": "tiếp tục",
-            "video_a": "W03421N.mp4",
-            "video_b": "W03421T.mp4",
-            "verified_signer_a": "qipedc_signer_05",
-            "verified_signer_b": "qipedc_signer_05",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.0869
+            "mid_frame_mad": 0.6979
           },
           {
             "label": "từ chối",
@@ -1551,37 +3060,10 @@
             "verified_signer_a": "qipedc_signer_02",
             "verified_signer_b": "qipedc_signer_02",
             "same_verified_signer": true,
-            "mid_frame_mad": 0.1649
-          },
-          {
-            "label": "xem",
-            "video_a": "D0192N.mp4",
-            "video_b": "D0192T.mp4",
-            "verified_signer_a": "qipedc_signer_01",
-            "verified_signer_b": "qipedc_signer_01",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1421
-          },
-          {
-            "label": "yếu",
-            "video_a": "W04059N.mp4",
-            "video_b": "W04059T.mp4",
-            "verified_signer_a": "qipedc_signer_04",
-            "verified_signer_b": "qipedc_signer_04",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1264
-          },
-          {
-            "label": "ông ngoại",
-            "video_a": "W02575B.mp4",
-            "video_b": "W02575T.mp4",
-            "verified_signer_a": "qipedc_signer_02",
-            "verified_signer_b": "qipedc_signer_02",
-            "same_verified_signer": true,
-            "mid_frame_mad": 0.1938
+            "mid_frame_mad": 0.5729
           }
         ],
-        "split_recommendation": "Assign all 5 QIPEDC actors to train split because individual QIPEDC actors only cover subsets of classes (2-21/30) and include 26 re-watermarked duplicate pairs; keeping val and test 100% on multi-signer VSL-v2 guarantees identical val/test domain distribution and zero duplicate/actor leakage."
+        "split_recommendation": "Assign all 5 QIPEDC actors to train split because individual QIPEDC actors only cover subsets of classes (2-15/80 across 34 classes total) and include 11 re-watermarked duplicate pairs; keeping val and test 100% on multi-signer VSL-v2 guarantees identical val/test domain distribution, 80/80 class coverage, and zero duplicate/actor leakage."
       },
       "kaggle_vsl_v2": {
         "dataset_slug": "nguyenanfms/vsl-vietnamese-sign-language-v2",
@@ -1596,142 +3078,145 @@
           "raw/raw/VSL400/Part_7/split_7/front_view.json"
         ],
         "total_vsl400_catalog_entries": 24753,
-        "num_clips": 1930,
+        "num_clips": 5029,
         "num_verified_signers": 26,
-        "all_signers_cover_all_30_classes": true,
+        "min_signers_per_class": 25,
+        "max_signers_per_class": 26,
+        "min_classes_covered_per_signer": 79,
+        "all_signers_cover_all_80_classes": false,
         "signers": [
           {
             "signer_id": "vsl2_signer_001",
-            "num_clips": 67,
-            "num_classes_covered": 30
+            "num_clips": 173,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_002",
-            "num_clips": 63,
-            "num_classes_covered": 30
+            "num_clips": 169,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_003",
-            "num_clips": 61,
-            "num_classes_covered": 30
+            "num_clips": 166,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_004",
-            "num_clips": 68,
-            "num_classes_covered": 30
+            "num_clips": 170,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_006",
-            "num_clips": 68,
-            "num_classes_covered": 30
+            "num_clips": 168,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_007",
-            "num_clips": 61,
-            "num_classes_covered": 30
+            "num_clips": 163,
+            "num_classes_covered": 79
           },
           {
             "signer_id": "vsl2_signer_008",
-            "num_clips": 60,
-            "num_classes_covered": 30
+            "num_clips": 165,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_009",
-            "num_clips": 81,
-            "num_classes_covered": 30
+            "num_clips": 212,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_010",
-            "num_clips": 73,
-            "num_classes_covered": 30
+            "num_clips": 187,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_011",
-            "num_clips": 73,
-            "num_classes_covered": 30
+            "num_clips": 199,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_012",
-            "num_clips": 71,
-            "num_classes_covered": 30
+            "num_clips": 174,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_013",
-            "num_clips": 62,
-            "num_classes_covered": 30
+            "num_clips": 165,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_014",
-            "num_clips": 75,
-            "num_classes_covered": 30
+            "num_clips": 199,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_015",
-            "num_clips": 87,
-            "num_classes_covered": 30
+            "num_clips": 244,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_016",
-            "num_clips": 66,
-            "num_classes_covered": 30
+            "num_clips": 175,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_018",
-            "num_clips": 63,
-            "num_classes_covered": 30
+            "num_clips": 163,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_019",
-            "num_clips": 62,
-            "num_classes_covered": 30
+            "num_clips": 162,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_020",
-            "num_clips": 84,
-            "num_classes_covered": 30
+            "num_clips": 211,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_021",
-            "num_clips": 63,
-            "num_classes_covered": 30
+            "num_clips": 165,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_022",
-            "num_clips": 66,
-            "num_classes_covered": 30
+            "num_clips": 172,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_023",
-            "num_clips": 67,
-            "num_classes_covered": 30
+            "num_clips": 174,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_024",
-            "num_clips": 138,
-            "num_classes_covered": 30
+            "num_clips": 354,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_025",
-            "num_clips": 80,
-            "num_classes_covered": 30
+            "num_clips": 208,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_026",
-            "num_clips": 156,
-            "num_classes_covered": 30
+            "num_clips": 380,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_027",
-            "num_clips": 60,
-            "num_classes_covered": 30
+            "num_clips": 160,
+            "num_classes_covered": 80
           },
           {
             "signer_id": "vsl2_signer_028",
-            "num_clips": 55,
-            "num_classes_covered": 30
+            "num_clips": 151,
+            "num_classes_covered": 80
           }
         ],
-        "split_recommendation": "Split all 26 verified VSL-v2 studio signers disjointly across train (~18 signers), val (~4 signers), and test (~4 signers) for ~100% class coverage (30/30 classes), ~9-12 clips/class in both val and test, identical val/test domain distribution, and 0% signer leakage."
+        "split_recommendation": "Split all 26 verified VSL-v2 studio signers disjointly across train (~18 signers), val (~4 signers), and test (~4 signers) for 100% class coverage (80/80 classes), ~8-12 clips/class in both val and test, identical val/test domain distribution, and 0% signer leakage."
       }
     }
   },
@@ -1746,170 +3231,321 @@
       "test": 0.15
     },
     "actual_ratios": {
-      "train": 0.7015,
-      "val": 0.1455,
-      "test": 0.153
+      "train": 0.7031,
+      "val": 0.1475,
+      "test": 0.1493
     },
-    "total_samples": 2020,
+    "total_samples": 5090,
     "excluded_invalid_samples": 0,
     "total_signers": 31,
-    "total_classes": 30,
+    "total_classes": 80,
     "all_classes": [
+      "anh",
+      "buổi chiều",
       "buổi sáng",
       "buổi trưa",
       "buổi tối",
+      "báo cáo",
+      "bây giờ",
+      "bố",
+      "cao (người)",
+      "cao (đồ vật)",
+      "chăm chỉ",
+      "chạy",
+      "chậm chạp",
       "chị",
-      "con chó",
-      "con mèo",
+      "có",
+      "cô",
+      "công ty",
       "công viên",
-      "dỗi",
+      "cũ",
+      "cười",
+      "cảm thấy",
+      "cảm ơn",
+      "cần",
+      "cậu",
+      "dài",
+      "dũng cảm",
+      "dụng cụ học tập",
+      "dừng lại",
+      "em",
       "giúp đỡ",
-      "gạo",
-      "hứa",
-      "không cho",
+      "giỏi",
+      "giới thiệu",
+      "gần",
+      "học",
+      "học sinh",
+      "không cần",
       "không nên",
       "không quen",
-      "kẹo",
+      "khỏe",
+      "laptop",
+      "làm bài tập",
+      "làm việc",
+      "lười biếng",
       "muốn",
       "mùa hè",
+      "mùa thu",
+      "mùa xuân",
+      "mùa đông",
+      "mũ bảo hiểm",
+      "mạnh",
+      "mẹ",
+      "mệt",
       "mới",
-      "phở",
-      "quả dừa",
-      "sữa",
-      "thông minh",
-      "thơm",
-      "tiếp tục",
-      "trứng",
+      "nghe",
+      "nghỉ ngơi",
+      "ngày",
+      "nhà",
+      "nhà trọ",
+      "nhầm lẫn",
+      "nói",
+      "nước",
+      "sinh viên",
+      "sách",
+      "thay đổi",
+      "thích",
+      "trường đại học",
+      "trễ",
+      "tìm",
       "từ chối",
-      "xem",
-      "yếu",
-      "ông ngoại",
-      "ông nội"
+      "uống",
+      "viết",
+      "xin lỗi",
+      "ăn",
+      "đau",
+      "đi",
+      "đắt",
+      "đẹp (người)",
+      "đẹp (vật)",
+      "đọc",
+      "đồng ý"
     ],
     "splits": {
       "train": {
-        "num_samples": 1417,
-        "ratio": 0.7015,
-        "num_signers": 22,
+        "num_samples": 3579,
+        "ratio": 0.7031,
+        "num_signers": 23,
         "signers": [
           "qipedc_signer_01",
           "qipedc_signer_02",
           "qipedc_signer_03",
           "qipedc_signer_04",
           "qipedc_signer_05",
-          "vsl2_signer_001",
-          "vsl2_signer_002",
-          "vsl2_signer_003",
           "vsl2_signer_004",
+          "vsl2_signer_006",
+          "vsl2_signer_007",
           "vsl2_signer_008",
           "vsl2_signer_009",
-          "vsl2_signer_010",
-          "vsl2_signer_011",
           "vsl2_signer_012",
+          "vsl2_signer_013",
           "vsl2_signer_014",
-          "vsl2_signer_015",
+          "vsl2_signer_016",
           "vsl2_signer_018",
           "vsl2_signer_019",
-          "vsl2_signer_021",
+          "vsl2_signer_020",
           "vsl2_signer_022",
+          "vsl2_signer_023",
           "vsl2_signer_024",
-          "vsl2_signer_026"
+          "vsl2_signer_026",
+          "vsl2_signer_027",
+          "vsl2_signer_028"
         ],
-        "num_classes": 30,
-        "min_samples_per_class": 41,
-        "max_samples_per_class": 66,
-        "avg_samples_per_class": 47.23,
+        "num_classes": 80,
+        "min_samples_per_class": 38,
+        "max_samples_per_class": 63,
+        "avg_samples_per_class": 44.74,
         "class_counts": {
-          "buổi sáng": 42,
-          "buổi trưa": 42,
-          "buổi tối": 41,
-          "chị": 60,
-          "con chó": 47,
-          "con mèo": 42,
-          "công viên": 47,
-          "dỗi": 46,
+          "anh": 58,
+          "buổi chiều": 42,
+          "buổi sáng": 43,
+          "buổi trưa": 44,
+          "buổi tối": 43,
+          "báo cáo": 46,
+          "bây giờ": 49,
+          "bố": 52,
+          "cao (người)": 40,
+          "cao (đồ vật)": 41,
+          "chăm chỉ": 40,
+          "chạy": 42,
+          "chậm chạp": 47,
+          "chị": 58,
+          "có": 41,
+          "cô": 50,
+          "công ty": 42,
+          "công viên": 46,
+          "cũ": 40,
+          "cười": 40,
+          "cảm thấy": 42,
+          "cảm ơn": 40,
+          "cần": 41,
+          "cậu": 46,
+          "dài": 51,
+          "dũng cảm": 42,
+          "dụng cụ học tập": 41,
+          "dừng lại": 42,
+          "em": 58,
           "giúp đỡ": 49,
-          "gạo": 43,
-          "hứa": 42,
-          "không cho": 43,
-          "không nên": 48,
-          "không quen": 43,
-          "kẹo": 46,
-          "muốn": 55,
-          "mùa hè": 66,
-          "mới": 42,
-          "phở": 42,
-          "quả dừa": 42,
-          "sữa": 44,
-          "thông minh": 46,
-          "thơm": 59,
-          "tiếp tục": 52,
-          "trứng": 46,
-          "từ chối": 52,
-          "xem": 53,
-          "yếu": 41,
-          "ông ngoại": 48,
-          "ông nội": 48
+          "giỏi": 41,
+          "giới thiệu": 42,
+          "gần": 42,
+          "học": 40,
+          "học sinh": 38,
+          "không cần": 43,
+          "không nên": 49,
+          "không quen": 44,
+          "khỏe": 40,
+          "laptop": 43,
+          "làm bài tập": 46,
+          "làm việc": 56,
+          "lười biếng": 46,
+          "muốn": 57,
+          "mùa hè": 63,
+          "mùa thu": 48,
+          "mùa xuân": 45,
+          "mùa đông": 49,
+          "mũ bảo hiểm": 42,
+          "mạnh": 40,
+          "mẹ": 41,
+          "mệt": 40,
+          "mới": 43,
+          "nghe": 54,
+          "nghỉ ngơi": 42,
+          "ngày": 61,
+          "nhà": 42,
+          "nhà trọ": 44,
+          "nhầm lẫn": 41,
+          "nói": 40,
+          "nước": 42,
+          "sinh viên": 38,
+          "sách": 43,
+          "thay đổi": 41,
+          "thích": 54,
+          "trường đại học": 46,
+          "trễ": 42,
+          "tìm": 41,
+          "từ chối": 54,
+          "uống": 40,
+          "viết": 38,
+          "xin lỗi": 43,
+          "ăn": 40,
+          "đau": 51,
+          "đi": 41,
+          "đắt": 40,
+          "đẹp (người)": 43,
+          "đẹp (vật)": 44,
+          "đọc": 40,
+          "đồng ý": 40
         },
         "source_counts": {
-          "kaggle_vsl": 90,
-          "kaggle_vsl_v2": 1327
+          "kaggle_vsl": 61,
+          "kaggle_vsl_v2": 3518
         },
         "source_ratios": {
-          "kaggle_vsl": 0.0635,
-          "kaggle_vsl_v2": 0.9365
+          "kaggle_vsl": 0.017,
+          "kaggle_vsl_v2": 0.983
         },
         "missing_classes": [],
         "csv_path": "data\\splits\\train.csv"
       },
       "val": {
-        "num_samples": 294,
-        "ratio": 0.1455,
+        "num_samples": 751,
+        "ratio": 0.1475,
         "num_signers": 4,
         "signers": [
-          "vsl2_signer_006",
-          "vsl2_signer_013",
-          "vsl2_signer_020",
-          "vsl2_signer_025"
+          "vsl2_signer_001",
+          "vsl2_signer_002",
+          "vsl2_signer_015",
+          "vsl2_signer_021"
         ],
-        "num_classes": 30,
+        "num_classes": 80,
         "min_samples_per_class": 8,
         "max_samples_per_class": 16,
-        "avg_samples_per_class": 9.8,
+        "avg_samples_per_class": 9.39,
         "class_counts": {
+          "anh": 14,
+          "buổi chiều": 8,
           "buổi sáng": 8,
           "buổi trưa": 8,
           "buổi tối": 8,
-          "chị": 13,
-          "con chó": 10,
-          "con mèo": 8,
+          "báo cáo": 9,
+          "bây giờ": 12,
+          "bố": 12,
+          "cao (người)": 8,
+          "cao (đồ vật)": 8,
+          "chăm chỉ": 8,
+          "chạy": 8,
+          "chậm chạp": 8,
+          "chị": 14,
+          "có": 9,
+          "cô": 15,
+          "công ty": 10,
           "công viên": 10,
-          "dỗi": 8,
+          "cũ": 8,
+          "cười": 8,
+          "cảm thấy": 8,
+          "cảm ơn": 8,
+          "cần": 8,
+          "cậu": 12,
+          "dài": 11,
+          "dũng cảm": 8,
+          "dụng cụ học tập": 8,
+          "dừng lại": 9,
+          "em": 14,
           "giúp đỡ": 10,
-          "gạo": 8,
-          "hứa": 8,
-          "không cho": 11,
-          "không nên": 10,
-          "không quen": 8,
-          "kẹo": 9,
-          "muốn": 13,
+          "giỏi": 8,
+          "giới thiệu": 8,
+          "gần": 10,
+          "học": 8,
+          "học sinh": 8,
+          "không cần": 8,
+          "không nên": 8,
+          "không quen": 9,
+          "khỏe": 8,
+          "laptop": 8,
+          "làm bài tập": 8,
+          "làm việc": 10,
+          "lười biếng": 10,
+          "muốn": 11,
           "mùa hè": 16,
-          "mới": 8,
-          "phở": 9,
-          "quả dừa": 8,
-          "sữa": 9,
-          "thông minh": 8,
-          "thơm": 14,
-          "tiếp tục": 12,
-          "trứng": 9,
-          "từ chối": 12,
-          "xem": 10,
-          "yếu": 8,
-          "ông ngoại": 10,
-          "ông nội": 11
+          "mùa thu": 10,
+          "mùa xuân": 9,
+          "mùa đông": 10,
+          "mũ bảo hiểm": 9,
+          "mạnh": 9,
+          "mẹ": 8,
+          "mệt": 8,
+          "mới": 9,
+          "nghe": 12,
+          "nghỉ ngơi": 8,
+          "ngày": 15,
+          "nhà": 10,
+          "nhà trọ": 9,
+          "nhầm lẫn": 8,
+          "nói": 9,
+          "nước": 8,
+          "sinh viên": 8,
+          "sách": 10,
+          "thay đổi": 9,
+          "thích": 10,
+          "trường đại học": 11,
+          "trễ": 10,
+          "tìm": 8,
+          "từ chối": 10,
+          "uống": 8,
+          "viết": 8,
+          "xin lỗi": 9,
+          "ăn": 9,
+          "đau": 11,
+          "đi": 8,
+          "đắt": 8,
+          "đẹp (người)": 10,
+          "đẹp (vật)": 10,
+          "đọc": 8,
+          "đồng ý": 8
         },
         "source_counts": {
-          "kaggle_vsl_v2": 294
+          "kaggle_vsl_v2": 751
         },
         "source_ratios": {
           "kaggle_vsl_v2": 1.0
@@ -1918,54 +3554,103 @@
         "csv_path": "data\\splits\\val.csv"
       },
       "test": {
-        "num_samples": 309,
-        "ratio": 0.153,
-        "num_signers": 5,
+        "num_samples": 760,
+        "ratio": 0.1493,
+        "num_signers": 4,
         "signers": [
-          "vsl2_signer_007",
-          "vsl2_signer_016",
-          "vsl2_signer_023",
-          "vsl2_signer_027",
-          "vsl2_signer_028"
+          "vsl2_signer_003",
+          "vsl2_signer_010",
+          "vsl2_signer_011",
+          "vsl2_signer_025"
         ],
-        "num_classes": 30,
-        "min_samples_per_class": 9,
-        "max_samples_per_class": 14,
-        "avg_samples_per_class": 10.3,
+        "num_classes": 80,
+        "min_samples_per_class": 7,
+        "max_samples_per_class": 17,
+        "avg_samples_per_class": 9.5,
         "class_counts": {
-          "buổi sáng": 10,
-          "buổi trưa": 10,
-          "buổi tối": 9,
-          "chị": 11,
-          "con chó": 10,
-          "con mèo": 10,
-          "công viên": 10,
-          "dỗi": 10,
+          "anh": 12,
+          "buổi chiều": 8,
+          "buổi sáng": 9,
+          "buổi trưa": 8,
+          "buổi tối": 7,
+          "báo cáo": 10,
+          "bây giờ": 13,
+          "bố": 10,
+          "cao (người)": 8,
+          "cao (đồ vật)": 8,
+          "chăm chỉ": 8,
+          "chạy": 9,
+          "chậm chạp": 10,
+          "chị": 12,
+          "có": 8,
+          "cô": 12,
+          "công ty": 9,
+          "công viên": 11,
+          "cũ": 8,
+          "cười": 8,
+          "cảm thấy": 9,
+          "cảm ơn": 9,
+          "cần": 9,
+          "cậu": 11,
+          "dài": 10,
+          "dũng cảm": 9,
+          "dụng cụ học tập": 9,
+          "dừng lại": 8,
+          "em": 12,
           "giúp đỡ": 10,
-          "gạo": 9,
-          "hứa": 10,
-          "không cho": 10,
-          "không nên": 10,
-          "không quen": 10,
-          "kẹo": 10,
+          "giỏi": 8,
+          "giới thiệu": 8,
+          "gần": 8,
+          "học": 8,
+          "học sinh": 8,
+          "không cần": 8,
+          "không nên": 11,
+          "không quen": 8,
+          "khỏe": 8,
+          "laptop": 11,
+          "làm bài tập": 10,
+          "làm việc": 14,
+          "lười biếng": 10,
           "muốn": 13,
-          "mùa hè": 14,
-          "mới": 10,
-          "phở": 9,
-          "quả dừa": 10,
-          "sữa": 9,
-          "thông minh": 10,
-          "thơm": 12,
-          "tiếp tục": 10,
-          "trứng": 11,
+          "mùa hè": 17,
+          "mùa thu": 13,
+          "mùa xuân": 10,
+          "mùa đông": 14,
+          "mũ bảo hiểm": 9,
+          "mạnh": 8,
+          "mẹ": 8,
+          "mệt": 8,
+          "mới": 8,
+          "nghe": 11,
+          "nghỉ ngơi": 8,
+          "ngày": 13,
+          "nhà": 10,
+          "nhà trọ": 11,
+          "nhầm lẫn": 8,
+          "nói": 8,
+          "nước": 8,
+          "sinh viên": 8,
+          "sách": 9,
+          "thay đổi": 8,
+          "thích": 13,
+          "trường đại học": 11,
+          "trễ": 8,
+          "tìm": 8,
           "từ chối": 10,
-          "xem": 10,
-          "yếu": 10,
-          "ông ngoại": 11,
-          "ông nội": 11
+          "uống": 8,
+          "viết": 8,
+          "xin lỗi": 9,
+          "ăn": 8,
+          "đau": 10,
+          "đi": 8,
+          "đắt": 10,
+          "đẹp (người)": 10,
+          "đẹp (vật)": 8,
+          "đọc": 9,
+          "đồng ý": 8
         },
         "source_counts": {
-          "kaggle_vsl_v2": 309
+          "kaggle_vsl_v2": 760
         },
         "source_ratios": {
           "kaggle_vsl_v2": 1.0
@@ -2001,9 +3686,9 @@
     "random_seed": 42,
     "allow_hflip": false,
     "num_augmentations_per_video": 2,
-    "original_train_samples": 1417,
-    "generated_augmented_samples": 2834,
-    "total_train_augmented_samples": 4251,
+    "original_train_samples": 3579,
+    "generated_augmented_samples": 7158,
+    "total_train_augmented_samples": 10737,
     "skipped_invalid_samples": 0,
     "failed_videos": [],
     "train_only_guard_passed": true
