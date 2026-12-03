@@ -230,7 +230,7 @@ def run_production_pipeline(
         report_path=scope_report_path,
         class_list_path=class_list_path if eff_mode == "class_list" else None,
         mode=eff_mode,
-        top_k=scope_cfg.get("top_k", 30),
+        top_k=scope_cfg.get("top_k", 80),
         min_samples=min_samples,
         min_signers=min_signers,
         case_insensitive=bool(scope_cfg.get("case_insensitive_match", True)),
@@ -369,7 +369,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--num-aug",
         type=int,
         default=None,
-        help="Override number of augmented copies per original train video (default: 2, or 4 in --kaggle-only).",
+        help="Override number of augmented copies per original train video (default: 2).",
     )
     parser.add_argument(
         "--seed",

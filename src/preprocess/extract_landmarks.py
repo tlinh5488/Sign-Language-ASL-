@@ -393,15 +393,49 @@ def _close_worker_holistic() -> None:
         _WORKER_HOLISTIC = None
 
 
-def _init_worker(holistic_kwargs: dict[str, Any]) -> None:
+def _pin_worker_cpu_affinity(worker_idx: int, total_workers: int) -> None:
+    """On Windows, pin each Holistic worker process to a disjoint slice of logical
+    CPUs BEFORE initializing MediaPipe/XNNPACK so XNNPACK spin-wait threadpools
+    do not thrash across all worker processes."""
+    if sys.platform != "win32" or total_workers <= 1:
+        return
+    try:
+        import ctypes
+
+        total_cpus = os.cpu_count() or 1
+        if total_cpus < 2:
+            return
+        per_worker = max(1, total_cpus // total_workers)
+        start = (worker_idx * per_worker) % total_cpus
+        mask = 0
+        for offset in range(per_worker):
+            mask |= 1 << ((start + offset) % total_cpus)
+        if mask > 0:
+            kernel32 = ctypes.windll.kernel32
+            kernel32.SetProcessAffinityMask(kernel32.GetCurrentProcess(), ctypes.c_size_t(mask))
+    except Exception:
+        pass
+
+
+def _init_worker(
+    holistic_kwargs: dict[str, Any],
+    worker_id_queue: Any = None,
+    total_workers: int = 1,
+) -> None:
     """Initialize one persistent MediaPipe Holistic per worker process and pin
-    OpenMP/OpenCV thread counts to 1 to avoid multi-worker thread contention."""
+    CPU affinity + OpenMP/OpenCV thread counts to avoid multi-worker contention."""
     global _WORKER_HOLISTIC, _WORKER_HOLISTIC_CFG
     os.environ["OMP_NUM_THREADS"] = "1"
     os.environ["MKL_NUM_THREADS"] = "1"
     os.environ["OPENBLAS_NUM_THREADS"] = "1"
     os.environ["TF_NUM_INTEROP_THREADS"] = "1"
     os.environ["TF_NUM_INTRAOP_THREADS"] = "1"
+    if worker_id_queue is not None:
+        try:
+            wid = int(worker_id_queue.get_nowait())
+            _pin_worker_cpu_affinity(wid, total_workers)
+        except Exception:
+            pass
     try:
         import cv2
 
@@ -587,12 +621,40 @@ def _run_job_batch(
             if own_holistic:
                 _close_worker_holistic()
     else:
+        # Fast-path already-extracted files in parent process so workers only decode missing videos
+        todo_batch: list[tuple[int, dict[str, Any]]] = []
+        for idx, job in batch:
+            out_path = Path(job["abs_out"])
+            if out_path.exists() and not job["overwrite"]:
+                try:
+                    row = _index_row(job)
+                    _fill_stats(row, load_raw_landmarks(out_path))
+                    row["status"] = "skipped"
+                    results[idx] = row
+                    if progress:
+                        progress.update(1)
+                    continue
+                except Exception:
+                    pass
+            todo_batch.append((idx, job))
+
+        if not todo_batch:
+            return
+
+        import multiprocessing
+
+        ctx = multiprocessing.get_context("spawn")
+        wid_queue = ctx.Queue()
+        for w_i in range(workers):
+            wid_queue.put(w_i)
+
         with ProcessPoolExecutor(
             max_workers=workers,
+            mp_context=ctx,
             initializer=_init_worker,
-            initargs=(hk,),
+            initargs=(hk, wid_queue, workers),
         ) as ex:
-            futs = {ex.submit(_process_job, job): (idx, job) for idx, job in batch}
+            futs = {ex.submit(_process_job, job): (idx, job) for idx, job in todo_batch}
             for fut in as_completed(futs):
                 idx, job = futs[fut]
                 try:

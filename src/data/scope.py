@@ -252,6 +252,7 @@ def select_scope(
                 "label": lbl,
                 "slug": str(cmeta.get("slug") or slugify_label(lbl)),
                 "category": str(cmeta.get("category", "")),
+                "grammar_role": str(cmeta.get("grammar_role", "")),
                 "handedness": str(cmeta.get("handedness", "")),
                 "qipedc_variants": list(cmeta.get("qipedc_variants", [])),
                 "action_description": str(cmeta.get("action_description", "")),
