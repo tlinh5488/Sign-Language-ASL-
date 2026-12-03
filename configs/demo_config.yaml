@@ -15,6 +15,11 @@ preview_stride: 1        # (segment) dự đoán tạm mỗi N frame; máy yếu
 window: 48               # (sliding) số frame trong cửa sổ trượt
 cooldown: 18             # (sliding) số frame chờ sau mỗi từ được chốt
 
+# Khung hình webcam không vuông (Bước 13, xem docs/khung_hinh_webcam.md)
+frame_fix: "aspect"      # none | aspect (hiệu chỉnh tỉ lệ khung, tốt nhất khi đo) | crop (cắt vuông quanh người)
+crop_scale: 1.0          # (crop) >1 nới rộng khung cắt so với bố cục video huấn luyện
+crop_size: 0             # (crop) resize ảnh cắt về N×N; 0 = giữ độ phân giải
+
 # Câu
 clear_after_idle_sec: 0  # tự bắt đầu câu mới sau N giây không thấy tay; 0 = tắt (xóa tay bằng phím c)
 

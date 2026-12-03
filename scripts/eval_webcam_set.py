@@ -88,6 +88,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--top-k", type=int, default=3)
     ap.add_argument("--out", default="outputs/webcam_eval")
+    ap.add_argument("--frame-fix", choices=["none", "aspect", "crop"], default="aspect",
+                    help="Xử lý khung không vuông (Bước 13); nên giống frame_fix trong configs/demo_config.yaml")
     ap.add_argument("--compare-test", default="auto",
                     help="Thư mục kết quả scripts/evaluate.py của cùng mô hình ('auto' = theo model_card, 'none' = bỏ qua)")
     args = ap.parse_args(argv)
@@ -96,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
 
     model_path = REPO_ROOT / args.model
     meta = json.loads((REPO_ROOT / args.meta).read_text(encoding="utf-8"))
-    clf = SignClassifier(model_path, REPO_ROOT / args.meta)
+    clf = SignClassifier(model_path, REPO_ROOT / args.meta, frame_fix=args.frame_fix)
     class_names = clf.class_names
 
     meta_labels = [str(c["label"]) for c in meta.get("class_list", [])]
@@ -144,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     per_class.to_csv(out / "per_class.csv", encoding="utf-8-sig")
     per_signer.to_csv(out / "per_signer.csv", encoding="utf-8-sig")
     summary = {
-        "model": args.model, "n_videos": int(len(df)),
+        "model": args.model, "frame_fix": args.frame_fix, "n_videos": int(len(df)),
         "accuracy": round(float(df.correct.mean()), 4), f"top{args.top_k}_accuracy": round(float(df[topk_col].mean()), 4),
         "mean_hand_ratio": round(float(df.hand_ratio.mean()), 3),
         "weakest_classes": per_class.head(10)["accuracy"].to_dict(),
