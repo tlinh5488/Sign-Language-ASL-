@@ -261,3 +261,19 @@ python scripts/run_thien_preprocess.py --config configs/preprocess_config.yaml -
 # 3. Chạy lại Bước 2.2 -> 2.4 khi đã trích xuất xong raw landmarks (.npz)
 python scripts/run_thien_preprocess.py --config configs/preprocess_config.yaml --skip-extract
 ```
+
+---
+
+## 8. Hạn chế đã biết của bộ đặc trưng (kiểm tra lại ngày 03/12/2026)
+
+1. **Tăng cường 2x ở Giai đoạn 1 gần như bị chuẩn hóa triệt tiêu.** Landmark của 7.158 mẫu tăng cường được suy ra từ landmark video gốc (`derive_augmented: true`). Sau chuẩn hóa:
+   - tịnh tiến và co giãn mất tác dụng (gốc tọa độ ở tâm vai, chia độ rộng vai; tay lấy cổ tay làm gốc);
+   - đổi tốc độ mất tác dụng (mọi chuỗi đều resample về `L = 48`);
+   - độ sáng/tương phản/nhiễu ảnh không ảnh hưởng tới tọa độ landmark.
+
+   Chỉ còn **xoay ±8°** và **cắt đầu/cuối** tạo khác biệt, nên các mẫu tăng cường rất gần bản gốc. Vì vậy Phần 3 dùng thêm tăng cường **online trên landmark** (`src/train/dataset.py`: co giãn, nhiễu, che đoạn thời gian).
+2. **`mask` luôn là `True`** trong `data/features/*.npz` vì sau resample mọi khung đều có giá trị. Không dùng `mask` để biết khung nào thiếu tay.
+3. **6 mẫu train không phát hiện được tay** (2 video gốc + 4 bản tăng cường): `vsl2_noi_018193`, `vsl2_cau_022495` và các bản `_aug1`, `_aug2` của chúng. Chúng vẫn được giữ (có pose), ảnh hưởng không đáng kể trên 10.737 mẫu.
+4. **QIPEDC chỉ có trong train** (61 clip, 1280×720, 34/80 lớp), còn `val`/`test` 100% là VSL-v2 224×224, nên có thể lệch miền nhẹ.
+5. **Lệch miền khi chạy webcam:** dữ liệu huấn luyện là video studio 224×224 cắt sát người, nền sạch. Webcam laptop có góc rộng hơn, ánh sáng và phông nền khác, nên độ chính xác thực tế có thể thấp hơn số đo trên `test`. Cần quay thử bằng `src/data/collect_videos.py` và đo bằng `scripts/eval_webcam_set.py` trước khi trình bày.
+6. **Không làm mượt (`smooth_window = 0`)** khi tạo đặc trưng huấn luyện. Bộ suy luận realtime (`src/inference/predictor.py`) vì thế cũng mặc định không làm mượt để tránh lệch train/inference.
