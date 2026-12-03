@@ -278,6 +278,7 @@ Hướng dẫn đầy đủ (lệnh chạy, quay video tự kiểm tra, danh sá
 - Chốt từ theo từng ký hiệu trọn vẹn (hạ tay xuống thì chốt), giống cách tạo mẫu huấn luyện. Kiểm tra trên video ghép câu của 4 người ở tập test: 17/20 câu đúng hoàn toàn.
 - Chỉ chạy trực tiếp bằng webcam: xem lệnh trong hướng dẫn trên.
 - Khung webcam (4:3/16:9) khác khung vuông 224×224 của dữ liệu huấn luyện; mặc định `frame_fix: aspect` hiệu chỉnh tỉ lệ khung lúc suy luận (mô phỏng trên 160 video test: 16:9 từ 0.894 lên 0.925). So sánh với cách cắt vuông quanh người: [docs/khung_hinh_webcam.md](docs/khung_hinh_webcam.md).
+- Nếu webcam lệch > 20 điểm % so với test: fine-tune bằng video tự quay, đo công bằng theo từng người (leave-one-signer-out), không đụng split chính thức và `artifacts/final/`: [docs/finetune_webcam.md](docs/finetune_webcam.md).
 - Bộ kiểm tra webcam tự quay: mỗi người chạy `python scripts/record_webcam_set.py --signer <mã>` (14 từ × 3 lần, cấu hình ở `configs/webcam_test_set.yaml`), rồi `python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded` để đo accuracy theo từ/người và mức lệch miền so với tập test. Video tự quay không nằm trong git, cần sao lưu lên Drive.
 
 ---
