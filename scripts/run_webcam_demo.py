@@ -1,12 +1,7 @@
 """Demo nhận diện VSL thời gian thực qua Webcam cho Giai đoạn 4 (Linh).
 
-Chạy sau khi đã huấn luyện & export ONNX ở Giai đoạn 3:
-    # Chính: webcam trực tiếp
+Chỉ chạy trực tiếp từ webcam (sau khi đã huấn luyện & export ONNX ở Giai đoạn 3):
     python scripts/run_webcam_demo.py --camera 0
-    # Dự phòng: chạy cùng pipeline trên video quay sẵn (và ghi lại video kết quả)
-    python scripts/run_webcam_demo.py --video path/to/clip.mp4 --save-output outputs/demo_result.mp4
-    # Kiểm tra tự động không mở cửa sổ (in kết quả ra console)
-    python scripts/run_webcam_demo.py --video path/to/clip.mp4 --headless
 
 Phím tắt trên cửa sổ:
     - c: Xóa câu đang ghép
@@ -86,7 +81,6 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--model", default="artifacts/final/model.onnx")
     p.add_argument("--meta", default="data/features/feature_meta.json")
     p.add_argument("--camera", type=int, default=0, help="Chỉ số webcam (mặc định 0)")
-    p.add_argument("--video", default=None, help="Chạy trên file video thay cho webcam (phương án dự phòng)")
     p.add_argument("--conf", type=float, default=0.65, help="Ngưỡng tin cậy để chốt một từ vào câu")
     p.add_argument("--window", type=int, default=48, help="Số frame trong cửa sổ trượt")
     p.add_argument("--min-active", type=int, default=10, help="Số frame có tay tối thiểu để bắt đầu dự đoán")
@@ -95,10 +89,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
                    help="segment: chốt từ khi tay hạ xuống (khuyên dùng); sliding: chốt ngay khi đang ký")
     p.add_argument("--end-gap", type=int, default=8,
                    help="(segment) Số frame liên tiếp không thấy tay để coi là hết một ký hiệu (= max_gap lúc huấn luyện)")
-    p.add_argument("--save-output", default=None, help="Ghi video kết quả (đã vẽ chữ) ra file .mp4")
-    p.add_argument("--headless", action="store_true", help="Không mở cửa sổ, in kết quả ra console")
     p.add_argument("--mirror-display", action="store_true", help="Lật ảnh HIỂN THỊ như gương (không ảnh hưởng mô hình)")
-    p.add_argument("--max-frames", type=int, default=0, help="Dừng sau N frame (0 = không giới hạn)")
     return p
 
 
@@ -118,12 +109,10 @@ def run(args: argparse.Namespace) -> dict:
         mode=args.mode,
         end_gap=args.end_gap,
     )
-    source = args.video if args.video else args.camera
-    cap = cv2.VideoCapture(source)
+    cap = cv2.VideoCapture(args.camera)
     if not cap.isOpened():
-        raise RuntimeError(f"Không mở được nguồn video: {source!r}")
+        raise RuntimeError(f"Không mở được webcam số {args.camera}. Thử --camera 1 hoặc kiểm tra quyền camera.")
 
-    writer = None
     mp_holistic = mp.solutions.holistic
     mp_draw = mp.solutions.drawing_utils
     committed_words: list[str] = []
@@ -142,7 +131,7 @@ def run(args: argparse.Namespace) -> dict:
         min_tracking_confidence=0.4,
     ) as holistic:
         while True:
-            if paused and not args.headless:
+            if paused:
                 key = cv2.waitKey(30) & 0xFF
                 if key == ord(" "):
                     paused = False
@@ -152,6 +141,7 @@ def run(args: argparse.Namespace) -> dict:
 
             ok, frame = cap.read()
             if not ok:
+                print("Mất tín hiệu webcam.", flush=True)
                 break
             n_frames += 1
             h, w = frame.shape[:2]
@@ -164,75 +154,55 @@ def run(args: argparse.Namespace) -> dict:
             res = predictor.step(results_to_arrays(results))
             if res.committed_word:
                 committed_words.append(res.committed_word)
-                if args.headless:
-                    print(f"[frame {n_frames}] + {res.committed_word} ({res.confidence:.0%})", flush=True)
 
             now = time.perf_counter()
             fps = 0.9 * fps + 0.1 * (1.0 / max(1e-6, now - t_prev)) if n_frames > 1 else 0.0
             t_prev = now
 
-            if not args.headless or writer is not None or args.save_output:
-                vis = frame.copy()
-                if results.pose_landmarks:
-                    mp_draw.draw_landmarks(vis, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS)
-                if results.left_hand_landmarks:
-                    mp_draw.draw_landmarks(vis, results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS)
-                if results.right_hand_landmarks:
-                    mp_draw.draw_landmarks(vis, results.right_hand_landmarks, mp_holistic.HAND_CONNECTIONS)
-                if args.mirror_display:
-                    vis = cv2.flip(vis, 1)
+            vis = frame.copy()
+            if results.pose_landmarks:
+                mp_draw.draw_landmarks(vis, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS)
+            if results.left_hand_landmarks:
+                mp_draw.draw_landmarks(vis, results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS)
+            if results.right_hand_landmarks:
+                mp_draw.draw_landmarks(vis, results.right_hand_landmarks, mp_holistic.HAND_CONNECTIONS)
+            if args.mirror_display:
+                vis = cv2.flip(vis, 1)
 
-                if res.active and res.probs is not None:
-                    top = res.probs.argsort()[::-1][:3]
-                    status = "  |  ".join(
-                        f"{predictor.class_names[i]} {res.probs[i]:.0%}" for i in top if i < len(predictor.class_names)
-                    )
-                else:
-                    status = "Đang chờ tay..."
-                k = vis.shape[1] / 640.0  # co giãn chữ theo độ rộng khung (webcam 640 px, video VSL-v2 224 px)
+            if res.active and res.probs is not None:
+                top = res.probs.argsort()[::-1][:3]
+                status = "  |  ".join(
+                    f"{predictor.class_names[i]} {res.probs[i]:.0%}" for i in top if i < len(predictor.class_names)
+                )
+            else:
+                status = "Đang chờ tay..."
+            k = vis.shape[1] / 640.0  # co giãn chữ theo độ rộng khung webcam
 
-                def fs(base: int) -> int:
-                    return max(9, int(round(base * k)))
+            def fs(base: int) -> int:
+                return max(9, int(round(base * k)))
 
-                band_h = int(round(108 * k))
-                vis[:band_h] = (vis[:band_h] * 0.45).astype(vis.dtype)  # nền tối sau chữ
-                vis = draw_utf8_text(vis, status, (int(12 * k), int(10 * k)),
-                                     color_bgr=(0, 220, 0) if res.active else (0, 180, 255), font_size=fs(24))
-                vis = draw_utf8_text(vis, f"Từ: {' · '.join(res.sentence[-8:])}", (int(12 * k), int(44 * k)), font_size=fs(20))
-                vis = draw_utf8_text(vis, f"Câu: {predictor.sentence_text()}", (int(12 * k), int(74 * k)),
-                                     color_bgr=(255, 255, 0), font_size=fs(22))
-                vis = draw_utf8_text(vis, f"FPS {fps:.1f}", (vis.shape[1] - int(110 * k), vis.shape[0] - int(32 * k)), font_size=fs(18))
+            band_h = int(round(108 * k))
+            vis[:band_h] = (vis[:band_h] * 0.45).astype(vis.dtype)  # nền tối sau chữ
+            vis = draw_utf8_text(vis, status, (int(12 * k), int(10 * k)),
+                                 color_bgr=(0, 220, 0) if res.active else (0, 180, 255), font_size=fs(24))
+            vis = draw_utf8_text(vis, f"Từ: {' · '.join(res.sentence[-8:])}", (int(12 * k), int(44 * k)), font_size=fs(20))
+            vis = draw_utf8_text(vis, f"Câu: {predictor.sentence_text()}", (int(12 * k), int(74 * k)),
+                                 color_bgr=(255, 255, 0), font_size=fs(22))
+            vis = draw_utf8_text(vis, f"FPS {fps:.1f}", (vis.shape[1] - int(110 * k), vis.shape[0] - int(32 * k)), font_size=fs(18))
 
-                if args.save_output:
-                    if writer is None:
-                        out_path = Path(args.save_output)
-                        out_path.parent.mkdir(parents=True, exist_ok=True)
-                        src_fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
-                        writer = cv2.VideoWriter(
-                            str(out_path), cv2.VideoWriter_fourcc(*"mp4v"), float(src_fps), (vis.shape[1], vis.shape[0])
-                        )
-                    writer.write(vis)
-
-                if not args.headless:
-                    cv2.imshow("VSL Real-time Recognition", vis)
-                    key = cv2.waitKey(1) & 0xFF
-                    if key in (ord("q"), 27):
-                        break
-                    elif key == ord("c"):
-                        predictor.clear_sentence()
-                    elif key == ord("s"):
-                        predictor.speak_sentence_async()
-                    elif key == ord(" "):
-                        paused = True
-
-            if args.max_frames and n_frames >= args.max_frames:
+            cv2.imshow("VSL Real-time Recognition", vis)
+            key = cv2.waitKey(1) & 0xFF
+            if key in (ord("q"), 27):
                 break
+            elif key == ord("c"):
+                predictor.clear_sentence()
+            elif key == ord("s"):
+                predictor.speak_sentence_async()
+            elif key == ord(" "):
+                paused = True
 
     cap.release()
-    if writer is not None:
-        writer.release()
-    if not args.headless:
-        cv2.destroyAllWindows()
+    cv2.destroyAllWindows()
 
     summary = {
         "frames": n_frames,
@@ -240,8 +210,7 @@ def run(args: argparse.Namespace) -> dict:
         "sentence": predictor.sentence_text(),
         "fps": round(fps, 1),
     }
-    if args.headless:
-        print(f"[kết quả] {summary}", flush=True)
+    print(f"[kết quả] {summary}", flush=True)
     return summary
 
 

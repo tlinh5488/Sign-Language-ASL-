@@ -1,5 +1,5 @@
 """Tests Phần 4 (Linh): chọn nhãn theo mô hình, không làm mượt lệch train, ghép câu,
-và chạy script webcam ở chế độ không cửa sổ trên file video (phương án dự phòng)."""
+chốt từ theo trọn ký hiệu, và script chỉ chạy trực tiếp từ webcam."""
 
 from __future__ import annotations
 
@@ -99,29 +99,12 @@ def test_segment_mode_commits_once_after_hands_drop(tmp_path: Path) -> None:
     assert committed[2] is not None and len(pred.sentence) == 1
 
 
-def test_webcam_script_runs_headless_on_video_file(tmp_path: Path) -> None:
-    cv2 = pytest.importorskip("cv2")
-    pytest.importorskip("mediapipe")
+def test_webcam_script_is_live_only() -> None:
     import scripts.run_webcam_demo as app
 
-    labels = [f"lop_{i}" for i in range(4)]
-    onnx_path, _ = _make_model(tmp_path, 4, labels)
-    meta_path = tmp_path / "feature_meta.json"
-    meta_path.write_text(json.dumps(_meta(4, labels)), encoding="utf-8")
-
-    video = tmp_path / "clip.mp4"
-    w = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*"mp4v"), 25.0, (320, 240))
-    for t in range(15):
-        frame = np.full((240, 320, 3), 40 + 5 * t, dtype=np.uint8)
-        w.write(frame)
-    w.release()
-
-    out_video = tmp_path / "out.mp4"
-    args = app.build_arg_parser().parse_args(
-        ["--model", str(onnx_path), "--meta", str(meta_path), "--video", str(video),
-         "--headless", "--save-output", str(out_video)]
-    )
-    summary = app.run(args)
-    assert summary["frames"] == 15
-    assert isinstance(summary["words"], list)
-    assert out_video.exists() and out_video.stat().st_size > 0
+    parser = app.build_arg_parser()
+    args = parser.parse_args([])
+    assert args.camera == 0 and args.mode == "segment"
+    for removed in (["--video", "x.mp4"], ["--headless"], ["--save-output", "x.mp4"]):
+        with pytest.raises(SystemExit):
+            parser.parse_args(removed)
