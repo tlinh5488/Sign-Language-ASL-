@@ -39,9 +39,9 @@ kaggle:
   id_column: "ID"
   video_column: "VIDEO"
   label_column: "LABEL"
-  # Visually-verified physical human actor map (prevents same person appearing under B/T/N)
+  # Visually-verified physical human actor map (prevents same person appearing under B/T/N/common)
   verified_signer_map_path: "configs/qipedc_signer_map.json"
-  # Fallback regional suffix map for unmapped clips outside the verified 90-clip audit
+  # Fallback regional suffix map for unmapped clips outside the verified 61-clip audit
   region_suffix_map:
     B: "kaggle_signer_north"
     N: "kaggle_signer_south"
@@ -50,9 +50,9 @@ kaggle:
 
 # Secondary public Kaggle VSL dataset for multi-signer diversity & scale
 # 472 glosses, 26,446 canonical front-view cropped clips (VSL400 + online, CC BY 4.0)
-# 151 overlapping glosses with QIPEDC; all 30 curated classes in class_list.json
-# overlap both datasets (55-93 verified VSL400 clips/class across 26 studio signers
-# + 3 QIPEDC clips/class across 5 visually-verified actors = 2,020 real clips).
+# All 80 curated daily-conversation classes in class_list.json v2.0 are Tier-1
+# VSL400 classes (54-93 verified clips/class across 25-26 studio signers = 5,029 VSL-v2
+# clips + 61 verified QIPEDC clips = 5,090 real clips total).
 kaggle_v2:
   dataset_slug: "nguyenanfms/vsl-vietnamese-sign-language-v2"
   source_name: "kaggle_vsl_v2"
@@ -69,7 +69,7 @@ scope:
   # Supported modes: "class_list", "top_k", "min_samples", "all"
   mode: "class_list"
   class_list_path: "configs/class_list.json"
-  top_k: 30
+  top_k: 80
   min_samples_per_class: 1
   min_signers_per_class: 1
   # Default (Phương án 1): 100% Dual Kaggle VSL (QIPEDC + VSL-v2, no self-recording).
@@ -114,7 +114,7 @@ augmentation:
   random_seed: 42
   num_augments_per_sample: 2
   # Unified 2x multiplier across data_config.yaml, split_report.json, augment_report.json & README.md
-  # (With ~1,400+ real train clips from 2,020 total clips, 2x yields ~4,200+ train clips / ~140+ per class)
+  # (With ~3,560+ real train clips from 5,090 total clips across 80 classes, 2x yields ~10,680+ train clips)
   kaggle_only_num_augments_per_sample: 2
   # IMPORTANT: Horizontal flip is FALSE by default because asymmetric VSL signs
   # depend on dominant-hand handedness and spatial directionality.

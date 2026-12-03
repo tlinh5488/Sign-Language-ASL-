@@ -13,7 +13,7 @@ Mô hình nhận diện ngôn ngữ ký hiệu rất dễ bị học thuộc đ�
 | --- | --- | --- |
 | Số người quay riêng biệt (`signer_id`) | **≥ 3 người** (để đủ 3 tập `train`, `val`, `test`) | **6 – 12 người** (đa dạng giới tính, vóc dáng, tốc độ tay) |
 | Số lần quay / ký hiệu / người (`--num-takes`) | **3 lần** | **5 lần** (giúp tập train phong phú mà vẫn giữ chất lượng cao) |
-| Độ phủ nhãn mỗi người | Mỗi người quay đủ bộ ký hiệu trong `configs/class_list.json` | Ưu tiên quay trọn bộ 30 ký hiệu cốt lõi cho từng `signer_id` |
+| Độ phủ nhãn mỗi người | Mỗi người quay đủ bộ ký hiệu trong `configs/class_list.json` | Ưu tiên quay trọn bộ **80 ký hiệu giao tiếp ghép câu cốt lõi** (`class_id` `0..79`) cho từng `signer_id` |
 | Thời lượng mỗi clip (`--duration`) | `2.0 – 3.0 giây` | **2.5 giây** (mặc định của `collect_videos.py`) |
 
 > **Lưu ý chống rò rỉ dữ liệu (Zero Signer Leakage):** Một cá nhân **chỉ được mang duy nhất một `signer_id`** xuyên suốt mọi buổi quay (kể cả quay khác ngày, khác áo, khác phòng). Không được đổi `signer_id` của cùng một người vì sẽ làm rò rỉ sang tập `val`/`test`.
@@ -116,7 +116,7 @@ Trước khi ghi hình bất kỳ tình nguyện viên nào, người phụ trá
 - [ ] Giải thích rõ mục đích thu thập: chỉ phục vụ nghiên cứu và huấn luyện mô hình nhận diện VSL trong phạm vi đồ án/dự án.
 - [ ] Người tham gia tự nguyện đồng ý ghi hình khuôn mặt và cử chỉ tay (khuyến nghị lưu xác nhận đồng thuận bằng văn bản/biểu mẫu riêng).
 - [ ] Dữ liệu lưu trong hệ thống chỉ gắn mã ẩn danh (`signer_id`), không gắn tên thật hay thông tin định danh cá nhân trong tên file và file CSV.
-- [ ] Video thô (`data/raw/`) nằm trong `.gitignore` và **không được push lên kho Git công khai**.
+- [ ] Với dữ liệu tình nguyện viên tự quay qua webcam (`data/raw/self_recorded/`), không gắn thông tin định danh cá nhân và không công khai khi chưa có sự đồng thuận rõ ràng của người tham gia (riêng 2 bộ dữ liệu công khai QIPEDC Apache 2.0 và VSL-v2 CC BY 4.0 trong `data/raw/kaggle_vsl*` đã được cấp phép nghiên cứu công khai).
 - [ ] Người tham gia có quyền yêu cầu xóa toàn bộ clip gắn với `signer_id` của mình trước khi đóng băng bộ dữ liệu.
 
 ---
@@ -182,43 +182,43 @@ Kiểm tra nhanh `data/manifests/quality_report.json`:
 
 ---
 
-## 9. Chế độ chỉ dùng Dataset Kaggle (Không tự quay — Phương án sản xuất Đa bộ dữ liệu)
+## 9. Chế độ chỉ dùng Dataset Kaggle (Không tự quay — Phương án sản xuất Đa bộ dữ liệu 80 lớp)
 
 ### 9.1. Lý do điều chỉnh Bước 2 từ tự quay webcam sang kết hợp 2 bộ dữ liệu VSL công khai đã kiểm chứng
-Trong kế hoạch gốc của Phần 1, Bước 2 dự kiến tự quay nhiều người qua webcam (`collect_videos.py`). Tuy nhiên, để tối ưu chất lượng học máy và tiến độ thực hiện (2–3 tuần), nhóm quyết định **lấy chế độ kết hợp 2 bộ dữ liệu VSL tiếng Việt công khai đã kiểm chứng (`--kaggle-only`) làm phương án chính**, đồng thời vẫn duy trì đầy đủ công cụ `src/data/collect_videos.py` cho nhu cầu quay bổ sung về sau:
+Trong kế hoạch gốc của Phần 1, Bước 2 dự kiến tự quay nhiều người qua webcam (`collect_videos.py`). Tuy nhiên, để tối ưu chất lượng học máy và tiến độ thực hiện (2–3 tuần), nhóm quyết định **lấy chế độ kết hợp 2 bộ dữ liệu VSL tiếng Việt công khai đã kiểm chứng (`--kaggle-only`) trên 80 lớp từ vựng giao tiếp ghép câu hàng ngày (`class_id` `0..79`) làm phương án sản xuất chính**, đồng thời vẫn duy trì đầy đủ công cụ `src/data/collect_videos.py` cho nhu cầu quay bổ sung về sau:
 
-1. **Độ chuẩn xác ngôn ngữ học (Linguistic Accuracy):** Các clip QIPEDC (Bộ GD&ĐT) và VSL400 được thực hiện bởi giáo viên và người sử dụng Ngôn ngữ Ký hiệu Việt Nam chuyên nghiệp, tránh sai lệch hình tay/vị trí/biểu cảm so với việc sinh viên chưa qua đào tạo tự diễn.
-2. **Quy mô & độ đa dạng người ký hiệu vượt trội trong thời gian ngắn:** Kết hợp 2 nguồn cho ngay **2.020 video `.mp4` thật hợp lệ** trên **30 lớp** (**58–96 clip/lớp**, trung bình **67.33 clip/lớp**) từ **31 người thực hiện riêng biệt đã xác minh danh tính** — vượt xa quy mô khả thi khi tự quay thủ công trong 2–3 tuần.
-3. **Khả năng tái lập & kiểm toán minh bạch:** Mọi đường dẫn video, `signer_id` xác minh và báo cáo chất lượng (`quality_report.json`, `signer_verification_report.json`) đều có thể tái lập trực tiếp từ dữ liệu gốc công khai.
+1. **Độ chuẩn xác ngôn ngữ học & hỗ trợ ghép câu tự nhiên:** Các clip QIPEDC (Bộ GD&ĐT) và VSL400 được thực hiện bởi giáo viên và người sử dụng Ngôn ngữ Ký hiệu Việt Nam chuyên nghiệp, đi kèm phân vai ngữ pháp (`grammar_role`) cho toàn bộ **80 lớp** phục vụ khôi phục câu tiếng Việt tự nhiên (`src/preprocess/sentence_builder.py`).
+2. **Quy mô & độ đa dạng người ký hiệu vượt trội (Chuẩn vàng Tier 1):** Kết hợp 2 nguồn cho ngay **5.090 video `.mp4` thật hợp lệ** trên trọn bộ **80/80 lớp** (**54–96 clip/lớp**, trung bình **63.62 clip/lớp**) từ **31 người thực hiện riêng biệt đã xác minh danh tính** (**5** người QIPEDC + **26** người ký hiệu studio VSL400). *(Lưu ý kiểm toán phạm vi: 3 từ `Tôi`, `Bạn`, `Thầy` trong danh sách sơ bộ có 0 người quay studio VSL400 xác minh nên đã được thay thế bằng các từ đại từ/vai trò/giao tiếp Tier 1 để bảo đảm 100% của cả 80 lớp đều có 25–26 người quay studio VSL400 xác minh và phủ kín cả 3 tập `train`/`val`/`test`).*
+3. **Khả năng tái lập & kiểm toán minh bạch:** Mọi đường dẫn video, `signer_id` xác minh và báo cáo chất lượng (`quality_report.json`, `scope_report.json`, `signer_verification_report.json`) đều có thể tái lập trực tiếp từ dữ liệu gốc công khai.
 
-### 9.2. Thống kê chính xác 2 bộ dữ liệu sản xuất (`data/raw/` & `data/manifests/`)
+### 9.2. Thống kê chính xác 2 bộ dữ liệu sản xuất 80 lớp (`data/raw/` & `data/manifests/`)
 
-| Bộ dữ liệu | Nguồn (`source`) | Số clip hợp lệ (30 lớp) | Dung lượng `.mp4` thô | Người ký hiệu (`signer_id`) đã xác minh | Ghi chú kiểm toán |
+| Bộ dữ liệu | Nguồn (`source`) | Số clip hợp lệ (80 lớp) | Dung lượng `.mp4` thô | Người ký hiệu (`signer_id`) đã xác minh | Ghi chú kiểm toán |
 | --- | --- | ---: | ---: | --- | --- |
-| **`aresusayhi/vsl-vietnamese-sign-languages`** (QIPEDC v5, Apache 2.0) | `kaggle_vsl` | **90 clip** (3 clip/lớp, 1280×720) | **47.13 MiB** | **5 người thực hiện** (`qipedc_signer_01`..`qipedc_signer_05`) | Kiểm tra trực quan khung mặt + pixel MAD (`configs/qipedc_signer_map.json`): hậu tố `B`/`T`/`N` **không** phải 3 người khác nhau; **26 cặp clip trùng lặp** chỉ khác watermark góc đều được gom chung về cùng một `qipedc_signer_0X`. |
-| **`nguyenanfms/vsl-vietnamese-sign-language-v2`** (VSL-Cropped v8 / VSL400, CC BY 4.0) | `kaggle_vsl_v2` | **1.930 clip** (55–93 clip/lớp, TB 64.33, 224×224) | **222.79 MiB** | **26 người ký hiệu studio VSL400** (`vsl2_signer_001`..`vsl2_signer_028`) | Ánh xạ đầy đủ từ cả 7 phần `Part_1/split_1`..`Part_7/split_7/front_view.json` (100% clip có `signer_id` gốc, cả 26 người đều phủ 30/30 lớp; loại bỏ hoàn toàn `processed_augmented/` và mọi clip online chưa xác minh). |
-| **Tổng cộng (`scoped_manifest.csv`)** | `kaggle_vsl` + `kaggle_vsl_v2` | **2.020 clip** (58–96 clip/lớp, TB 67.33) | **269.92 MiB** *(278.23 MiB gồm metadata JSON)* | **31 người thực hiện duy nhất** | **0 clip lỗi/thiếu**, **0 clip tự quay**, sẵn sàng chia tập theo người không rò rỉ (`is_ready_for_kaggle_only_split: true`). |
+| **`aresusayhi/vsl-vietnamese-sign-languages`** (QIPEDC v5, Apache 2.0) | `kaggle_vsl` | **61 clip** (phủ 34/80 lớp, 0–3 clip/lớp, 1280×720) | **36.64 MiB** | **5 người thực hiện** (`qipedc_signer_01`..`qipedc_signer_05`) | Kiểm tra trực quan khung mặt trung tính + pixel MAD (`configs/qipedc_signer_map.json`): hậu tố `B`/`T`/`N`/không hậu tố **không** phải các người khác nhau; **11 cặp clip trùng lặp** chỉ khác watermark góc đều được gom chung về cùng một `qipedc_signer_0X`. |
+| **`nguyenanfms/vsl-vietnamese-sign-language-v2`** (VSL-Cropped v8 / VSL400, CC BY 4.0) | `kaggle_vsl_v2` | **5.029 clip** (phủ 80/80 lớp, 54–93 clip/lớp, TB 62.86, 224×224) | **557.97 MiB** | **26 người ký hiệu studio VSL400** (`vsl2_signer_001`..`vsl2_signer_028`) | Ánh xạ đầy đủ từ cả 7 phần `Part_1/split_1`..`Part_7/split_7/front_view.json` (100% clip có `signer_id` gốc, 25–26 người ký hiệu/lớp trên trọn bộ 80/80 lớp; loại bỏ hoàn toàn `processed_augmented/` và mọi clip online chưa xác minh). |
+| **Tổng cộng (`scoped_manifest.csv`)** | `kaggle_vsl` + `kaggle_vsl_v2` | **5.090 clip** (80/80 lớp, 54–96 clip/lớp, TB 63.62) | **594.61 MiB** *(602.92 MiB gồm metadata JSON/CSV/TSV)* | **31 người thực hiện duy nhất** | **0 clip lỗi/thiếu**, **0 clip tự quay**, `missing_classes = []`, sẵn sàng chia tập theo người không rò rỉ (`is_ready_for_kaggle_only_split: true`). |
 
 ### 9.3. Cách Bước 2 hoạt động ở chế độ `--kaggle-only`
 1. **Bỏ qua bước tự quay webcam (`collect_videos.py`):** Không cần tạo thư mục `data/raw/self_recorded/` hay file `data/manifests/self_manifest.csv`.
 2. **Xác minh `signer_id` thực tế & chuẩn hóa nhãn Unicode NFC:**
-   - Bộ QIPEDC (`kaggle_vsl`): dùng bảng ánh xạ người thực hiện đã kiểm chứng trực quan `configs/qipedc_signer_map.json` (`qipedc_signer_01`..`qipedc_signer_05`) thay vì gán mù theo hậu tố vùng `B`/`T`/`N`, đảm bảo cùng một người (và 26 cặp clip gắn watermark lại) không bao giờ bị tách sang hai tập `train`/`val`/`test` khác nhau.
-   - Bộ VSL-v2 (`kaggle_vsl_v2`): đọc trực tiếp `signer_id` gốc từ `raw/raw/VSL400/Part_1..Part_7/split_*/front_view.json` (`vsl2_signer_001`..`vsl2_signer_028`) với `require_verified_signer: true`; nhãn dạng viết hoa chữ cái đầu (ví dụ `"Giúp đỡ"`) được chuẩn hóa Unicode NFC về nhãn chuẩn (`"giúp đỡ"`) theo `configs/class_list.json`.
+   - Bộ QIPEDC (`kaggle_vsl`): dùng bảng ánh xạ người thực hiện đã kiểm chứng trực quan `configs/qipedc_signer_map.json` (`qipedc_signer_01`..`qipedc_signer_05` trên đủ 61 video) thay vì gán mù theo hậu tố vùng `B`/`T`/`N`, đảm bảo cùng một người (và 11 cặp clip gắn watermark lại) không bao giờ bị tách sang hai tập `train`/`val`/`test` khác nhau.
+   - Bộ VSL-v2 (`kaggle_vsl_v2`): đọc trực tiếp `signer_id` gốc từ `raw/raw/VSL400/Part_1..Part_7/split_*/front_view.json` (`vsl2_signer_001`..`vsl2_signer_028`) với `require_verified_signer: true`; nhãn dạng viết hoa chữ cái đầu (ví dụ `"Trường Đại học"`, `"Cao (người)"`, `"Giúp đỡ"`) được chuẩn hóa Unicode NFC về nhãn chuẩn chữ thường (`"trường đại học"`, `"cao (người)"`, `"giúp đỡ"`) theo `configs/class_list.json`.
    - Mọi kết quả kiểm toán người ký hiệu được lưu tại `data/manifests/signer_verification_report.json`.
 3. **Lọc nguồn & Kiểm tra chất lượng nghiêm ngặt (`build_manifest.py --kaggle-only`):**
-   - Tự động gộp cả `data/manifests/kaggle_manifest.csv` (`kaggle_vsl`) và `data/manifests/kaggle_v2_manifest.csv` (`kaggle_vsl_v2`) — hoặc quét `--scan-kaggle-dir` / `--scan-kaggle-v2-dir` (tự động bỏ qua `processed_augmented/`).
+   - Tự động gộp cả `data/manifests/kaggle_manifest.csv` (`kaggle_vsl`, 61 dòng) và `data/manifests/kaggle_v2_manifest.csv` (`kaggle_vsl_v2`, 5.029 dòng) — hoặc quét `--scan-kaggle-dir` / `--scan-kaggle-v2-dir` (tự động bỏ qua `processed_augmented/`).
    - **Loại bỏ hoàn toàn** mọi dòng có `source == "self_recorded"` ngay cả khi trên máy có sẵn `self_manifest.csv`.
    - Kiểm tra metadata video bằng OpenCV, loại trùng lặp theo `sample_id` và `video_path`.
    - Xuất báo cáo `data/manifests/quality_report.json` với các trường chuyên biệt:
      - `"mode": "kaggle_only"`
      - `"kaggle_sources_present"`: `["kaggle_vsl", "kaggle_vsl_v2"]`
-     - `"classes_with_3plus_signers"`: danh sách 30/30 nhãn có từ 3 `signer_id` riêng biệt trở lên
-     - `"num_classes_with_3plus_signers"`: `30`
-     - `"is_ready_for_kaggle_only_split"`: `true` khi các nguồn Kaggle có ≥ 3 `signer_id`, có lớp đạt ≥ 3 `signer_id`, không thiếu `signer_id`/`label` và không lẫn dữ liệu `self_recorded`.
+     - `"classes_with_3plus_signers"`: danh sách **80/80** nhãn có từ 3 `signer_id` riêng biệt trở lên (`25–29` người ký hiệu/lớp khi gộp 2 nguồn)
+     - `"num_classes_with_3plus_signers"`: `80`
+     - `"is_ready_for_kaggle_only_split"`: `true` khi các nguồn Kaggle có ≥ 3 `signer_id`, đủ lớp đạt ≥ 3 `signer_id`, không thiếu `signer_id`/`label` và không lẫn dữ liệu `self_recorded`.
 
-### 9.4. Lệnh chạy thực tế (Dữ liệu thật 100% Kaggle)
+### 9.4. Lệnh chạy thực tế (Dữ liệu thật 100% Kaggle — 80 lớp, 5.090 video)
 
-**Bước A — Đồng bộ đủ 2.020 video thật trong phạm vi 30 lớp & tạo manifest Kaggle:**
+**Bước A — Đồng bộ đủ 5.090 video thật trong phạm vi 80 lớp & tạo manifest Kaggle:**
 ```powershell
 python -m src.data.download_kaggle --dataset all --sync-videos --workers 12 --config configs/data_config.yaml
 ```
@@ -232,7 +232,12 @@ python -m src.data.build_manifest `
   --report data/manifests/quality_report.json
 ```
 
-**Bước C — Hoặc chạy trọn gói 4 bước pipeline trên dữ liệu Kaggle thật:**
+**Bước C — Lọc phạm vi 80 lớp chuẩn & xuất `scoped_manifest.csv` + `scope_report.json`:**
+```powershell
+python -m src.data.scope --config configs/data_config.yaml --kaggle-only
+```
+
+**Bước D — Hoặc chạy trọn gói 4 bước pipeline trên dữ liệu Kaggle thật:**
 ```powershell
 python scripts/run_quy_pipeline.py --kaggle-only --config configs/data_config.yaml
 ```

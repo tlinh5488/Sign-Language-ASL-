@@ -31,7 +31,7 @@ holistic:
   max_frames: null                  # cap decoded frames per video (null = all)
 
 extraction:
-  num_workers: 10                   # 10-core i5-13450HX ProcessPoolExecutor (1 Holistic per worker)
+  num_workers: 8                    # 8 affinity-pinned workers (2 logical CPUs each on 16-thread i5-13450HX)
   overwrite: false                  # skip already-extracted .npz files
   derive_augmented: true            # transform parent real Holistic landmarks by exact Stage-1 temporal+affine params
   limit: null                       # only first N rows per manifest (debug)

@@ -1,22 +1,22 @@
-# PHIẾU TÌM HIỂU VÀ PHÂN CÔNG NHÓM — PHẦN 2: TIỀN XỬ LÝ (THIÊN)
+# PHIẾU TÌM HIỂU VÀ PHÂN CÔNG NHÓM — PHẦN 2: TIỀN XỬ LÝ & GHÉP CÂU (THIÊN)
 
-- **Đề tài:** Mô hình nhận diện ngôn ngữ ký hiệu (Ngôn ngữ ký hiệu tay tiếng Việt — VSL)
-- **Giai đoạn phụ trách:** Phần 2 — Tiền xử lý (Trích landmark MediaPipe Holistic → Chuẩn hóa tọa độ gốc cổ tay/vai → Chuỗi khung hình cố định độ dài → Lưu đặc trưng `.npy`/`.npz`)
+- **Đề tài:** Mô hình nhận diện ngôn ngữ ký hiệu và ghép câu giao tiếp (Ngôn ngữ ký hiệu tay tiếng Việt — VSL)
+- **Giai đoạn phụ trách:** Phần 2 — Tiền xử lý & Bộ ghép câu (Trích landmark MediaPipe Holistic → Chuẩn hóa tọa độ gốc cổ tay/vai → Chuỗi khung hình cố định độ dài → Lưu đặc trưng `.npy`/`.npz` → Tái tạo câu tiếng Việt `sentence_builder.py`)
 - **Người phụ trách:** Thiên
-- **Nhận bàn giao từ:** Quy (Phần 1 — Dữ liệu: **4,854** video `.mp4` thật đã chia tập theo **31** người ký hiệu: **4,251** `train_augmented`, **294** `val`, **309** `test`)
-- **Bàn giao cho:** Hiếu (Phần 3 — Huấn luyện mô hình LSTM/BiLSTM) & Linh (Phần 4 — Triển khai suy luận thời gian thực trên webcam/video)
+- **Nhận bàn giao từ:** Quy (Phần 1 — Dữ liệu **80 lớp VSL** (`0..79`), **5.090** video gốc + **7.158** video tăng cường tập `train` = **12.248** video `.mp4` thật đã chia tập theo **31** người ký hiệu: **10.737** `train_augmented`, **751** `val`, **760** `test`)
+- **Bàn giao cho:** Hiếu (Phần 3 — Huấn luyện mô hình LSTM/BiLSTM 80 lớp) & Linh (Phần 4 — Triển khai suy luận thời gian thực trên webcam/video + ghép câu)
 - **Khung thời gian dự án:** 2–3 tuần
 
 ---
 
-## I. Tóm tắt 4 bước của Phần 2 (Tiền xử lý) trên 4,854 video thực tế
+## I. Tóm tắt kết quả thực tế Phần 2 (Tiền xử lý & Ghép câu) trên 12.248 video (80 lớp VSL)
 
 | Bước | Tên bước | Module chính | Đầu vào → Đầu ra thực tế |
 | :--- | :--- | :--- | :--- |
-| **Bước 2.1** | **Trích landmark** (MediaPipe Holistic) | `src/preprocess/landmark_schema.py`, `src/preprocess/extract_landmarks.py` | **4,854** video `.mp4` thật → **4,854** file raw landmark `data/landmarks/<split>/<class_id>/<sample_id>.npz` + 3 bảng chỉ mục `data/landmarks/{train,val,test}_landmarks_index.csv` (tỷ lệ phát hiện tay trung bình **93.50%**, tư thế thân trên **100.00%**, khuôn mặt **81.62%**) |
+| **Bước 2.1** | **Trích landmark** (MediaPipe Holistic) | `src/preprocess/landmark_schema.py`, `src/preprocess/extract_landmarks.py` | **12.248** video `.mp4` thật → **12.248** file raw landmark `data/landmarks/<split>/<class_id>/<sample_id>.npz` + 4 bảng chỉ mục `data/landmarks/{train,train_augmented,val,test}_landmarks_index.csv` (tỷ lệ phát hiện tay trung bình **93.38%**, tư thế thân trên **100.00%**, khuôn mặt **77.41%**) |
 | **Bước 2.2** | **Chuẩn hóa tọa độ** (Gốc về cổ tay & tâm hai vai) | `src/preprocess/normalize.py` | Tọa độ MediaPipe thô → Vector đặc trưng bất biến vị trí/tỉ lệ **`D = 207`** chiều/khung hình (`pose` thân trên 75 + `left_hand` 63 + `right_hand` 63 + `wrist_global` 6), thuần NumPy dùng chung cho cả Phần 2 và Phần 4 |
 | **Bước 2.3** | **Chuỗi khung hình** (Nội suy lỗ mất tay, cắt nghỉ, cố định độ dài) | `src/preprocess/sequence.py` | Chuỗi độ dài biến thiên $T$ khung hình → Nội suy tuyến tính lỗ mất tay ngắn ($\le 8$ khung hình), cắt khung hình nghỉ đầu/cuối (`trim_idle`), lấy mẫu đều tuyến tính về **`L = 48`** khung hình |
-| **Bước 2.4** | **Lưu đặc trưng** (`.npy` từng mẫu & `.npz` nén theo tập) | `src/preprocess/build_features.py`, `scripts/run_thien_preprocess.py` | **4,854** file `data/features/<split>/<sample_id>.npy` `(48, 207)` + 3 gói nén `data/features/train.npz` `(4251, 48, 207)` (**140.44 MiB**), `val.npz` `(294, 48, 207)` (**9.82 MiB**), `test.npz` `(309, 48, 207)` (**9.94 MiB**) + `feature_meta.json` & `preprocess_summary.json` |
+| **Bước 2.4** | **Lưu đặc trưng & Ghép câu** (`.npy`/`.npz` + `sentence_builder.py`) | `src/preprocess/build_features.py`, `src/preprocess/sentence_builder.py`, `scripts/run_thien_preprocess.py` | **12.248** file `data/features/<split>/<sample_id>.npy` `(48, 207)` + 3 gói nén `data/features/train.npz` `(10737, 48, 207)` (**355.33 MiB**), `val.npz` `(751, 48, 207)` (**25.08 MiB**), `test.npz` `(760, 48, 207)` (**25.37 MiB**) + `feature_meta.json`, `preprocess_summary.json` & bộ ghép câu tiếng Việt tự nhiên từ chuỗi nhãn VSL |
 
 ---
 
@@ -59,7 +59,7 @@ Nếu đưa tọa độ ảnh thô $(x, y, z) \in [0, 1]$ vào mô hình, cùng 
      $$\hat{\mathbf{g}}_{\text{left}} = \frac{\mathbf{p}_{0,\text{left}} - \mathbf{c}_{\text{body}}}{\max(s_{\text{body}}, 10^{-6})}, \qquad \hat{\mathbf{g}}_{\text{right}} = \frac{\mathbf{p}_{0,\text{right}} - \mathbf{c}_{\text{body}}}{\max(s_{\text{body}}, 10^{-6})}$$
 4. **Cách xử lý tay trái và tay phải:**
    - **Tách riêng 2 khe cố định (dedicated slots):** Tay trái luôn chiếm các chiều `[75:138]` (hình dạng) và `[201:204]` (vị trí cổ tay toàn cục); tay phải luôn chiếm các chiều `[138:201]` (hình dạng) và `[204:207]` (vị trí cổ tay toàn cục).
-   - **Không bao giờ gộp chung hay đảo vị trí hai tay:** Trong VSL có cả ký hiệu 1 tay (`1_tay`) và 2 tay (`2_tay`), việc giữ cố định kênh tay trái và tay phải giúp mô hình phân biệt rõ tay thuận, tay đỡ và hướng chuyển động không gian (đồng bộ với quy tắc `allow_hflip: false` từ Phần 1).
+   - **Không bao giờ gộp chung hay đảo vị trí hai tay:** Trong 80 lớp VSL có cả ký hiệu 1 tay (`1_tay`: 30 lớp) và 2 tay (`2_tay`: 50 lớp), việc giữ cố định kênh tay trái và tay phải giúp mô hình phân biệt rõ tay thuận, tay đỡ và hướng chuyển động không gian (đồng bộ với quy tắc `allow_hflip: false` từ Phần 1).
    - **Khi một tay không xuất hiện trong khung hình (`present=False`):** Toàn bộ 63 chiều hình dạng và 3 chiều vị trí toàn cục của tay đó được gán đúng bằng `0.0` (không gây `NaN`/`Inf`).
 
 ---
@@ -67,7 +67,7 @@ Nếu đưa tọa độ ảnh thô $(x, y, z) \in [0, 1]$ vào mô hình, cùng 
 ### Câu hỏi 3: Chọn độ dài chuỗi bao nhiêu khung hình; cách padding và nội suy khi bị mất landmark?
 
 1. **Chọn độ dài chuỗi cố định `L = target_len = 48` khung hình (`configs/preprocess_config.yaml`):**
-   - Các video ký hiệu từ đơn VSL trong bộ dữ liệu thực tế có độ dài dao động từ ~25 đến ~90 khung hình (trung bình trước khi cắt nghỉ là **62.0** khung hình trên `train`, **64.1** trên `val`, **64.1** trên `test`; sau khi cắt khung hình nghỉ đầu/cuối còn trung bình **60.1** khung hình).
+   - Các video ký hiệu từ đơn VSL trên 80 lớp trong bộ dữ liệu thực tế có độ dài trung bình trước khi cắt nghỉ là **59.94** khung hình trên `train`, **60.68** trên `val`, **60.42** trên `test` (sau khi cắt khung hình nghỉ đầu/cuối còn trung bình **58.88** khung hình trên `train`).
    - Chọn **`L = 48` khung hình** (tương đương ~1.6–1.9 giây ở 25–30 FPS) vừa bảo toàn đầy đủ các pha của một từ ký hiệu (*chuẩn bị → giữ/chuyển động chính → kết thúc*), vừa tránh chuỗi quá dài gây suy giảm đạo hàm (vanishing gradient) và giúp tốc độ suy luận thời gian thực ở Phần 4 đạt độ trễ thấp.
 2. **Nội suy khi bị mất landmark bàn tay ngắn hạn (`interpolate_missing` & `interpolate_raw_hands` trong `src/preprocess/sequence.py`):**
    - Khi bàn tay di chuyển nhanh gây nhòe chuyển động (motion blur), MediaPipe có thể mất dấu bàn tay trong vài khung hình liên tiếp.
@@ -87,7 +87,7 @@ Nếu đưa tọa độ ảnh thô $(x, y, z) \in [0, 1]$ vào mô hình, cùng 
 1. **Quy ước chiều đặc trưng mỗi khung hình (`D = 207` chiều mặc định — `feature_set: "pose_upper+hands"`):**
 
 | Thứ tự khối | Tên khối (`feature_blocks`) | Chỉ số cột | Công thức số chiều | Số chiều |
-| :---: | :--- | :---: | :---: | :---: |
+| :---: | :--- | :---: | :--- | :---: |
 | 1 | `pose` (25 điểm thân trên `0..24` trong hệ quy chiếu vai) | `0 .. 74` | $25 \times (x, y, z)$ | **75** |
 | 2 | `left_hand` (21 điểm tay trái, gốc tại cổ tay trái) | `75 .. 137` | $21 \times (x, y, z)$ | **63** |
 | 3 | `right_hand` (21 điểm tay phải, gốc tại cổ tay phải) | `138 .. 200` | $21 \times (x, y, z)$ | **63** |
@@ -96,53 +96,53 @@ Nếu đưa tọa độ ảnh thô $(x, y, z) \in [0, 1]$ vào mô hình, cùng 
 | **Tổng** | **Vector đặc trưng 1 khung hình** | **`0 .. 206`** | $75 + 63 + 63 + 3 + 3$ | **`D = 207`** |
 
 2. **Định dạng lưu trữ 2 cấp độ trong `data/features/` (`src/preprocess/build_features.py`):**
-   - **Cấp độ từng mẫu (`.npy`):** `data/features/<split>/<sample_id>.npy` có shape **`(L, D) = (48, 207)`**, kiểu `float32` (tổng cộng **4,854** file `.npy`).
-   - **Cấp độ đóng gói theo tập (`.npz` nén bằng `np.savez_compressed`):** `data/features/train.npz`, `data/features/val.npz`, `data/features/test.npz`, nạp trực tiếp bằng `np.load("data/features/train.npz")` với `allow_pickle=False` mặc định:
+   - **Cấp độ từng mẫu (`.npy`):** `data/features/<split>/<sample_id>.npy` có shape **`(L, D) = (48, 207)`**, kiểu `float32` (tổng cộng **12.248** file `.npy`).
+   - **Cấp độ đóng gói theo tập (`.npz` nén bằng `np.savez_compressed`):** `data/features/train.npz`, `data/features/val.npz`, `data/features/test.npz`, nạp trực tiếp bằng `np.load("data/features/train.npz", allow_pickle=False)`:
 
 | Tập dữ liệu | File đóng gói | Shape `X` `(N, L, D)` | Shape `mask` `(N, L)` | Shape `y` `(N,)` | Số người ký hiệu | Số lớp phủ | Dung lượng nén |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Train** (từ `train_augmented`) | `data/features/train.npz` | **`(4251, 48, 207)`** `float32` | `(4251, 48)` `bool` | `(4251,)` `int64` (`0..29`) | **22** người | **30/30** | **140.44 MiB** |
-| **Validation** | `data/features/val.npz` | **`(294, 48, 207)`** `float32` | `(294, 48)` `bool` | `(294,)` `int64` (`0..29`) | **4** người | **30/30** | **9.82 MiB** |
-| **Test** | `data/features/test.npz` | **`(309, 48, 207)`** `float32` | `(309, 48)` `bool` | `(309,)` `int64` (`0..29`) | **5** người | **30/30** | **9.94 MiB** |
-| **Tổng cộng** | **3 file `.npz` + `feature_meta.json`** | **`(4854, 48, 207)`** | **`(4854, 48)`** | **`(4854,)`** | **31 người (0 trùng)** | **30/30** | **160.20 MiB** |
+| **Train** (từ `train_augmented`) | `data/features/train.npz` | **`(10737, 48, 207)`** `float32` | `(10737, 48)` `bool` | `(10737,)` `int64` (`0..79`) | **23** người | **80/80** | **355.33 MiB** |
+| **Validation** | `data/features/val.npz` | **`(751, 48, 207)`** `float32` | `(751, 48)` `bool` | `(751,)` `int64` (`0..79`) | **4** người | **80/80** | **25.08 MiB** |
+| **Test** | `data/features/test.npz` | **`(760, 48, 207)`** `float32` | `(760, 48)` `bool` | `(760,)` `int64` (`0..79`) | **4** người | **80/80** | **25.37 MiB** |
+| **Tổng cộng** | **3 file `.npz` + `feature_meta.json`** | **`(12248, 48, 207)`** | **`(12248, 48)`** | **`(12248,)`** | **31 người (0 trùng)** | **80/80** | **405.78 MiB** |
 
    - Mỗi file `.npz` chứa đúng 7 khóa chuẩn: `X` `(N, 48, 207) float32`, `mask` `(N, 48) bool`, `y` `(N,) int64`, `sample_ids` `(N,) <U`, `signer_ids` `(N,) <U`, `labels` `(N,) <U`, `is_augmented` `(N,) bool`.
 
 ---
 
-### Câu hỏi 5: Làm sao để hàm chuẩn hóa dùng lại được y nguyên ở Phần 4 (tránh lệch giữa lúc huấn luyện và lúc chạy thật)?
+### Câu hỏi 5: Làm sao để hàm chuẩn hóa & ghép câu dùng lại được y nguyên ở Phần 4 (tránh lệch giữa lúc huấn luyện và lúc chạy thật)?
 
-Hiện tượng lệch huấn luyện – suy luận (*training-serving skew*) xảy ra khi ứng dụng webcam ở Phần 4 viết lại công thức chuẩn hóa khác với Phần 2 (khác chỉ số khớp, khác thứ tự ghép mảng, khác cách xử lý khi mất vai/tay). Nhóm thiết kế kiến trúc **Zero-Skew Shared Normalization** như sau:
+Hiện tượng lệch huấn luyện – suy luận (*training-serving skew*) xảy ra khi ứng dụng webcam ở Phần 4 viết lại công thức chuẩn hóa khác với Phần 2. Nhóm thiết kế kiến trúc **Zero-Skew Shared Normalization & Sentence Reconstruction** như sau:
 
-1. **Tách module thuần NumPy (`src/preprocess/normalize.py` & `src/preprocess/sequence.py`):**
-   - Tuyệt đối không import `mediapipe` hay `cv2` bên trong `normalize.py` và `sequence.py` (được kiểm tra tự động bằng unit test trong `tests/test_thien_preprocess.py`). Nhờ đó ứng dụng Phần 4 (dù chạy ONNX Runtime hay TFLite) import trực tiếp `from src.preprocess.normalize import normalize_frame, make_state` mà không kéo theo phụ thuộc nặng.
-2. **Dùng chung một nhân tính toán `_normalize_arrays` cho cả chuỗi (`normalize_sequence`) và từng khung hình (`normalize_frame`):**
-   - `normalize_sequence(raw, cfg)` (dùng khi tạo dữ liệu huấn luyện cho Hiếu) và `normalize_frame(frame_dict, cfg, state=state)` (dùng trên từng khung hình webcam cho Linh) đều gọi cùng một hàm lõi `_normalize_arrays`.
-   - Biến trạng thái `state = make_state()` trong `normalize_frame` lưu lại $(\mathbf{c}_{\text{body}}, s_{\text{body}})$ của khung hình có vai gần nhất, mô phỏng chính xác cơ chế `fill_body_frame` của chế độ chuỗi.
-   - **Kiểm chứng toán học:** `max(|normalize_sequence(raw)[t] - normalize_frame(raw[t], state)|) == 0.0` (khớp tuyệt đối tới từng bit `float32`).
-3. **Đọc chung một file cấu hình duy nhất `configs/preprocess_config.yaml` và kiểm tra bằng `feature_meta.json`:**
-   - Cả Phần 2, Phần 3 và Phần 4 đều đọc `configs/preprocess_config.yaml` và kiểm tra `feature_dim(cfg) == 207`, `target_len == 48`.
+1. **Tách module thuần NumPy / thuần Python (`src/preprocess/normalize.py`, `sequence.py`, `sentence_builder.py`):**
+   - Tuyệt đối không import `mediapipe`, `cv2` hay `torch` bên trong `normalize.py`, `sequence.py` và `sentence_builder.py` (được kiểm tra tự động bằng unit test trong `tests/test_thien_preprocess.py`). Nhờ đó ứng dụng Phần 4 (chạy ONNX Runtime / TFLite) import trực tiếp `normalize_frame`, `make_state`, `to_fixed_length` và `SentenceBuffer` mà không kéo theo phụ thuộc nặng.
+2. **Dùng chung nhân tính toán `_normalize_arrays` cho cả chuỗi (`normalize_sequence`) và từng khung hình (`normalize_frame`):**
+   - `normalize_sequence(raw, cfg)` (tạo dữ liệu huấn luyện cho Hiếu) và `normalize_frame(frame_dict, cfg, state=state)` (xử lý từng khung hình webcam cho Linh) đều gọi cùng hàm lõi `_normalize_arrays`.
+   - Biến trạng thái `state = make_state()` trong `normalize_frame` lưu lại $(\mathbf{c}_{\text{body}}, s_{\text{body}})$ của khung hình có vai gần nhất, khớp tuyệt đối `max(|normalize_sequence(raw)[t] - normalize_frame(raw[t], state)|) == 0.0`.
+3. **Bộ ghép câu tiếng Việt thời gian thực (`src/preprocess/sentence_builder.py`):**
+   - Đọc trực tiếp 13 vai trò ngữ pháp `grammar_role` của đủ **80/80 lớp** từ `configs/class_list.json` (`person`, `role`, `time`, `place`, `object`, `modal`, `comm`, `verb_move`, `verb_action`, `verb_sense`, `adj_person`, `adj_object`, `feeling`).
+   - `SentenceBuffer` tự động lọc các dự đoán dưới ngưỡng độ tin cậy (`min_confidence`), khử trùng lặp khi cùng một ký hiệu kéo dài qua nhiều cửa sổ trượt, cho phép xem trước câu đang hình thành (`preview()`) và tự động chốt thành câu tiếng Việt tự nhiên có đầy đủ hư từ (`"là"`, `"ở"`, `"tới"`, `"về"`, `"đang"`, `"rồi"`, `"rất"`, `"đã"`) khi người ký hiệu hạ tay nghỉ (`pause_seconds` / `pause_timeout_sec`).
 
 ---
 
 ## III. Sản phẩm đầu ra đã hoàn thiện (Checklist bàn giao Phần 2)
 
-- [x] **Script trích landmark từ toàn bộ dữ liệu thực tế (4,854 video):** `src/preprocess/landmark_schema.py`, `src/preprocess/extract_landmarks.py` → `data/landmarks/{train,val,test}_landmarks_index.csv` và **4,854** file raw `.npz`.
-- [x] **Module hàm chuẩn hóa & xử lý chuỗi dùng chung (import trực tiếp ở Phần 4):** `src/preprocess/normalize.py` (`normalize_hand`, `normalize_pose`, `normalize_frame`, `normalize_sequence`, `feature_dim`, `feature_names`) và `src/preprocess/sequence.py` (`interpolate_missing`, `trim_idle_frames`, `resample_sequence`, `pad_or_truncate`, `to_fixed_length`).
-- [x] **Bộ đặc trưng `.npy`/`.npz` thực tế cho `train`, `val`, `test`:** `data/features/train.npz` `(4251, 48, 207)`, `data/features/val.npz` `(294, 48, 207)`, `data/features/test.npz` `(309, 48, 207)`, cùng `data/features/feature_meta.json` và `data/features/preprocess_summary.json` (`mode: "production"`).
-- [x] **Tài liệu kỹ thuật mô tả công thức, shape và ý nghĩa từng chiều:** `docs/preprocess_guide.md` và phiếu tìm hiểu `docs/phieu_tim_hieu_phan_2_thien.md` + `docs/Phieu_Tim_Hieu_Phan_2_Thien.docx`.
+- [x] **Script trích landmark từ toàn bộ dữ liệu thực tế 80 lớp (12.248 video):** `src/preprocess/landmark_schema.py`, `src/preprocess/extract_landmarks.py` → `data/landmarks/{train,train_augmented,val,test}_landmarks_index.csv` và **12.248** file raw `.npz`.
+- [x] **Module chuẩn hóa, xử lý chuỗi & ghép câu dùng chung ở Phần 4:** `src/preprocess/normalize.py`, `src/preprocess/sequence.py` và `src/preprocess/sentence_builder.py` (`reconstruct_vietnamese_sentence`, `SentenceBuffer`).
+- [x] **Bộ đặc trưng `.npy`/`.npz` thực tế cho `train`, `val`, `test` (80 lớp `0..79`):** `data/features/train.npz` `(10737, 48, 207)`, `data/features/val.npz` `(751, 48, 207)`, `data/features/test.npz` `(760, 48, 207)`, cùng `data/features/feature_meta.json` và `data/features/preprocess_summary.json` (`mode: "production"`).
+- [x] **Tài liệu kỹ thuật & kiểm thử tự động:** `docs/preprocess_guide.md`, phiếu tìm hiểu `docs/phieu_tim_hieu_phan_2_thien.md` + `docs/Phieu_Tim_Hieu_Phan_2_Thien.docx`, và `tests/test_thien_preprocess.py`.
 
 ---
 
 ## IV. Ghi chú của thành viên (Phần 2 — Thiên)
 
-1. **Thống kê thực tế sau khi trích xuất MediaPipe Holistic & chuẩn hóa trên 4,854 video (`data/features/preprocess_summary.json`):**
-   - **Tập `train` (`train_augmented.csv`):** **4,251 / 4,251** mẫu thành công (`X.shape = (4251, 48, 207)`, dung lượng nén **140.44 MiB**), **22** người ký hiệu, tỷ lệ khung hình phát hiện bàn tay trung bình **93.67%**, pose **100.00%**, face **83.34%**.
-   - **Tập `val` (`val.csv`):** **294 / 294** mẫu thành công (`X.shape = (294, 48, 207)`, dung lượng nén **9.82 MiB**), **4** người ký hiệu độc lập, tỷ lệ phát hiện bàn tay trung bình **94.55%**, pose **100.00%**, face **76.40%**.
-   - **Tập `test` (`test.csv`):** **309 / 309** mẫu thành công (`X.shape = (309, 48, 207)`, dung lượng nén **9.94 MiB**), **5** người ký hiệu độc lập, tỷ lệ phát hiện bàn tay trung bình **90.13%**, pose **100.00%**, face **62.93%**.
-   - **Bảo toàn mẫu 1-đối-1 & chống rò rỉ:** `skip_zero_hands=False` giữ nguyên 100% số mẫu của Phần 1 (`4,251 + 294 + 309 = 4,854`, số mẫu không phát hiện được tay nào `zero_hand_samples_count = 0`: train=0, val=0, test=0); kiểm định `signer_overlap_check_passed = true` (0 người ký hiệu trùng giữa `train`, `val`, `test`), `0` giá trị `NaN`/`Inf`.
-2. **Hướng dẫn bàn giao nhanh cho Hiếu (Phần 3 — Huấn luyện LSTM / BiLSTM):**
-   - Nạp trực tiếp bằng `data = np.load("data/features/train.npz")` (`X = data["X"]` shape `(4251, 48, 207)` `float32`, `y = data["y"]` shape `(4251,)` `int64` từ `0..29`, `mask = data["mask"]`).
-   - Toàn bộ 3 file `train.npz`, `val.npz`, `test.npz` chỉ nặng tổng cộng **160.20 MiB**, đã được đẩy trực tiếp lên GitHub nên Hiếu có thể tải về hoặc mở trên Google Colab/Kaggle huấn luyện ngay lập tức mà không cần chạy lại MediaPipe.
-3. **Hướng dẫn bàn giao nhanh cho Linh (Phần 4 — Triển khai thời gian thực):**
-   - Trong vòng lặp webcam OpenCV, sau khi gọi `results = holistic.process(rgb_frame)`, gọi `frame_dict = results_to_arrays(results)` rồi `vec = normalize_frame(frame_dict, cfg, state=state)` để nhận vector `(207,) float32`, đẩy vào cửa sổ trượt `deque(maxlen=48)` và gọi `X_in, _ = to_fixed_length(np.stack(buffer), None, cfg)` để có tensor `(48, 207)` đưa vào ONNX Runtime / TFLite.
+1. **Thống kê thực tế sau khi trích xuất MediaPipe Holistic & chuẩn hóa trên 12.248 video 80 lớp (`data/features/preprocess_summary.json`):**
+   - **Tập `train` (`train_augmented.csv`):** **10.737 / 10.737** mẫu thành công (`X.shape = (10737, 48, 207)`, dung lượng nén **355.33 MiB**), **23** người ký hiệu (5 QIPEDC + 18 VSL-v2), phủ trọn **80/80 lớp**, tỷ lệ phát hiện bàn tay trung bình **93.21%**, pose **100.00%**, face **75.96%**.
+   - **Tập `val` (`val.csv`):** **751 / 751** mẫu thành công (`X.shape = (751, 48, 207)`, dung lượng nén **25.08 MiB**), **4** người ký hiệu độc lập (`vsl2_signer_001, 002, 015, 021`), phủ trọn **80/80 lớp**, tỷ lệ phát hiện bàn tay trung bình **95.10%**, pose **100.00%**, face **98.94%**.
+   - **Tập `test` (`test.csv`):** **760 / 760** mẫu thành công (`X.shape = (760, 48, 207)`, dung lượng nén **25.37 MiB**), **4** người ký hiệu độc lập (`vsl2_signer_003, 010, 011, 025`), phủ trọn **80/80 lớp**, tỷ lệ phát hiện bàn tay trung bình **94.16%**, pose **100.00%**, face **76.63%**.
+   - **Bảo toàn mẫu 1-đối-1 & chống rò rỉ:** `skip_zero_hands=False` giữ nguyên 100% số mẫu của Phần 1 (`10.737 + 751 + 760 = 12.248`; `zero_hand_samples_count = 6`: train=6, val=0, test=0); kiểm định `signer_overlap_check_passed = true` (0 người ký hiệu trùng giữa `train`, `val`, `test`), `0` giá trị `NaN`/`Inf`.
+2. **Hướng dẫn bàn giao nhanh cho Hiếu (Phần 3 — Huấn luyện LSTM / BiLSTM 80 lớp):**
+   - Nạp trực tiếp bằng `data = np.load("data/features/train.npz", allow_pickle=False)` (`X = data["X"]` shape `(10737, 48, 207)` `float32`, `y = data["y"]` shape `(10737,)` `int64` từ `0..79`, `mask = data["mask"]`).
+   - Toàn bộ 3 file `train.npz`, `val.npz`, `test.npz` có tổng dung lượng nén **405.78 MiB**, giúp Hiếu nạp toàn bộ vào RAM trong < 1 giây để huấn luyện baseline LSTM và BiLSTM nhiều tầng.
+3. **Hướng dẫn bàn giao nhanh cho Linh (Phần 4 — Triển khai thời gian thực & ghép câu):**
+   - Trong vòng lặp webcam OpenCV, sau khi gọi `results = holistic.process(rgb_frame)`, gọi `frame_dict = results_to_arrays(results)` rồi `vec = normalize_frame(frame_dict, cfg, state=state)` để nhận vector `(207,) float32`, đẩy vào cửa sổ trượt `deque(maxlen=48)` và gọi `X_in, _ = to_fixed_length(np.stack(buffer), None, cfg)` để có tensor `(48, 207)` đưa vào ONNX Runtime / TFLite, sau đó đẩy nhãn dự đoán vào `SentenceBuffer` (`src/preprocess/sentence_builder.py`) để hiển thị câu tiếng Việt hoàn chỉnh lên giao diện.
