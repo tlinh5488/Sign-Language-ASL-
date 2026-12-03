@@ -1,3 +1,2 @@
 data/features/train.npz filter=lfs diff=lfs merge=lfs -text
-data/features_vel414/train.npz filter=lfs diff=lfs merge=lfs -text
 

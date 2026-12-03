@@ -38,3 +38,11 @@ data/demo/
 # Thí nghiệm Phần 3 không track; riêng mô hình bàn giao cho Linh (artifacts/final/) được track
 artifacts/*
 !artifacts/final/
+
+# Đặc trưng 414 chiều (có vận tốc) là thí nghiệm phụ, không dùng cho mô hình bàn giao.
+# Bản cũ (30 lớp) đã gỡ khỏi git; tạo lại cho 80 lớp khi cần:
+#   python scripts/run_thien_preprocess.py --config configs/preprocess_vel414_config.yaml
+data/features_vel414/
+
+# Kết quả chạy thử / đánh giá (sinh lại được)
+outputs/
