@@ -1,5 +1,7 @@
 # Core data processing & video I/O
 opencv-python>=4.9.0,<5.0.0
+# mediapipe kéo theo opencv-contrib-python; ghim <5 để cùng phiên bản cv2 với opencv-python
+opencv-contrib-python>=4.9.0,<5.0.0
 pandas>=2.1.0,<3.0.0
 numpy>=1.26.0,<3.0.0
 scikit-learn>=1.4.0,<2.0.0
@@ -21,3 +23,4 @@ onnx>=1.16,<1.18
 onnxruntime>=1.17
 protobuf>=4.25.3,<5        # mediapipe 0.10.14 requires protobuf<5
 matplotlib>=3.8
+Pillow>=10.0            # vẽ chữ tiếng Việt có dấu trên khung webcam (Phần 4)
