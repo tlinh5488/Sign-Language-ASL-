@@ -134,3 +134,38 @@ def test_train_limit_no_test_history_csv_and_checkpoint(tmp_path: Path) -> None:
     assert ckpt["feature_set"] == "pose_upper+hands" and ckpt["feature_config"] == cfg
     assert ckpt["seq_len"] == 8 and ckpt["input_dim"] == 12 and ckpt["class_names"][0] == "c0"
     assert ckpt["grad_clip"] == 0.5 and ckpt["limit"] == 12
+
+
+def test_evaluate_script_outputs_and_refuses_rerun(tmp_path: Path) -> None:
+    """Bước 10: scripts/evaluate.py xuất đủ báo cáo và không cho đánh giá lại test khi chưa --force."""
+    import scripts.evaluate as ev
+
+    rng = np.random.default_rng(7)
+    fdir = tmp_path / "features"
+    fdir.mkdir()
+    n_cls = 3
+    for split, n in (("train", 30), ("val", 9), ("test", 12)):
+        y = np.arange(n) % n_cls
+        X = rng.normal(size=(n, 8, 12)).astype(np.float32) + y[:, None, None].astype(np.float32)
+        np.savez(fdir / f"{split}.npz", X=X, y=y.astype(np.int64), mask=np.ones((n, 8), bool),
+                 sample_ids=np.array([f"{split}_{i}" for i in range(n)]),
+                 signer_ids=np.array(["s1", "s2"] * (n // 2)))
+    (fdir / "feature_meta.json").write_text(json.dumps(
+        {"num_classes": n_cls, "class_list": [{"label": f"lớp {i}"} for i in range(n_cls)]}), encoding="utf-8")
+    run = tmp_path / "run"
+    train_and_evaluate(fdir, run, arch="bigru", epochs=2, hidden_dim=8, num_layers=1, batch_size=8,
+                       evaluate_test=False, export_onnx_model=False, verbose=False)
+
+    out = tmp_path / "eval"
+    args = ["--checkpoint", str(run / "best_model.pt"), "--features-dir", str(fdir), "--out", str(out), "--name", "m"]
+    assert ev.main(args) == 0
+    for f in ("metrics.json", "classification_report.csv", "confusion_matrix.png", "top_confusions.csv",
+              "per_signer.csv", "predictions.csv"):
+        assert (out / "m" / f).exists(), f
+    m = json.loads((out / "m" / "metrics.json").read_text(encoding="utf-8"))
+    assert m["n"] == 12 and m["split"] == "test" and "top5_accuracy" in m
+    assert len((out / "LOG.md").read_text(encoding="utf-8").splitlines()) == 1
+    with pytest.raises(SystemExit):
+        ev.main(args)  # lần 2 bị chặn
+    assert ev.main(args + ["--force"]) == 0
+    assert "(force)" in (out / "LOG.md").read_text(encoding="utf-8")

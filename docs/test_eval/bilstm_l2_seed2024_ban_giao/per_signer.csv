@@ -1,0 +1,5 @@
+﻿signer_id,n,accuracy,macro_f1
+vsl2_signer_003,166,0.9277,0.9158
+vsl2_signer_010,187,0.9733,0.9767
+vsl2_signer_011,199,0.9447,0.9353
+vsl2_signer_025,208,0.6971,0.6666

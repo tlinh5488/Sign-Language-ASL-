@@ -1,0 +1,761 @@
+﻿sample_id,signer_id,label,pred,correct,confidence,top3
+vsl2_anh_001703,vsl2_signer_003,anh,anh,True,0.9193,anh:0.92 | bố:0.02 | đồng ý:0.00
+vsl2_anh_006928,vsl2_signer_010,anh,anh,True,0.9649,anh:0.96 | xin lỗi:0.00 | chị:0.00
+vsl2_anh_021507,vsl2_signer_025,anh,xin lỗi,False,0.525,xin lỗi:0.53 | cần:0.09 | dụng cụ học tập:0.06
+vsl2_buoi_sang_008017,vsl2_signer_011,buổi sáng,buổi sáng,True,0.9646,buổi sáng:0.96 | nghe:0.00 | dụng cụ học tập:0.00
+vsl2_buoi_sang_008018,vsl2_signer_011,buổi sáng,buổi sáng,True,0.9114,buổi sáng:0.91 | dài:0.00 | nghe:0.00
+vsl2_buoi_trua_001898,vsl2_signer_003,buổi trưa,buổi trưa,True,0.9482,buổi trưa:0.95 | nhầm lẫn:0.00 | cần:0.00
+vsl2_buoi_trua_007117,vsl2_signer_010,buổi trưa,buổi trưa,True,0.943,buổi trưa:0.94 | cần:0.00 | nhầm lẫn:0.00
+vsl2_buoi_trua_007118,vsl2_signer_010,buổi trưa,buổi trưa,True,0.9358,buổi trưa:0.94 | nhầm lẫn:0.00 | cần:0.00
+vsl2_buoi_toi_007121,vsl2_signer_010,buổi tối,buổi tối,True,0.86,buổi tối:0.86 | thay đổi:0.02 | dừng lại:0.01
+vsl2_bao_cao_022370,vsl2_signer_025,báo cáo,báo cáo,True,0.9561,báo cáo:0.96 | mới:0.00 | sách:0.00
+vsl2_bay_gio_008025,vsl2_signer_011,bây giờ,bây giờ,True,0.9636,bây giờ:0.96 | trễ:0.00 | sách:0.00
+vsl2_bay_gio_008026,vsl2_signer_011,bây giờ,bây giờ,True,0.9509,bây giờ:0.95 | sách:0.00 | trễ:0.00
+vsl2_bay_gio_021698,vsl2_signer_025,bây giờ,bây giờ,True,0.3934,bây giờ:0.39 | cảm ơn:0.26 | sách:0.05
+vsl2_bo_007655,vsl2_signer_010,bố,bố,True,0.9556,bố:0.96 | ăn:0.00 | mùa thu:0.00
+vsl2_bo_007656,vsl2_signer_010,bố,bố,True,0.9427,bố:0.94 | mùa thu:0.00 | anh:0.00
+vsl2_cao_nguoi_008719,vsl2_signer_011,cao (người),cao (người),True,0.9643,cao (người):0.96 | mùa đông:0.00 | tìm:0.00
+vsl2_cao_do_vat_007477,vsl2_signer_010,cao (đồ vật),cao (đồ vật),True,0.9651,cao (đồ vật):0.97 | cao (người):0.00 | đồng ý:0.00
+vsl2_cao_do_vat_021960,vsl2_signer_025,cao (đồ vật),cao (đồ vật),True,0.7844,cao (đồ vật):0.78 | mùa hè:0.02 | sinh viên:0.02
+vsl2_cham_chi_002539,vsl2_signer_003,chăm chỉ,chăm chỉ,True,0.943,chăm chỉ:0.94 | dừng lại:0.00 | giới thiệu:0.00
+vsl2_chay_007706,vsl2_signer_010,chạy,chạy,True,0.9624,chạy:0.96 | dài:0.00 | công ty:0.00
+vsl2_chay_008641,vsl2_signer_011,chạy,chạy,True,0.954,chạy:0.95 | giỏi:0.00 | dài:0.00
+vsl2_chay_022258,vsl2_signer_025,chạy,chạy,True,0.3817,chạy:0.38 | làm việc:0.19 | cũ:0.05
+vsl2_chi_006935,vsl2_signer_010,chị,chị,True,0.9443,chị:0.94 | mẹ:0.00 | không nên:0.00
+vsl2_co_019499,vsl2_signer_025,cô,cô,True,0.9547,cô:0.95 | chị:0.01 | nhầm lẫn:0.00
+vsl2_co_019500,vsl2_signer_025,cô,cô,True,0.9604,cô:0.96 | chị:0.00 | sách:0.00
+vsl2_cong_ty_021543,vsl2_signer_025,công ty,chậm chạp,False,0.7428,chậm chạp:0.74 | gần:0.02 | buổi sáng:0.01
+vsl2_cong_vien_001785,vsl2_signer_003,công viên,công viên,True,0.9511,công viên:0.95 | buổi trưa:0.00 | sách:0.00
+vsl2_cong_vien_007899,vsl2_signer_011,công viên,công viên,True,0.962,công viên:0.96 | ăn:0.00 | em:0.00
+vsl2_cong_vien_019562,vsl2_signer_025,công viên,buổi chiều,False,0.4448,buổi chiều:0.44 | công viên:0.18 | cảm thấy:0.03
+vsl2_cuoi_002443,vsl2_signer_003,cười,cười,True,0.8881,cười:0.89 | nói:0.01 | thích:0.00
+vsl2_cuoi_007696,vsl2_signer_010,cười,cười,True,0.9539,cười:0.95 | đẹp (người):0.00 | mẹ:0.00
+vsl2_cuoi_022153,vsl2_signer_025,cười,cười,True,0.4223,cười:0.42 | đẹp (người):0.18 | uống:0.09
+vsl2_cam_thay_002184,vsl2_signer_003,cảm thấy,cảm thấy,True,0.9629,cảm thấy:0.96 | đi:0.00 | chị:0.00
+vsl2_cam_on_007412,vsl2_signer_010,cảm ơn,cảm ơn,True,0.972,cảm ơn:0.97 | nhà trọ:0.00 | mùa xuân:0.00
+vsl2_cam_on_022031,vsl2_signer_025,cảm ơn,cảm ơn,True,0.9737,cảm ơn:0.97 | khỏe:0.00 | sách:0.00
+vsl2_can_007407,vsl2_signer_010,cần,cần,True,0.915,cần:0.92 | đau:0.00 | chăm chỉ:0.00
+vsl2_cau_007830,vsl2_signer_011,cậu,cậu,True,0.9627,cậu:0.96 | không cần:0.00 | ăn:0.00
+vsl2_cau_019492,vsl2_signer_025,cậu,cậu,True,0.9632,cậu:0.96 | không cần:0.00 | em:0.00
+vsl2_cau_019493,vsl2_signer_025,cậu,bố,False,0.4076,bố:0.41 | em:0.10 | cảm thấy:0.06
+vsl2_cau_021511,vsl2_signer_025,cậu,nghỉ ngơi,False,0.8956,nghỉ ngơi:0.90 | mũ bảo hiểm:0.01 | xin lỗi:0.00
+vsl2_dai_002516,vsl2_signer_003,dài,dài,True,0.9463,dài:0.95 | báo cáo:0.00 | bố:0.00
+vsl2_dai_008716,vsl2_signer_011,dài,dài,True,0.9594,dài:0.96 | mệt:0.00 | sách:0.00
+vsl2_dung_cam_007815,vsl2_signer_010,dũng cảm,dũng cảm,True,0.9368,dũng cảm:0.94 | xin lỗi:0.00 | dụng cụ học tập:0.00
+vsl2_dung_cam_008752,vsl2_signer_011,dũng cảm,dũng cảm,True,0.9527,dũng cảm:0.95 | mạnh:0.00 | cũ:0.00
+vsl2_dung_cam_008753,vsl2_signer_011,dũng cảm,dũng cảm,True,0.9409,dũng cảm:0.94 | cũ:0.00 | xin lỗi:0.00
+vsl2_dung_cu_hoc_tap_001991,vsl2_signer_003,dụng cụ học tập,dụng cụ học tập,True,0.9604,dụng cụ học tập:0.96 | làm việc:0.00 | cần:0.00
+vsl2_dung_cu_hoc_tap_008116,vsl2_signer_011,dụng cụ học tập,dụng cụ học tập,True,0.9716,dụng cụ học tập:0.97 | chị:0.00 | giúp đỡ:0.00
+vsl2_dung_cu_hoc_tap_021736,vsl2_signer_025,dụng cụ học tập,dụng cụ học tập,True,0.9492,dụng cụ học tập:0.95 | từ chối:0.00 | trường đại học:0.00
+vsl2_dung_lai_007375,vsl2_signer_010,dừng lại,dừng lại,True,0.9225,dừng lại:0.92 | mới:0.01 | mùa xuân:0.01
+vsl2_em_006936,vsl2_signer_010,em,em,True,0.9589,em:0.96 | uống:0.00 | học sinh:0.00
+vsl2_em_019489,vsl2_signer_025,em,em,True,0.9606,em:0.96 | bố:0.00 | uống:0.00
+vsl2_giup_do_008370,vsl2_signer_011,giúp đỡ,giúp đỡ,True,0.9564,giúp đỡ:0.96 | trễ:0.00 | không nên:0.00
+vsl2_giup_do_008371,vsl2_signer_011,giúp đỡ,giúp đỡ,True,0.9544,giúp đỡ:0.95 | sách:0.00 | trễ:0.00
+vsl2_gioi_008738,vsl2_signer_011,giỏi,giỏi,True,0.9427,giỏi:0.94 | cười:0.00 | chạy:0.00
+vsl2_gioi_thieu_008285,vsl2_signer_011,giới thiệu,giới thiệu,True,0.9674,giới thiệu:0.97 | cảm thấy:0.00 | cười:0.00
+vsl2_hoc_002445,vsl2_signer_003,học,học,True,0.9072,học:0.91 | sinh viên:0.01 | uống:0.01
+vsl2_hoc_008634,vsl2_signer_011,học,học,True,0.9696,học:0.97 | nhầm lẫn:0.00 | cao (người):0.00
+vsl2_hoc_022254,vsl2_signer_025,học,từ chối,False,0.8811,từ chối:0.88 | học:0.03 | đẹp (người):0.00
+vsl2_hoc_sinh_007300,vsl2_signer_010,học sinh,học sinh,True,0.9136,học sinh:0.91 | đau:0.01 | đẹp (vật):0.01
+vsl2_khong_can_002486,vsl2_signer_003,không cần,không cần,True,0.9357,không cần:0.94 | công viên:0.00 | không nên:0.00
+vsl2_khong_can_002487,vsl2_signer_003,không cần,không cần,True,0.6781,không cần:0.68 | dừng lại:0.03 | giúp đỡ:0.02
+vsl2_khong_can_022174,vsl2_signer_025,không cần,cười,False,0.8522,cười:0.85 | nói:0.02 | uống:0.01
+vsl2_khong_nen_002484,vsl2_signer_003,không nên,không nên,True,0.802,không nên:0.80 | giúp đỡ:0.01 | buổi trưa:0.01
+vsl2_khong_nen_022377,vsl2_signer_025,không nên,nước,False,0.9345,nước:0.93 | nhầm lẫn:0.00 | mùa thu:0.00
+vsl2_khong_quen_007738,vsl2_signer_010,không quen,không quen,True,0.9695,không quen:0.97 | mới:0.00 | ngày:0.00
+vsl2_khoe_002530,vsl2_signer_003,khỏe,khỏe,True,0.9578,khỏe:0.96 | cảm ơn:0.00 | bây giờ:0.00
+vsl2_laptop_002004,vsl2_signer_003,laptop,laptop,True,0.828,laptop:0.83 | đọc:0.01 | xin lỗi:0.01
+vsl2_laptop_007216,vsl2_signer_010,laptop,laptop,True,0.9658,laptop:0.97 | nhà:0.00 | buổi tối:0.00
+vsl2_laptop_008136,vsl2_signer_011,laptop,laptop,True,0.9196,laptop:0.92 | mùa xuân:0.00 | cao (đồ vật):0.00
+vsl2_laptop_021743,vsl2_signer_025,laptop,laptop,True,0.9571,laptop:0.96 | buổi trưa:0.00 | đi:0.00
+vsl2_lam_bai_tap_007419,vsl2_signer_010,làm bài tập,làm bài tập,True,0.9517,làm bài tập:0.95 | mệt:0.00 | bây giờ:0.00
+vsl2_lam_bai_tap_022319,vsl2_signer_025,làm bài tập,làm bài tập,True,0.9549,làm bài tập:0.95 | khỏe:0.00 | mùa xuân:0.00
+vsl2_lam_bai_tap_022361,vsl2_signer_025,làm bài tập,làm bài tập,True,0.9408,làm bài tập:0.94 | laptop:0.00 | mùa xuân:0.00
+vsl2_lam_viec_002164,vsl2_signer_003,làm việc,làm việc,True,0.9691,làm việc:0.97 | chạy:0.00 | đẹp (vật):0.00
+vsl2_lam_viec_007379,vsl2_signer_010,làm việc,làm việc,True,0.9616,làm việc:0.96 | chạy:0.00 | sách:0.00
+vsl2_lam_viec_007382,vsl2_signer_010,làm việc,làm việc,True,0.9615,làm việc:0.96 | chạy:0.00 | trễ:0.00
+vsl2_lam_viec_008312,vsl2_signer_011,làm việc,làm việc,True,0.964,làm việc:0.96 | trễ:0.00 | đi:0.00
+vsl2_lam_viec_008314,vsl2_signer_011,làm việc,làm việc,True,0.9636,làm việc:0.96 | trễ:0.00 | chạy:0.00
+vsl2_lam_viec_008315,vsl2_signer_011,làm việc,làm việc,True,0.9616,làm việc:0.96 | trễ:0.00 | không cần:0.00
+vsl2_luoi_bieng_022201,vsl2_signer_025,lười biếng,lười biếng,True,0.9605,lười biếng:0.96 | cậu:0.00 | học sinh:0.00
+vsl2_muon_007355,vsl2_signer_010,muốn,muốn,True,0.9018,muốn:0.90 | thích:0.03 | nói:0.00
+vsl2_mua_he_021556,vsl2_signer_025,mùa hè,nghỉ ngơi,False,0.7975,nghỉ ngơi:0.80 | mũ bảo hiểm:0.01 | chậm chạp:0.01
+vsl2_mua_he_022340,vsl2_signer_025,mùa hè,mùa hè,True,0.96,mùa hè:0.96 | nghe:0.00 | buổi tối:0.00
+vsl2_mua_thu_007036,vsl2_signer_010,mùa thu,mùa thu,True,0.4193,mùa thu:0.42 | học:0.10 | từ chối:0.05
+vsl2_mua_thu_007927,vsl2_signer_011,mùa thu,mùa thu,True,0.969,mùa thu:0.97 | đẹp (vật):0.00 | nghe:0.00
+vsl2_mua_thu_021657,vsl2_signer_025,mùa thu,mùa hè,False,0.3064,mùa hè:0.31 | từ chối:0.21 | đẹp (người):0.04
+vsl2_mua_xuan_001810,vsl2_signer_003,mùa xuân,mùa xuân,True,0.9499,mùa xuân:0.95 | cảm ơn:0.00 | nước:0.00
+vsl2_mua_xuan_007032,vsl2_signer_010,mùa xuân,mùa xuân,True,0.9615,mùa xuân:0.96 | công ty:0.00 | nước:0.00
+vsl2_mua_xuan_021655,vsl2_signer_025,mùa xuân,mùa hè,False,0.8723,mùa hè:0.87 | đẹp (người):0.01 | sinh viên:0.00
+vsl2_mua_dong_007932,vsl2_signer_011,mùa đông,mùa đông,True,0.9565,mùa đông:0.96 | uống:0.00 | cao (người):0.00
+vsl2_mua_dong_007935,vsl2_signer_011,mùa đông,mùa đông,True,0.9239,mùa đông:0.92 | chậm chạp:0.00 | uống:0.00
+vsl2_mu_bao_hiem_007264,vsl2_signer_010,mũ bảo hiểm,mũ bảo hiểm,True,0.9607,mũ bảo hiểm:0.96 | giới thiệu:0.00 | sinh viên:0.00
+vsl2_mu_bao_hiem_008186,vsl2_signer_011,mũ bảo hiểm,mũ bảo hiểm,True,0.9669,mũ bảo hiểm:0.97 | trễ:0.00 | nhầm lẫn:0.00
+vsl2_manh_002279,vsl2_signer_003,mạnh,mạnh,True,0.9627,mạnh:0.96 | đắt:0.00 | có:0.00
+vsl2_me_002410,vsl2_signer_003,mẹ,mẹ,True,0.8162,mẹ:0.82 | chị:0.02 | đẹp (vật):0.02
+vsl2_me_007658,vsl2_signer_010,mẹ,mẹ,True,0.9658,mẹ:0.97 | bố:0.00 | trễ:0.00
+vsl2_met_002533,vsl2_signer_003,mệt,mệt,True,0.9669,mệt:0.97 | giỏi:0.00 | muốn:0.00
+vsl2_met_007796,vsl2_signer_010,mệt,mệt,True,0.9684,mệt:0.97 | thích:0.00 | nước:0.00
+vsl2_met_008732,vsl2_signer_011,mệt,mệt,True,0.9669,mệt:0.97 | uống:0.00 | mùa thu:0.00
+vsl2_moi_008475,vsl2_signer_011,mới,mới,True,0.9471,mới:0.95 | từ chối:0.00 | mệt:0.00
+vsl2_moi_021985,vsl2_signer_025,mới,bây giờ,False,0.9035,bây giờ:0.90 | mới:0.01 | muốn:0.00
+vsl2_nghe_007338,vsl2_signer_010,nghe,nghe,True,0.9689,nghe:0.97 | học sinh:0.00 | mùa thu:0.00
+vsl2_nghi_ngoi_007448,vsl2_signer_010,nghỉ ngơi,nghỉ ngơi,True,0.9634,nghỉ ngơi:0.96 | tìm:0.00 | gần:0.00
+vsl2_ngay_021686,vsl2_signer_025,ngày,đắt,False,0.9223,đắt:0.92 | nghe:0.01 | đồng ý:0.00
+vsl2_nha_007005,vsl2_signer_010,nhà,nhà,True,0.9513,nhà:0.95 | nhà trọ:0.00 | công ty:0.00
+vsl2_nha_007895,vsl2_signer_011,nhà,nhà,True,0.9663,nhà:0.97 | nhà trọ:0.00 | em:0.00
+vsl2_nha_021642,vsl2_signer_025,nhà,nhà,True,0.9653,nhà:0.97 | nhà trọ:0.00 | gần:0.00
+vsl2_nham_lan_002467,vsl2_signer_003,nhầm lẫn,nhầm lẫn,True,0.95,nhầm lẫn:0.95 | ăn:0.00 | nói:0.00
+vsl2_nham_lan_008657,vsl2_signer_011,nhầm lẫn,nhầm lẫn,True,0.9736,nhầm lẫn:0.97 | ăn:0.00 | nói:0.00
+vsl2_nham_lan_008658,vsl2_signer_011,nhầm lẫn,nhầm lẫn,True,0.9553,nhầm lẫn:0.96 | không quen:0.00 | nói:0.00
+vsl2_nuoc_008104,vsl2_signer_011,nước,nước,True,0.9488,nước:0.95 | mệt:0.00 | bố:0.00
+vsl2_sinh_vien_002090,vsl2_signer_003,sinh viên,sinh viên,True,0.9666,sinh viên:0.97 | uống:0.00 | cao (đồ vật):0.00
+vsl2_sach_001992,vsl2_signer_003,sách,sách,True,0.9675,sách:0.97 | báo cáo:0.00 | cảm ơn:0.00
+vsl2_sach_008119,vsl2_signer_011,sách,sách,True,0.9612,sách:0.96 | cô:0.00 | cảm ơn:0.00
+vsl2_thay_doi_022044,vsl2_signer_025,thay đổi,thay đổi,True,0.8912,thay đổi:0.89 | không nên:0.00 | giúp đỡ:0.00
+vsl2_thich_002210,vsl2_signer_003,thích,thích,True,0.9211,thích:0.92 | anh:0.01 | nước:0.00
+vsl2_thich_007431,vsl2_signer_010,thích,thích,True,0.9658,thích:0.97 | anh:0.00 | ngày:0.00
+vsl2_thich_007434,vsl2_signer_010,thích,thích,True,0.9708,thích:0.97 | muốn:0.00 | ngày:0.00
+vsl2_thich_021940,vsl2_signer_025,thích,muốn,False,0.9269,muốn:0.93 | thích:0.03 | anh:0.00
+vsl2_truong_dai_hoc_001772,vsl2_signer_003,trường đại học,trường đại học,True,0.9651,trường đại học:0.97 | uống:0.00 | mùa xuân:0.00
+vsl2_truong_dai_hoc_021539,vsl2_signer_025,trường đại học,nhà trọ,False,0.9087,nhà trọ:0.91 | nhà:0.01 | cảm ơn:0.00
+vsl2_tre_022087,vsl2_signer_025,trễ,trễ,True,0.8561,trễ:0.86 | đi:0.02 | chậm chạp:0.01
+vsl2_tim_021946,vsl2_signer_025,tìm,tìm,True,0.5235,tìm:0.52 | đắt:0.09 | ngày:0.04
+vsl2_tim_022046,vsl2_signer_025,tìm,tìm,True,0.7603,tìm:0.76 | học sinh:0.03 | dụng cụ học tập:0.01
+vsl2_tu_choi_007415,vsl2_signer_010,từ chối,từ chối,True,0.9533,từ chối:0.95 | không quen:0.00 | đau:0.00
+vsl2_viet_008276,vsl2_signer_011,viết,viết,True,0.9563,viết:0.96 | trễ:0.00 | cậu:0.00
+vsl2_xin_loi_007389,vsl2_signer_010,xin lỗi,xin lỗi,True,0.9639,xin lỗi:0.96 | buổi chiều:0.00 | buổi sáng:0.00
+vsl2_an_022247,vsl2_signer_025,ăn,từ chối,False,0.2929,từ chối:0.29 | học:0.14 | ăn:0.14
+vsl2_dau_002535,vsl2_signer_003,đau,đau,True,0.9573,đau:0.96 | bố:0.00 | đẹp (vật):0.00
+vsl2_di_008639,vsl2_signer_011,đi,đi,True,0.9703,đi:0.97 | cười:0.00 | buổi chiều:0.00
+vsl2_di_022257,vsl2_signer_025,đi,đi,True,0.8559,đi:0.86 | cảm thấy:0.01 | uống:0.01
+vsl2_dat_008428,vsl2_signer_011,đắt,đắt,True,0.9548,đắt:0.95 | nghe:0.00 | đau:0.00
+vsl2_dep_vat_022185,vsl2_signer_025,đẹp (vật),mẹ,False,0.9317,mẹ:0.93 | nhầm lẫn:0.01 | nước:0.00
+vsl2_doc_007435,vsl2_signer_010,đọc,đọc,True,0.9634,đọc:0.96 | học:0.00 | buổi tối:0.00
+vsl2_doc_021941,vsl2_signer_025,đọc,đọc,True,0.4637,đọc:0.46 | giới thiệu:0.08 | nhà trọ:0.04
+vsl2_anh_001702,vsl2_signer_003,anh,đau,False,0.3695,đau:0.37 | bố:0.21 | anh:0.15
+vsl2_anh_006929,vsl2_signer_010,anh,anh,True,0.9618,anh:0.96 | chị:0.00 | tìm:0.00
+vsl2_anh_006930,vsl2_signer_010,anh,anh,True,0.9645,anh:0.96 | tìm:0.00 | chị:0.00
+vsl2_anh_006931,vsl2_signer_010,anh,anh,True,0.9592,anh:0.96 | thích:0.00 | tìm:0.00
+vsl2_anh_007820,vsl2_signer_011,anh,bố,False,0.8818,bố:0.88 | anh:0.05 | chăm chỉ:0.00
+vsl2_anh_007821,vsl2_signer_011,anh,bố,False,0.8519,bố:0.85 | anh:0.06 | cần:0.00
+vsl2_anh_019484,vsl2_signer_025,anh,muốn,False,0.9397,muốn:0.94 | thích:0.00 | học:0.00
+vsl2_anh_019485,vsl2_signer_025,anh,anh,True,0.9509,anh:0.95 | bố:0.01 | chị:0.00
+vsl2_anh_021607,vsl2_signer_025,anh,anh,True,0.6242,anh:0.62 | mới:0.10 | nước:0.03
+vsl2_buoi_chieu_001899,vsl2_signer_003,buổi chiều,buổi chiều,True,0.9642,buổi chiều:0.96 | cảm thấy:0.00 | học sinh:0.00
+vsl2_buoi_chieu_001900,vsl2_signer_003,buổi chiều,buổi chiều,True,0.8217,buổi chiều:0.82 | gần:0.01 | giúp đỡ:0.01
+vsl2_buoi_chieu_007119,vsl2_signer_010,buổi chiều,buổi chiều,True,0.9618,buổi chiều:0.96 | gần:0.00 | đẹp (người):0.00
+vsl2_buoi_chieu_007120,vsl2_signer_010,buổi chiều,buổi chiều,True,0.9645,buổi chiều:0.96 | gần:0.00 | học:0.00
+vsl2_buoi_chieu_008021,vsl2_signer_011,buổi chiều,buổi chiều,True,0.9604,buổi chiều:0.96 | cảm thấy:0.00 | gần:0.00
+vsl2_buoi_chieu_008022,vsl2_signer_011,buổi chiều,buổi chiều,True,0.9597,buổi chiều:0.96 | gần:0.00 | bây giờ:0.00
+vsl2_buoi_chieu_021596,vsl2_signer_025,buổi chiều,buổi chiều,True,0.9564,buổi chiều:0.96 | học sinh:0.00 | giúp đỡ:0.00
+vsl2_buoi_chieu_021696,vsl2_signer_025,buổi chiều,buổi chiều,True,0.7888,buổi chiều:0.79 | em:0.02 | giúp đỡ:0.01
+vsl2_buoi_sang_001894,vsl2_signer_003,buổi sáng,buổi sáng,True,0.9648,buổi sáng:0.96 | dụng cụ học tập:0.00 | trường đại học:0.00
+vsl2_buoi_sang_001895,vsl2_signer_003,buổi sáng,buổi sáng,True,0.9602,buổi sáng:0.96 | trễ:0.00 | dụng cụ học tập:0.00
+vsl2_buoi_sang_001896,vsl2_signer_003,buổi sáng,buổi sáng,True,0.9555,buổi sáng:0.96 | mũ bảo hiểm:0.00 | giới thiệu:0.00
+vsl2_buoi_sang_007115,vsl2_signer_010,buổi sáng,buổi sáng,True,0.9602,buổi sáng:0.96 | nghe:0.00 | mùa đông:0.00
+vsl2_buoi_sang_007116,vsl2_signer_010,buổi sáng,buổi sáng,True,0.9523,buổi sáng:0.95 | chậm chạp:0.00 | nghe:0.00
+vsl2_buoi_sang_021594,vsl2_signer_025,buổi sáng,buổi sáng,True,0.9333,buổi sáng:0.93 | dài:0.00 | trễ:0.00
+vsl2_buoi_sang_021694,vsl2_signer_025,buổi sáng,buổi sáng,True,0.9586,buổi sáng:0.96 | nghe:0.00 | mạnh:0.00
+vsl2_buoi_trua_001897,vsl2_signer_003,buổi trưa,buổi trưa,True,0.8814,buổi trưa:0.88 | gần:0.01 | nhầm lẫn:0.01
+vsl2_buoi_trua_008019,vsl2_signer_011,buổi trưa,buổi trưa,True,0.9531,buổi trưa:0.95 | cần:0.00 | uống:0.00
+vsl2_buoi_trua_008020,vsl2_signer_011,buổi trưa,buổi trưa,True,0.9459,buổi trưa:0.95 | nhầm lẫn:0.00 | cần:0.00
+vsl2_buoi_trua_021595,vsl2_signer_025,buổi trưa,buổi trưa,True,0.9555,buổi trưa:0.96 | cần:0.00 | sách:0.00
+vsl2_buoi_trua_021695,vsl2_signer_025,buổi trưa,buổi trưa,True,0.8158,buổi trưa:0.82 | sách:0.02 | nhà trọ:0.01
+vsl2_buoi_toi_001901,vsl2_signer_003,buổi tối,buổi tối,True,0.9647,buổi tối:0.96 | gần:0.00 | nước:0.00
+vsl2_buoi_toi_007122,vsl2_signer_010,buổi tối,buổi tối,True,0.964,buổi tối:0.96 | gần:0.00 | nước:0.00
+vsl2_buoi_toi_008023,vsl2_signer_011,buổi tối,buổi tối,True,0.9687,buổi tối:0.97 | mùa thu:0.00 | nước:0.00
+vsl2_buoi_toi_008024,vsl2_signer_011,buổi tối,buổi tối,True,0.9591,buổi tối:0.96 | mùa thu:0.00 | gần:0.00
+vsl2_buoi_toi_021597,vsl2_signer_025,buổi tối,buổi tối,True,0.9663,buổi tối:0.97 | gần:0.00 | giúp đỡ:0.00
+vsl2_buoi_toi_021697,vsl2_signer_025,buổi tối,buổi tối,True,0.9635,buổi tối:0.96 | gần:0.00 | anh:0.00
+vsl2_bao_cao_002478,vsl2_signer_003,báo cáo,báo cáo,True,0.952,báo cáo:0.95 | buổi tối:0.00 | đau:0.00
+vsl2_bao_cao_002479,vsl2_signer_003,báo cáo,báo cáo,True,0.9504,báo cáo:0.95 | mũ bảo hiểm:0.00 | uống:0.00
+vsl2_bao_cao_007733,vsl2_signer_010,báo cáo,báo cáo,True,0.9513,báo cáo:0.95 | bố:0.00 | buổi sáng:0.00
+vsl2_bao_cao_007734,vsl2_signer_010,báo cáo,báo cáo,True,0.9641,báo cáo:0.96 | buổi tối:0.00 | bố:0.00
+vsl2_bao_cao_008670,vsl2_signer_011,báo cáo,báo cáo,True,0.9618,báo cáo:0.96 | giới thiệu:0.00 | nhầm lẫn:0.00
+vsl2_bao_cao_008671,vsl2_signer_011,báo cáo,báo cáo,True,0.9608,báo cáo:0.96 | giới thiệu:0.00 | giỏi:0.00
+vsl2_bao_cao_022170,vsl2_signer_025,báo cáo,báo cáo,True,0.9627,báo cáo:0.96 | mới:0.00 | giỏi:0.00
+vsl2_bao_cao_022270,vsl2_signer_025,báo cáo,báo cáo,True,0.9672,báo cáo:0.97 | giỏi:0.00 | mới:0.00
+vsl2_bao_cao_022328,vsl2_signer_025,báo cáo,báo cáo,True,0.9684,báo cáo:0.97 | mới:0.00 | sách:0.00
+vsl2_bay_gio_001904,vsl2_signer_003,bây giờ,bây giờ,True,0.9479,bây giờ:0.95 | mới:0.00 | sách:0.00
+vsl2_bay_gio_007123,vsl2_signer_010,bây giờ,bây giờ,True,0.9637,bây giờ:0.96 | muốn:0.00 | mạnh:0.00
+vsl2_bay_gio_007124,vsl2_signer_010,bây giờ,bây giờ,True,0.9644,bây giờ:0.96 | trễ:0.00 | sách:0.00
+vsl2_bay_gio_007125,vsl2_signer_010,bây giờ,bây giờ,True,0.9413,bây giờ:0.94 | sách:0.00 | muốn:0.00
+vsl2_bay_gio_007126,vsl2_signer_010,bây giờ,bây giờ,True,0.9621,bây giờ:0.96 | sách:0.00 | trễ:0.00
+vsl2_bay_gio_008027,vsl2_signer_011,bây giờ,bây giờ,True,0.9568,bây giờ:0.96 | mới:0.00 | sách:0.00
+vsl2_bay_gio_008028,vsl2_signer_011,bây giờ,bây giờ,True,0.9551,bây giờ:0.96 | mới:0.00 | sách:0.00
+vsl2_bay_gio_021598,vsl2_signer_025,bây giờ,bây giờ,True,0.9609,bây giờ:0.96 | sách:0.00 | mới:0.00
+vsl2_bay_gio_022308,vsl2_signer_025,bây giờ,bây giờ,True,0.9578,bây giờ:0.96 | sách:0.00 | mới:0.00
+vsl2_bay_gio_022350,vsl2_signer_025,bây giờ,bây giờ,True,0.9371,bây giờ:0.94 | sách:0.00 | cảm ơn:0.00
+vsl2_bo_002408,vsl2_signer_003,bố,bố,True,0.9626,bố:0.96 | anh:0.00 | mùa thu:0.00
+vsl2_bo_002409,vsl2_signer_003,bố,bố,True,0.6199,bố:0.62 | đau:0.18 | không cần:0.01
+vsl2_bo_007653,vsl2_signer_010,bố,bố,True,0.9469,bố:0.95 | anh:0.02 | ăn:0.00
+vsl2_bo_007654,vsl2_signer_010,bố,muốn,False,0.4433,muốn:0.44 | bố:0.36 | mệt:0.01
+vsl2_bo_008595,vsl2_signer_011,bố,bố,True,0.9309,bố:0.93 | mùa thu:0.01 | ăn:0.00
+vsl2_bo_008596,vsl2_signer_011,bố,bố,True,0.9452,bố:0.95 | mùa thu:0.00 | không cần:0.00
+vsl2_bo_022137,vsl2_signer_025,bố,anh,False,0.4172,anh:0.42 | bố:0.39 | muốn:0.03
+vsl2_bo_022237,vsl2_signer_025,bố,muốn,False,0.3656,muốn:0.37 | thích:0.31 | anh:0.12
+vsl2_cao_nguoi_002518,vsl2_signer_003,cao (người),cao (người),True,0.9687,cao (người):0.97 | mùa đông:0.00 | chị:0.00
+vsl2_cao_nguoi_002519,vsl2_signer_003,cao (người),cao (người),True,0.8636,cao (người):0.86 | không quen:0.01 | ngày:0.01
+vsl2_cao_nguoi_007779,vsl2_signer_010,cao (người),cao (người),True,0.9588,cao (người):0.96 | mùa thu:0.00 | tìm:0.00
+vsl2_cao_nguoi_007780,vsl2_signer_010,cao (người),cao (người),True,0.6414,cao (người):0.64 | cô:0.06 | chị:0.04
+vsl2_cao_nguoi_008718,vsl2_signer_011,cao (người),cao (người),True,0.9653,cao (người):0.97 | nghe:0.00 | đắt:0.00
+vsl2_cao_nguoi_022190,vsl2_signer_025,cao (người),cao (người),True,0.9531,cao (người):0.95 | cao (đồ vật):0.00 | học:0.00
+vsl2_cao_nguoi_022290,vsl2_signer_025,cao (người),uống,False,0.1053,uống:0.11 | mùa hè:0.08 | cao (đồ vật):0.08
+vsl2_cao_do_vat_002252,vsl2_signer_003,cao (đồ vật),cao (đồ vật),True,0.9718,cao (đồ vật):0.97 | ăn:0.00 | chạy:0.00
+vsl2_cao_do_vat_002253,vsl2_signer_003,cao (đồ vật),cao (người),False,0.7459,cao (người):0.75 | cao (đồ vật):0.13 | đắt:0.01
+vsl2_cao_do_vat_007478,vsl2_signer_010,cao (đồ vật),cao (đồ vật),True,0.9521,cao (đồ vật):0.95 | cao (người):0.00 | mùa thu:0.00
+vsl2_cao_do_vat_008412,vsl2_signer_011,cao (đồ vật),cao (đồ vật),True,0.9745,cao (đồ vật):0.97 | từ chối:0.00 | sinh viên:0.00
+vsl2_cao_do_vat_008413,vsl2_signer_011,cao (đồ vật),cao (đồ vật),True,0.9691,cao (đồ vật):0.97 | ăn:0.00 | đồng ý:0.00
+vsl2_cao_do_vat_022060,vsl2_signer_025,cao (đồ vật),cao (đồ vật),True,0.8144,cao (đồ vật):0.81 | từ chối:0.04 | chị:0.01
+vsl2_cham_chi_002538,vsl2_signer_003,chăm chỉ,chăm chỉ,True,0.9449,chăm chỉ:0.94 | giới thiệu:0.00 | dừng lại:0.00
+vsl2_cham_chi_007802,vsl2_signer_010,chăm chỉ,chăm chỉ,True,0.9591,chăm chỉ:0.96 | anh:0.00 | nghỉ ngơi:0.00
+vsl2_cham_chi_007803,vsl2_signer_010,chăm chỉ,chăm chỉ,True,0.9542,chăm chỉ:0.95 | anh:0.00 | dụng cụ học tập:0.00
+vsl2_cham_chi_008740,vsl2_signer_011,chăm chỉ,chăm chỉ,True,0.95,chăm chỉ:0.95 | không cần:0.00 | bố:0.00
+vsl2_cham_chi_008741,vsl2_signer_011,chăm chỉ,chăm chỉ,True,0.9528,chăm chỉ:0.95 | đau:0.00 | không cần:0.00
+vsl2_cham_chi_022200,vsl2_signer_025,chăm chỉ,chăm chỉ,True,0.9648,chăm chỉ:0.96 | cô:0.00 | chị:0.00
+vsl2_cham_chi_022300,vsl2_signer_025,chăm chỉ,chăm chỉ,True,0.9633,chăm chỉ:0.96 | mũ bảo hiểm:0.00 | anh:0.00
+vsl2_chay_002452,vsl2_signer_003,chạy,chạy,True,0.9142,chạy:0.91 | mạnh:0.01 | mùa đông:0.00
+vsl2_chay_002453,vsl2_signer_003,chạy,chạy,True,0.5589,chạy:0.56 | nước:0.09 | mạnh:0.03
+vsl2_chay_007705,vsl2_signer_010,chạy,chạy,True,0.9593,chạy:0.96 | dài:0.00 | công ty:0.00
+vsl2_chay_007707,vsl2_signer_010,chạy,chạy,True,0.9591,chạy:0.96 | dài:0.00 | sách:0.00
+vsl2_chay_008642,vsl2_signer_011,chạy,chạy,True,0.9588,chạy:0.96 | làm việc:0.00 | dài:0.00
+vsl2_chay_022158,vsl2_signer_025,chạy,chạy,True,0.95,chạy:0.95 | làm việc:0.00 | cậu:0.00
+vsl2_cham_chap_002258,vsl2_signer_003,chậm chạp,chậm chạp,True,0.9183,chậm chạp:0.92 | gần:0.00 | đồng ý:0.00
+vsl2_cham_chap_002259,vsl2_signer_003,chậm chạp,chậm chạp,True,0.9512,chậm chạp:0.95 | đồng ý:0.00 | cũ:0.00
+vsl2_cham_chap_007483,vsl2_signer_010,chậm chạp,chậm chạp,True,0.9514,chậm chạp:0.95 | mạnh:0.00 | cũ:0.00
+vsl2_cham_chap_007484,vsl2_signer_010,chậm chạp,chậm chạp,True,0.9123,chậm chạp:0.91 | cũ:0.00 | đắt:0.00
+vsl2_cham_chap_008418,vsl2_signer_011,chậm chạp,chậm chạp,True,0.965,chậm chạp:0.97 | đồng ý:0.00 | dừng lại:0.00
+vsl2_cham_chap_008419,vsl2_signer_011,chậm chạp,chậm chạp,True,0.9607,chậm chạp:0.96 | cũ:0.00 | đồng ý:0.00
+vsl2_cham_chap_008420,vsl2_signer_011,chậm chạp,chậm chạp,True,0.9504,chậm chạp:0.95 | cũ:0.00 | dừng lại:0.00
+vsl2_cham_chap_008421,vsl2_signer_011,chậm chạp,chậm chạp,True,0.9488,chậm chạp:0.95 | cũ:0.00 | dừng lại:0.00
+vsl2_cham_chap_021963,vsl2_signer_025,chậm chạp,chậm chạp,True,0.9595,chậm chạp:0.96 | cũ:0.00 | đồng ý:0.00
+vsl2_cham_chap_022063,vsl2_signer_025,chậm chạp,chậm chạp,True,0.9598,chậm chạp:0.96 | học:0.00 | cậu:0.00
+vsl2_chi_001704,vsl2_signer_003,chị,cô,False,0.8547,cô:0.85 | chị:0.02 | không quen:0.01
+vsl2_chi_001705,vsl2_signer_003,chị,chị,True,0.9667,chị:0.97 | nhà trọ:0.00 | tìm:0.00
+vsl2_chi_006932,vsl2_signer_010,chị,chị,True,0.9577,chị:0.96 | nhà trọ:0.00 | cô:0.00
+vsl2_chi_006933,vsl2_signer_010,chị,cô,False,0.8999,cô:0.90 | chị:0.04 | nước:0.00
+vsl2_chi_006934,vsl2_signer_010,chị,chị,True,0.9556,chị:0.96 | nhà trọ:0.00 | cao (đồ vật):0.00
+vsl2_chi_007822,vsl2_signer_011,chị,cô,False,0.9439,cô:0.94 | chị:0.02 | cao (người):0.00
+vsl2_chi_007823,vsl2_signer_011,chị,cô,False,0.5013,cô:0.50 | sinh viên:0.08 | uống:0.08
+vsl2_chi_019486,vsl2_signer_025,chị,nghe,False,0.2835,nghe:0.28 | cao (người):0.11 | chị:0.08
+vsl2_chi_019487,vsl2_signer_025,chị,chị,True,0.911,chị:0.91 | đồng ý:0.00 | nói:0.00
+vsl2_chi_021508,vsl2_signer_025,chị,anh,False,0.9668,anh:0.97 | tìm:0.00 | chị:0.00
+vsl2_chi_021608,vsl2_signer_025,chị,đồng ý,False,0.4454,đồng ý:0.45 | đắt:0.10 | mới:0.07
+vsl2_co_002227,vsl2_signer_003,có,đi,False,0.7089,đi:0.71 | có:0.16 | cười:0.00
+vsl2_co_002228,vsl2_signer_003,có,có,True,0.9304,có:0.93 | đi:0.00 | nghỉ ngơi:0.00
+vsl2_co_007449,vsl2_signer_010,có,có,True,0.9662,có:0.97 | đồng ý:0.00 | đi:0.00
+vsl2_co_007450,vsl2_signer_010,có,có,True,0.9326,có:0.93 | ngày:0.01 | đồng ý:0.00
+vsl2_co_008384,vsl2_signer_011,có,có,True,0.9594,có:0.96 | đi:0.00 | đồng ý:0.00
+vsl2_co_008385,vsl2_signer_011,có,có,True,0.957,có:0.96 | trễ:0.00 | đi:0.00
+vsl2_co_021948,vsl2_signer_025,có,có,True,0.5019,có:0.50 | từ chối:0.17 | tìm:0.02
+vsl2_co_022048,vsl2_signer_025,có,có,True,0.7066,có:0.71 | ngày:0.06 | đồng ý:0.02
+vsl2_co_001717,vsl2_signer_003,cô,cô,True,0.9506,cô:0.95 | chị:0.01 | laptop:0.00
+vsl2_co_001718,vsl2_signer_003,cô,chị,False,0.516,chị:0.52 | cô:0.36 | không quen:0.01
+vsl2_co_006946,vsl2_signer_010,cô,cô,True,0.9605,cô:0.96 | chị:0.01 | viết:0.00
+vsl2_co_006947,vsl2_signer_010,cô,cô,True,0.8923,cô:0.89 | chị:0.04 | cao (người):0.00
+vsl2_co_006948,vsl2_signer_010,cô,cô,True,0.9587,cô:0.96 | chị:0.00 | có:0.00
+vsl2_co_006949,vsl2_signer_010,cô,cô,True,0.699,cô:0.70 | chị:0.05 | mẹ:0.03
+vsl2_co_007836,vsl2_signer_011,cô,cô,True,0.7471,cô:0.75 | chị:0.17 | nhầm lẫn:0.00
+vsl2_co_007837,vsl2_signer_011,cô,cô,True,0.9134,cô:0.91 | viết:0.01 | không quen:0.00
+vsl2_co_021514,vsl2_signer_025,cô,ăn,False,0.6583,ăn:0.66 | nói:0.06 | bố:0.03
+vsl2_co_021614,vsl2_signer_025,cô,nghe,False,0.6968,nghe:0.70 | mùa thu:0.06 | học sinh:0.02
+vsl2_cong_ty_001782,vsl2_signer_003,công ty,công ty,True,0.9637,công ty:0.96 | đau:0.00 | sách:0.00
+vsl2_cong_ty_007007,vsl2_signer_010,công ty,công ty,True,0.9671,công ty:0.97 | học:0.00 | chị:0.00
+vsl2_cong_ty_007008,vsl2_signer_010,công ty,công ty,True,0.9686,công ty:0.97 | đau:0.00 | anh:0.00
+vsl2_cong_ty_007896,vsl2_signer_011,công ty,công ty,True,0.9604,công ty:0.96 | mùa hè:0.00 | sách:0.00
+vsl2_cong_ty_007897,vsl2_signer_011,công ty,công ty,True,0.9501,công ty:0.95 | nghỉ ngơi:0.00 | nhà:0.00
+vsl2_cong_ty_019559,vsl2_signer_025,công ty,công ty,True,0.9287,công ty:0.93 | nhà:0.00 | giới thiệu:0.00
+vsl2_cong_ty_019560,vsl2_signer_025,công ty,dừng lại,False,0.3639,dừng lại:0.36 | mùa xuân:0.13 | laptop:0.05
+vsl2_cong_ty_021643,vsl2_signer_025,công ty,công ty,True,0.7794,công ty:0.78 | cũ:0.01 | khỏe:0.01
+vsl2_cong_vien_001783,vsl2_signer_003,công viên,công viên,True,0.9568,công viên:0.96 | giỏi:0.00 | báo cáo:0.00
+vsl2_cong_vien_001784,vsl2_signer_003,công viên,công viên,True,0.9656,công viên:0.97 | trường đại học:0.00 | có:0.00
+vsl2_cong_vien_007009,vsl2_signer_010,công viên,công viên,True,0.9613,công viên:0.96 | có:0.00 | giỏi:0.00
+vsl2_cong_vien_007010,vsl2_signer_010,công viên,công viên,True,0.9646,công viên:0.96 | có:0.00 | cảm ơn:0.00
+vsl2_cong_vien_007898,vsl2_signer_011,công viên,công viên,True,0.9495,công viên:0.95 | giỏi:0.00 | báo cáo:0.00
+vsl2_cong_vien_019561,vsl2_signer_025,công viên,công viên,True,0.9596,công viên:0.96 | giỏi:0.00 | buổi tối:0.00
+vsl2_cong_vien_021544,vsl2_signer_025,công viên,sách,False,0.9196,sách:0.92 | báo cáo:0.01 | cảm ơn:0.01
+vsl2_cong_vien_021644,vsl2_signer_025,công viên,công viên,True,0.9519,công viên:0.95 | buổi chiều:0.00 | sách:0.00
+vsl2_cu_002282,vsl2_signer_003,cũ,cũ,True,0.9591,cũ:0.96 | cảm ơn:0.00 | khỏe:0.00
+vsl2_cu_002283,vsl2_signer_003,cũ,cũ,True,0.95,cũ:0.95 | dũng cảm:0.00 | xin lỗi:0.00
+vsl2_cu_007509,vsl2_signer_010,cũ,cũ,True,0.9461,cũ:0.95 | dũng cảm:0.00 | sách:0.00
+vsl2_cu_007510,vsl2_signer_010,cũ,cũ,True,0.964,cũ:0.96 | mùa đông:0.00 | đắt:0.00
+vsl2_cu_008446,vsl2_signer_011,cũ,cũ,True,0.9653,cũ:0.97 | chậm chạp:0.00 | sách:0.00
+vsl2_cu_008447,vsl2_signer_011,cũ,cũ,True,0.9692,cũ:0.97 | anh:0.00 | không nên:0.00
+vsl2_cu_021975,vsl2_signer_025,cũ,cũ,True,0.9603,cũ:0.96 | chạy:0.00 | sách:0.00
+vsl2_cu_022075,vsl2_signer_025,cũ,cũ,True,0.9229,cũ:0.92 | chậm chạp:0.00 | không nên:0.00
+vsl2_cuoi_002442,vsl2_signer_003,cười,cười,True,0.9224,cười:0.92 | đẹp (người):0.01 | chị:0.00
+vsl2_cuoi_007695,vsl2_signer_010,cười,cười,True,0.9468,cười:0.95 | thích:0.00 | cậu:0.00
+vsl2_cuoi_008631,vsl2_signer_011,cười,cười,True,0.9564,cười:0.96 | thích:0.00 | chăm chỉ:0.00
+vsl2_cuoi_008632,vsl2_signer_011,cười,cười,True,0.9541,cười:0.95 | thích:0.00 | đẹp (người):0.00
+vsl2_cuoi_022253,vsl2_signer_025,cười,cười,True,0.9032,cười:0.90 | đẹp (người):0.02 | nói:0.01
+vsl2_cam_thay_002185,vsl2_signer_003,cảm thấy,cảm thấy,True,0.9658,cảm thấy:0.97 | chị:0.00 | giới thiệu:0.00
+vsl2_cam_thay_002186,vsl2_signer_003,cảm thấy,cảm thấy,True,0.9654,cảm thấy:0.97 | chị:0.00 | giới thiệu:0.00
+vsl2_cam_thay_007405,vsl2_signer_010,cảm thấy,cảm thấy,True,0.9475,cảm thấy:0.95 | đi:0.00 | mệt:0.00
+vsl2_cam_thay_007406,vsl2_signer_010,cảm thấy,cảm thấy,True,0.9384,cảm thấy:0.94 | đi:0.01 | mệt:0.00
+vsl2_cam_thay_008337,vsl2_signer_011,cảm thấy,cảm thấy,True,0.9627,cảm thấy:0.96 | giới thiệu:0.00 | muốn:0.00
+vsl2_cam_thay_008338,vsl2_signer_011,cảm thấy,cảm thấy,True,0.955,cảm thấy:0.95 | giới thiệu:0.00 | mệt:0.00
+vsl2_cam_thay_021928,vsl2_signer_025,cảm thấy,cảm thấy,True,0.9656,cảm thấy:0.97 | em:0.00 | đi:0.00
+vsl2_cam_thay_022028,vsl2_signer_025,cảm thấy,cảm thấy,True,0.9647,cảm thấy:0.96 | em:0.00 | đi:0.00
+vsl2_cam_on_002191,vsl2_signer_003,cảm ơn,sách,False,0.791,sách:0.79 | cảm ơn:0.07 | đồng ý:0.00
+vsl2_cam_on_002192,vsl2_signer_003,cảm ơn,cảm ơn,True,0.9737,cảm ơn:0.97 | đẹp (vật):0.00 | sách:0.00
+vsl2_cam_on_007413,vsl2_signer_010,cảm ơn,cảm ơn,True,0.9674,cảm ơn:0.97 | mùa xuân:0.00 | laptop:0.00
+vsl2_cam_on_008343,vsl2_signer_011,cảm ơn,cảm ơn,True,0.9677,cảm ơn:0.97 | gần:0.00 | mùa xuân:0.00
+vsl2_cam_on_008344,vsl2_signer_011,cảm ơn,cảm ơn,True,0.9651,cảm ơn:0.97 | cũ:0.00 | làm việc:0.00
+vsl2_cam_on_008345,vsl2_signer_011,cảm ơn,cảm ơn,True,0.9744,cảm ơn:0.97 | đẹp (vật):0.00 | sách:0.00
+vsl2_cam_on_021931,vsl2_signer_025,cảm ơn,cảm ơn,True,0.9744,cảm ơn:0.97 | sách:0.00 | đẹp (vật):0.00
+vsl2_can_002187,vsl2_signer_003,cần,cần,True,0.9647,cần:0.96 | gần:0.00 | mùa xuân:0.00
+vsl2_can_002188,vsl2_signer_003,cần,cần,True,0.9106,cần:0.91 | chăm chỉ:0.01 | gần:0.01
+vsl2_can_007408,vsl2_signer_010,cần,cần,True,0.964,cần:0.96 | dụng cụ học tập:0.00 | mùa xuân:0.00
+vsl2_can_007409,vsl2_signer_010,cần,cần,True,0.9397,cần:0.94 | đẹp (vật):0.00 | đau:0.00
+vsl2_can_008339,vsl2_signer_011,cần,cần,True,0.8965,cần:0.90 | giúp đỡ:0.01 | uống:0.01
+vsl2_can_008340,vsl2_signer_011,cần,cần,True,0.9709,cần:0.97 | buổi trưa:0.00 | mệt:0.00
+vsl2_can_021929,vsl2_signer_025,cần,cần,True,0.9014,cần:0.90 | xin lỗi:0.01 | sách:0.01
+vsl2_can_022029,vsl2_signer_025,cần,cần,True,0.8892,cần:0.89 | xin lỗi:0.02 | sách:0.00
+vsl2_cau_001711,vsl2_signer_003,cậu,cậu,True,0.9575,cậu:0.96 | ăn:0.00 | nói:0.00
+vsl2_cau_001712,vsl2_signer_003,cậu,cậu,True,0.962,cậu:0.96 | nói:0.00 | sinh viên:0.00
+vsl2_cau_006940,vsl2_signer_010,cậu,cậu,True,0.9622,cậu:0.96 | đắt:0.00 | học sinh:0.00
+vsl2_cau_006941,vsl2_signer_010,cậu,cậu,True,0.9635,cậu:0.96 | làm bài tập:0.00 | đắt:0.00
+vsl2_cau_007831,vsl2_signer_011,cậu,cậu,True,0.9555,cậu:0.96 | không cần:0.00 | ăn:0.00
+vsl2_cau_019491,vsl2_signer_025,cậu,cậu,True,0.9513,cậu:0.95 | không cần:0.00 | chạy:0.00
+vsl2_cau_021611,vsl2_signer_025,cậu,cậu,True,0.3191,cậu:0.32 | muốn:0.18 | nghe:0.09
+vsl2_dai_002517,vsl2_signer_003,dài,dài,True,0.9589,dài:0.96 | chạy:0.00 | không nên:0.00
+vsl2_dai_007777,vsl2_signer_010,dài,dài,True,0.9401,dài:0.94 | chạy:0.00 | viết:0.00
+vsl2_dai_007778,vsl2_signer_010,dài,dài,True,0.96,dài:0.96 | mệt:0.00 | viết:0.00
+vsl2_dai_008714,vsl2_signer_011,dài,dài,True,0.9561,dài:0.96 | cô:0.00 | bây giờ:0.00
+vsl2_dai_008715,vsl2_signer_011,dài,dài,True,0.9603,dài:0.96 | dụng cụ học tập:0.00 | cô:0.00
+vsl2_dai_008717,vsl2_signer_011,dài,dài,True,0.9552,dài:0.96 | buổi sáng:0.00 | dụng cụ học tập:0.00
+vsl2_dai_022189,vsl2_signer_025,dài,dài,True,0.9626,dài:0.96 | buổi sáng:0.00 | dụng cụ học tập:0.00
+vsl2_dai_022289,vsl2_signer_025,dài,dài,True,0.9539,dài:0.95 | chạy:0.00 | nói:0.00
+vsl2_dung_cam_002550,vsl2_signer_003,dũng cảm,dũng cảm,True,0.9613,dũng cảm:0.96 | đẹp (vật):0.00 | làm bài tập:0.00
+vsl2_dung_cam_002551,vsl2_signer_003,dũng cảm,dũng cảm,True,0.9613,dũng cảm:0.96 | làm bài tập:0.00 | xin lỗi:0.00
+vsl2_dung_cam_007814,vsl2_signer_010,dũng cảm,dũng cảm,True,0.6018,dũng cảm:0.60 | xin lỗi:0.24 | sinh viên:0.00
+vsl2_dung_cam_007816,vsl2_signer_010,dũng cảm,dũng cảm,True,0.954,dũng cảm:0.95 | ngày:0.00 | trễ:0.00
+vsl2_dung_cam_022205,vsl2_signer_025,dũng cảm,dũng cảm,True,0.8683,dũng cảm:0.87 | xin lỗi:0.02 | dụng cụ học tập:0.00
+vsl2_dung_cam_022305,vsl2_signer_025,dũng cảm,dũng cảm,True,0.9328,dũng cảm:0.93 | buổi chiều:0.00 | tìm:0.00
+vsl2_dung_cu_hoc_tap_001990,vsl2_signer_003,dụng cụ học tập,dụng cụ học tập,True,0.9557,dụng cụ học tập:0.96 | giúp đỡ:0.00 | cần:0.00
+vsl2_dung_cu_hoc_tap_007202,vsl2_signer_010,dụng cụ học tập,dụng cụ học tập,True,0.9686,dụng cụ học tập:0.97 | nhầm lẫn:0.00 | ăn:0.00
+vsl2_dung_cu_hoc_tap_007203,vsl2_signer_010,dụng cụ học tập,dụng cụ học tập,True,0.9573,dụng cụ học tập:0.96 | cần:0.00 | nhầm lẫn:0.00
+vsl2_dung_cu_hoc_tap_008115,vsl2_signer_011,dụng cụ học tập,dụng cụ học tập,True,0.9219,dụng cụ học tập:0.92 | cần:0.02 | giúp đỡ:0.00
+vsl2_dung_cu_hoc_tap_008117,vsl2_signer_011,dụng cụ học tập,dụng cụ học tập,True,0.9158,dụng cụ học tập:0.92 | cần:0.02 | giúp đỡ:0.00
+vsl2_dung_cu_hoc_tap_021836,vsl2_signer_025,dụng cụ học tập,dụng cụ học tập,True,0.6468,dụng cụ học tập:0.65 | từ chối:0.04 | học:0.04
+vsl2_dung_lai_002159,vsl2_signer_003,dừng lại,dừng lại,True,0.9595,dừng lại:0.96 | uống:0.00 | mùa xuân:0.00
+vsl2_dung_lai_002160,vsl2_signer_003,dừng lại,dừng lại,True,0.7504,dừng lại:0.75 | không nên:0.02 | xin lỗi:0.01
+vsl2_dung_lai_007376,vsl2_signer_010,dừng lại,dừng lại,True,0.962,dừng lại:0.96 | mùa xuân:0.00 | mới:0.00
+vsl2_dung_lai_008307,vsl2_signer_011,dừng lại,dừng lại,True,0.7391,dừng lại:0.74 | báo cáo:0.04 | thay đổi:0.01
+vsl2_dung_lai_008308,vsl2_signer_011,dừng lại,dừng lại,True,0.9654,dừng lại:0.97 | thay đổi:0.00 | cô:0.00
+vsl2_dung_lai_021916,vsl2_signer_025,dừng lại,mới,False,0.8282,mới:0.83 | dừng lại:0.05 | bây giờ:0.00
+vsl2_dung_lai_022016,vsl2_signer_025,dừng lại,dừng lại,True,0.9511,dừng lại:0.95 | xin lỗi:0.00 | mùa xuân:0.00
+vsl2_em_001706,vsl2_signer_003,em,em,True,0.953,em:0.95 | cảm thấy:0.00 | uống:0.00
+vsl2_em_001707,vsl2_signer_003,em,em,True,0.9602,em:0.96 | học sinh:0.00 | uống:0.00
+vsl2_em_006937,vsl2_signer_010,em,em,True,0.9605,em:0.96 | uống:0.00 | bố:0.00
+vsl2_em_007824,vsl2_signer_011,em,em,True,0.9595,em:0.96 | bố:0.00 | uống:0.00
+vsl2_em_007825,vsl2_signer_011,em,em,True,0.9551,em:0.96 | uống:0.00 | bố:0.00
+vsl2_em_007826,vsl2_signer_011,em,em,True,0.9561,em:0.96 | uống:0.00 | bố:0.00
+vsl2_em_007827,vsl2_signer_011,em,em,True,0.9531,em:0.95 | uống:0.00 | bố:0.00
+vsl2_em_019488,vsl2_signer_025,em,em,True,0.946,em:0.95 | bố:0.00 | công viên:0.00
+vsl2_em_021509,vsl2_signer_025,em,gần,False,0.6171,gần:0.62 | mùa xuân:0.08 | cần:0.03
+vsl2_em_021609,vsl2_signer_025,em,muốn,False,0.5613,muốn:0.56 | cảm thấy:0.07 | thích:0.03
+vsl2_giup_do_002215,vsl2_signer_003,giúp đỡ,giúp đỡ,True,0.9591,giúp đỡ:0.96 | dừng lại:0.00 | không nên:0.00
+vsl2_giup_do_002216,vsl2_signer_003,giúp đỡ,giúp đỡ,True,0.9332,giúp đỡ:0.93 | không nên:0.00 | dừng lại:0.00
+vsl2_giup_do_007437,vsl2_signer_010,giúp đỡ,giúp đỡ,True,0.9231,giúp đỡ:0.92 | dừng lại:0.01 | gần:0.00
+vsl2_giup_do_007438,vsl2_signer_010,giúp đỡ,giúp đỡ,True,0.9567,giúp đỡ:0.96 | dừng lại:0.00 | trễ:0.00
+vsl2_giup_do_008372,vsl2_signer_011,giúp đỡ,giúp đỡ,True,0.954,giúp đỡ:0.95 | trễ:0.00 | không nên:0.00
+vsl2_giup_do_008373,vsl2_signer_011,giúp đỡ,giúp đỡ,True,0.9564,giúp đỡ:0.96 | công viên:0.00 | trễ:0.00
+vsl2_giup_do_021942,vsl2_signer_025,giúp đỡ,giúp đỡ,True,0.934,giúp đỡ:0.93 | trễ:0.01 | buổi tối:0.00
+vsl2_giup_do_022042,vsl2_signer_025,giúp đỡ,giúp đỡ,True,0.9457,giúp đỡ:0.95 | trễ:0.00 | không nên:0.00
+vsl2_gioi_002536,vsl2_signer_003,giỏi,cười,False,0.9346,cười:0.93 | giỏi:0.01 | đẹp (người):0.00
+vsl2_gioi_002537,vsl2_signer_003,giỏi,nhầm lẫn,False,0.3039,nhầm lẫn:0.30 | nói:0.18 | đẹp (người):0.04
+vsl2_gioi_007800,vsl2_signer_010,giỏi,giỏi,True,0.9566,giỏi:0.96 | mệt:0.00 | cười:0.00
+vsl2_gioi_007801,vsl2_signer_010,giỏi,giỏi,True,0.956,giỏi:0.96 | mệt:0.00 | cười:0.00
+vsl2_gioi_008739,vsl2_signer_011,giỏi,giỏi,True,0.9564,giỏi:0.96 | mệt:0.00 | cười:0.00
+vsl2_gioi_022199,vsl2_signer_025,giỏi,từ chối,False,0.8956,từ chối:0.90 | giỏi:0.01 | đẹp (người):0.01
+vsl2_gioi_022299,vsl2_signer_025,giỏi,đẹp (người),False,0.6902,đẹp (người):0.69 | cười:0.03 | tìm:0.03
+vsl2_gioi_thieu_002141,vsl2_signer_003,giới thiệu,giới thiệu,True,0.9598,giới thiệu:0.96 | trễ:0.00 | cảm thấy:0.00
+vsl2_gioi_thieu_002142,vsl2_signer_003,giới thiệu,giới thiệu,True,0.9545,giới thiệu:0.95 | trường đại học:0.00 | uống:0.00
+vsl2_gioi_thieu_007350,vsl2_signer_010,giới thiệu,giới thiệu,True,0.9541,giới thiệu:0.95 | đau:0.00 | cười:0.00
+vsl2_gioi_thieu_007351,vsl2_signer_010,giới thiệu,giới thiệu,True,0.9646,giới thiệu:0.96 | cảm thấy:0.00 | sách:0.00
+vsl2_gioi_thieu_008284,vsl2_signer_011,giới thiệu,giới thiệu,True,0.9616,giới thiệu:0.96 | cảm thấy:0.00 | không cần:0.00
+vsl2_gioi_thieu_021907,vsl2_signer_025,giới thiệu,giới thiệu,True,0.9498,giới thiệu:0.95 | đọc:0.00 | sách:0.00
+vsl2_gioi_thieu_022007,vsl2_signer_025,giới thiệu,giới thiệu,True,0.9511,giới thiệu:0.95 | cười:0.00 | xin lỗi:0.00
+vsl2_gan_002325,vsl2_signer_003,gần,đau,False,0.1189,đau:0.12 | gần:0.11 | cảm ơn:0.07
+vsl2_gan_002326,vsl2_signer_003,gần,gần,True,0.9656,gần:0.97 | mới:0.00 | cười:0.00
+vsl2_gan_007561,vsl2_signer_010,gần,gần,True,0.9627,gần:0.96 | làm bài tập:0.00 | buổi tối:0.00
+vsl2_gan_007562,vsl2_signer_010,gần,gần,True,0.9499,gần:0.95 | mùa xuân:0.00 | buổi tối:0.00
+vsl2_gan_008506,vsl2_signer_011,gần,gần,True,0.9642,gần:0.96 | đồng ý:0.00 | buổi tối:0.00
+vsl2_gan_008507,vsl2_signer_011,gần,gần,True,0.9668,gần:0.97 | cười:0.00 | đồng ý:0.00
+vsl2_gan_021996,vsl2_signer_025,gần,gần,True,0.9687,gần:0.97 | cười:0.00 | đồng ý:0.00
+vsl2_gan_022096,vsl2_signer_025,gần,gần,True,0.9451,gần:0.95 | buổi tối:0.01 | trường đại học:0.00
+vsl2_hoc_002444,vsl2_signer_003,học,học,True,0.8531,học:0.85 | sinh viên:0.03 | học sinh:0.01
+vsl2_hoc_007697,vsl2_signer_010,học,học,True,0.9689,học:0.97 | trường đại học:0.00 | sinh viên:0.00
+vsl2_hoc_007698,vsl2_signer_010,học,ăn,False,0.8384,ăn:0.84 | học:0.06 | nhầm lẫn:0.00
+vsl2_hoc_008633,vsl2_signer_011,học,học,True,0.9765,học:0.98 | sinh viên:0.00 | uống:0.00
+vsl2_hoc_022154,vsl2_signer_025,học,từ chối,False,0.9438,từ chối:0.94 | học:0.01 | đẹp (người):0.00
+vsl2_hoc_sinh_002088,vsl2_signer_003,học sinh,học sinh,True,0.9275,học sinh:0.93 | đau:0.01 | đẹp (người):0.00
+vsl2_hoc_sinh_002089,vsl2_signer_003,học sinh,học sinh,True,0.9508,học sinh:0.95 | học:0.00 | em:0.00
+vsl2_hoc_sinh_007299,vsl2_signer_010,học sinh,học sinh,True,0.7567,học sinh:0.76 | đau:0.03 | viết:0.02
+vsl2_hoc_sinh_008228,vsl2_signer_011,học sinh,học sinh,True,0.9197,học sinh:0.92 | đau:0.00 | đẹp (vật):0.00
+vsl2_hoc_sinh_008229,vsl2_signer_011,học sinh,học sinh,True,0.599,học sinh:0.60 | đẹp (vật):0.08 | đau:0.06
+vsl2_hoc_sinh_021782,vsl2_signer_025,học sinh,học sinh,True,0.8035,học sinh:0.80 | học:0.02 | đẹp (người):0.01
+vsl2_hoc_sinh_021882,vsl2_signer_025,học sinh,nói,False,0.1754,nói:0.18 | đẹp (người):0.12 | học sinh:0.11
+vsl2_khong_can_007741,vsl2_signer_010,không cần,không cần,True,0.9417,không cần:0.94 | nhà trọ:0.00 | công ty:0.00
+vsl2_khong_can_007742,vsl2_signer_010,không cần,không cần,True,0.9398,không cần:0.94 | công ty:0.00 | nhà trọ:0.00
+vsl2_khong_can_008679,vsl2_signer_011,không cần,không cần,True,0.9562,không cần:0.96 | dừng lại:0.00 | không nên:0.00
+vsl2_khong_can_008680,vsl2_signer_011,không cần,không cần,True,0.9555,không cần:0.96 | dừng lại:0.00 | công ty:0.00
+vsl2_khong_can_022274,vsl2_signer_025,không cần,nói,False,0.5048,nói:0.50 | cậu:0.07 | uống:0.04
+vsl2_khong_nen_002485,vsl2_signer_003,không nên,không nên,True,0.9513,không nên:0.95 | xin lỗi:0.00 | đẹp (người):0.00
+vsl2_khong_nen_007739,vsl2_signer_010,không nên,không nên,True,0.6951,không nên:0.70 | làm việc:0.03 | mùa đông:0.02
+vsl2_khong_nen_007740,vsl2_signer_010,không nên,không nên,True,0.955,không nên:0.95 | làm việc:0.00 | đẹp (người):0.00
+vsl2_khong_nen_008676,vsl2_signer_011,không nên,không nên,True,0.9111,không nên:0.91 | làm việc:0.01 | giúp đỡ:0.01
+vsl2_khong_nen_008677,vsl2_signer_011,không nên,làm việc,False,0.3588,làm việc:0.36 | không nên:0.12 | giúp đỡ:0.09
+vsl2_khong_nen_008678,vsl2_signer_011,không nên,không nên,True,0.9158,không nên:0.92 | dừng lại:0.01 | xin lỗi:0.00
+vsl2_khong_nen_022173,vsl2_signer_025,không nên,không nên,True,0.958,không nên:0.96 | mạnh:0.00 | chị:0.00
+vsl2_khong_nen_022273,vsl2_signer_025,không nên,không nên,True,0.9467,không nên:0.95 | làm việc:0.00 | buổi chiều:0.00
+vsl2_khong_nen_022335,vsl2_signer_025,không nên,không nên,True,0.9497,không nên:0.95 | ngày:0.00 | làm việc:0.00
+vsl2_khong_quen_002482,vsl2_signer_003,không quen,không quen,True,0.9665,không quen:0.97 | mới:0.00 | đồng ý:0.00
+vsl2_khong_quen_002483,vsl2_signer_003,không quen,không quen,True,0.9546,không quen:0.95 | nghe:0.00 | mới:0.00
+vsl2_khong_quen_007737,vsl2_signer_010,không quen,không quen,True,0.9709,không quen:0.97 | ngày:0.00 | mới:0.00
+vsl2_khong_quen_008674,vsl2_signer_011,không quen,không quen,True,0.9625,không quen:0.96 | mới:0.00 | đồng ý:0.00
+vsl2_khong_quen_008675,vsl2_signer_011,không quen,không quen,True,0.9522,không quen:0.95 | mới:0.00 | đau:0.00
+vsl2_khong_quen_022172,vsl2_signer_025,không quen,nhầm lẫn,False,0.23,nhầm lẫn:0.23 | từ chối:0.10 | dụng cụ học tập:0.05
+vsl2_khong_quen_022272,vsl2_signer_025,không quen,đẹp (người),False,0.4351,đẹp (người):0.44 | thích:0.04 | cười:0.04
+vsl2_khoe_002531,vsl2_signer_003,khỏe,khỏe,True,0.9555,khỏe:0.96 | mùa đông:0.00 | chị:0.00
+vsl2_khoe_007794,vsl2_signer_010,khỏe,khỏe,True,0.95,khỏe:0.95 | mùa đông:0.00 | dụng cụ học tập:0.00
+vsl2_khoe_007795,vsl2_signer_010,khỏe,khỏe,True,0.928,khỏe:0.93 | mùa đông:0.00 | cảm ơn:0.00
+vsl2_khoe_008730,vsl2_signer_011,khỏe,khỏe,True,0.9613,khỏe:0.96 | mùa đông:0.00 | giỏi:0.00
+vsl2_khoe_008731,vsl2_signer_011,khỏe,khỏe,True,0.9511,khỏe:0.95 | mùa đông:0.00 | cảm ơn:0.00
+vsl2_khoe_022196,vsl2_signer_025,khỏe,khỏe,True,0.952,khỏe:0.95 | cảm ơn:0.00 | mùa đông:0.00
+vsl2_khoe_022296,vsl2_signer_025,khỏe,khỏe,True,0.954,khỏe:0.95 | mùa đông:0.00 | cảm ơn:0.00
+vsl2_laptop_002005,vsl2_signer_003,laptop,laptop,True,0.8612,laptop:0.86 | đọc:0.01 | nói:0.00
+vsl2_laptop_007217,vsl2_signer_010,laptop,laptop,True,0.9613,laptop:0.96 | làm bài tập:0.00 | mùa xuân:0.00
+vsl2_laptop_008133,vsl2_signer_011,laptop,laptop,True,0.9638,laptop:0.96 | mùa xuân:0.00 | buổi sáng:0.00
+vsl2_laptop_008134,vsl2_signer_011,laptop,laptop,True,0.9384,laptop:0.94 | buổi sáng:0.00 | mùa xuân:0.00
+vsl2_laptop_008135,vsl2_signer_011,laptop,laptop,True,0.9023,laptop:0.90 | mùa xuân:0.01 | cao (đồ vật):0.01
+vsl2_laptop_008137,vsl2_signer_011,laptop,laptop,True,0.9581,laptop:0.96 | không nên:0.00 | buổi tối:0.00
+vsl2_laptop_021843,vsl2_signer_025,laptop,laptop,True,0.9546,laptop:0.95 | buổi trưa:0.00 | mùa thu:0.00
+vsl2_lam_bai_tap_002197,vsl2_signer_003,làm bài tập,làm bài tập,True,0.9496,làm bài tập:0.95 | gần:0.00 | khỏe:0.00
+vsl2_lam_bai_tap_002198,vsl2_signer_003,làm bài tập,làm bài tập,True,0.9568,làm bài tập:0.96 | gần:0.00 | khỏe:0.00
+vsl2_lam_bai_tap_007418,vsl2_signer_010,làm bài tập,làm bài tập,True,0.9559,làm bài tập:0.96 | khỏe:0.00 | buổi tối:0.00
+vsl2_lam_bai_tap_008351,vsl2_signer_011,làm bài tập,làm bài tập,True,0.9567,làm bài tập:0.96 | gần:0.00 | mệt:0.00
+vsl2_lam_bai_tap_008352,vsl2_signer_011,làm bài tập,làm bài tập,True,0.9584,làm bài tập:0.96 | gần:0.00 | mệt:0.00
+vsl2_lam_bai_tap_021934,vsl2_signer_025,làm bài tập,làm bài tập,True,0.9516,làm bài tập:0.95 | gần:0.00 | bây giờ:0.00
+vsl2_lam_bai_tap_022034,vsl2_signer_025,làm bài tập,làm bài tập,True,0.9529,làm bài tập:0.95 | gần:0.00 | khỏe:0.00
+vsl2_lam_viec_002163,vsl2_signer_003,làm việc,làm việc,True,0.9659,làm việc:0.97 | chạy:0.00 | trễ:0.00
+vsl2_lam_viec_002165,vsl2_signer_003,làm việc,làm việc,True,0.9657,làm việc:0.97 | trễ:0.00 | đẹp (vật):0.00
+vsl2_lam_viec_007380,vsl2_signer_010,làm việc,làm việc,True,0.9656,làm việc:0.97 | chạy:0.00 | không cần:0.00
+vsl2_lam_viec_007381,vsl2_signer_010,làm việc,làm việc,True,0.9644,làm việc:0.96 | không cần:0.00 | sinh viên:0.00
+vsl2_lam_viec_008311,vsl2_signer_011,làm việc,làm việc,True,0.961,làm việc:0.96 | trễ:0.00 | không nên:0.00
+vsl2_lam_viec_008313,vsl2_signer_011,làm việc,làm việc,True,0.9637,làm việc:0.96 | trễ:0.00 | đẹp (vật):0.00
+vsl2_lam_viec_021918,vsl2_signer_025,làm việc,làm việc,True,0.9607,làm việc:0.96 | chạy:0.00 | không cần:0.00
+vsl2_lam_viec_022018,vsl2_signer_025,làm việc,làm việc,True,0.9609,làm việc:0.96 | chạy:0.00 | anh:0.00
+vsl2_luoi_bieng_002540,vsl2_signer_003,lười biếng,lười biếng,True,0.952,lười biếng:0.95 | không cần:0.00 | dừng lại:0.00
+vsl2_luoi_bieng_002541,vsl2_signer_003,lười biếng,lười biếng,True,0.9466,lười biếng:0.95 | đau:0.00 | báo cáo:0.00
+vsl2_luoi_bieng_007804,vsl2_signer_010,lười biếng,lười biếng,True,0.9591,lười biếng:0.96 | cậu:0.00 | em:0.00
+vsl2_luoi_bieng_007805,vsl2_signer_010,lười biếng,lười biếng,True,0.96,lười biếng:0.96 | cậu:0.00 | mệt:0.00
+vsl2_luoi_bieng_008742,vsl2_signer_011,lười biếng,lười biếng,True,0.9612,lười biếng:0.96 | không nên:0.00 | cậu:0.00
+vsl2_luoi_bieng_008743,vsl2_signer_011,lười biếng,lười biếng,True,0.9603,lười biếng:0.96 | em:0.00 | cậu:0.00
+vsl2_luoi_bieng_008744,vsl2_signer_011,lười biếng,lười biếng,True,0.9621,lười biếng:0.96 | không nên:0.00 | mệt:0.00
+vsl2_luoi_bieng_008745,vsl2_signer_011,lười biếng,lười biếng,True,0.9581,lười biếng:0.96 | trễ:0.00 | em:0.00
+vsl2_luoi_bieng_022301,vsl2_signer_025,lười biếng,muốn,False,0.4022,muốn:0.40 | em:0.12 | nói:0.10
+vsl2_muon_002145,vsl2_signer_003,muốn,anh,False,0.7624,anh:0.76 | muốn:0.05 | thích:0.02
+vsl2_muon_002146,vsl2_signer_003,muốn,anh,False,0.7643,anh:0.76 | bố:0.09 | từ chối:0.01
+vsl2_muon_007354,vsl2_signer_010,muốn,muốn,True,0.7418,muốn:0.74 | thích:0.09 | bố:0.02
+vsl2_muon_007356,vsl2_signer_010,muốn,muốn,True,0.9615,muốn:0.96 | thích:0.00 | viết:0.00
+vsl2_muon_007357,vsl2_signer_010,muốn,muốn,True,0.9342,muốn:0.93 | thích:0.01 | mệt:0.00
+vsl2_muon_008288,vsl2_signer_011,muốn,muốn,True,0.9047,muốn:0.90 | thích:0.01 | lười biếng:0.00
+vsl2_muon_008289,vsl2_signer_011,muốn,muốn,True,0.9641,muốn:0.96 | thích:0.00 | trễ:0.00
+vsl2_muon_008290,vsl2_signer_011,muốn,thích,False,0.8614,thích:0.86 | muốn:0.04 | đắt:0.00
+vsl2_muon_008291,vsl2_signer_011,muốn,muốn,True,0.9646,muốn:0.96 | nghe:0.00 | chị:0.00
+vsl2_muon_008292,vsl2_signer_011,muốn,muốn,True,0.963,muốn:0.96 | nghe:0.00 | trễ:0.00
+vsl2_muon_021909,vsl2_signer_025,muốn,muốn,True,0.9702,muốn:0.97 | thích:0.00 | bố:0.00
+vsl2_muon_022009,vsl2_signer_025,muốn,muốn,True,0.9669,muốn:0.97 | thích:0.00 | nói:0.00
+vsl2_mua_he_001811,vsl2_signer_003,mùa hè,mùa hè,True,0.962,mùa hè:0.96 | buổi tối:0.00 | nhầm lẫn:0.00
+vsl2_mua_he_001812,vsl2_signer_003,mùa hè,mùa hè,True,0.9595,mùa hè:0.96 | buổi tối:0.00 | sinh viên:0.00
+vsl2_mua_he_001813,vsl2_signer_003,mùa hè,mùa hè,True,0.9586,mùa hè:0.96 | buổi tối:0.00 | cao (đồ vật):0.00
+vsl2_mua_he_007033,vsl2_signer_010,mùa hè,mùa hè,True,0.9625,mùa hè:0.96 | nghe:0.00 | sinh viên:0.00
+vsl2_mua_he_007034,vsl2_signer_010,mùa hè,mùa hè,True,0.9648,mùa hè:0.96 | nghe:0.00 | ngày:0.00
+vsl2_mua_he_007923,vsl2_signer_011,mùa hè,nghe,False,0.8125,nghe:0.81 | mùa hè:0.09 | học sinh:0.00
+vsl2_mua_he_007924,vsl2_signer_011,mùa hè,mùa hè,True,0.9468,mùa hè:0.95 | buổi tối:0.00 | từ chối:0.00
+vsl2_mua_he_007925,vsl2_signer_011,mùa hè,mùa hè,True,0.7934,mùa hè:0.79 | nghe:0.08 | sinh viên:0.01
+vsl2_mua_he_007926,vsl2_signer_011,mùa hè,nghe,False,0.5873,nghe:0.59 | mùa hè:0.20 | buổi tối:0.02
+vsl2_mua_he_019588,vsl2_signer_025,mùa hè,mùa hè,True,0.949,mùa hè:0.95 | nghe:0.00 | buổi tối:0.00
+vsl2_mua_he_019589,vsl2_signer_025,mùa hè,mùa hè,True,0.9661,mùa hè:0.97 | nghe:0.00 | trễ:0.00
+vsl2_mua_he_019590,vsl2_signer_025,mùa hè,mùa hè,True,0.9603,mùa hè:0.96 | nhầm lẫn:0.00 | dừng lại:0.00
+vsl2_mua_he_019591,vsl2_signer_025,mùa hè,mùa hè,True,0.9627,mùa hè:0.96 | nghe:0.00 | trễ:0.00
+vsl2_mua_he_021656,vsl2_signer_025,mùa hè,mùa xuân,False,0.9296,mùa xuân:0.93 | dừng lại:0.00 | công ty:0.00
+vsl2_mua_he_022382,vsl2_signer_025,mùa hè,mùa hè,True,0.9396,mùa hè:0.94 | chăm chỉ:0.00 | trường đại học:0.00
+vsl2_mua_thu_001814,vsl2_signer_003,mùa thu,mùa thu,True,0.966,mùa thu:0.97 | nghe:0.00 | mới:0.00
+vsl2_mua_thu_001815,vsl2_signer_003,mùa thu,mùa thu,True,0.9688,mùa thu:0.97 | nghe:0.00 | đẹp (vật):0.00
+vsl2_mua_thu_007035,vsl2_signer_010,mùa thu,mùa thu,True,0.9574,mùa thu:0.96 | mệt:0.00 | nước:0.00
+vsl2_mua_thu_007928,vsl2_signer_011,mùa thu,mùa thu,True,0.9684,mùa thu:0.97 | nghe:0.00 | mới:0.00
+vsl2_mua_thu_007929,vsl2_signer_011,mùa thu,mùa thu,True,0.9644,mùa thu:0.96 | nghe:0.00 | mới:0.00
+vsl2_mua_thu_007930,vsl2_signer_011,mùa thu,mùa thu,True,0.9665,mùa thu:0.97 | nghe:0.00 | mới:0.00
+vsl2_mua_thu_007931,vsl2_signer_011,mùa thu,mùa thu,True,0.9676,mùa thu:0.97 | nghe:0.00 | mới:0.00
+vsl2_mua_thu_019592,vsl2_signer_025,mùa thu,mùa thu,True,0.9602,mùa thu:0.96 | nước:0.00 | nghe:0.00
+vsl2_mua_thu_019593,vsl2_signer_025,mùa thu,mùa thu,True,0.7293,mùa thu:0.73 | học:0.02 | đẹp (vật):0.01
+vsl2_mua_thu_021557,vsl2_signer_025,mùa thu,mùa thu,True,0.8591,mùa thu:0.86 | nghe:0.02 | mới:0.01
+vsl2_mua_xuan_001809,vsl2_signer_003,mùa xuân,mùa xuân,True,0.9645,mùa xuân:0.96 | cảm ơn:0.00 | dụng cụ học tập:0.00
+vsl2_mua_xuan_007031,vsl2_signer_010,mùa xuân,mùa xuân,True,0.9355,mùa xuân:0.94 | công ty:0.00 | cần:0.00
+vsl2_mua_xuan_007922,vsl2_signer_011,mùa xuân,mùa xuân,True,0.9194,mùa xuân:0.92 | dừng lại:0.00 | cần:0.00
+vsl2_mua_xuan_019585,vsl2_signer_025,mùa xuân,mùa xuân,True,0.9644,mùa xuân:0.96 | cảm ơn:0.00 | công ty:0.00
+vsl2_mua_xuan_019586,vsl2_signer_025,mùa xuân,mùa xuân,True,0.9648,mùa xuân:0.96 | dừng lại:0.00 | cảm ơn:0.00
+vsl2_mua_xuan_019587,vsl2_signer_025,mùa xuân,mùa xuân,True,0.2396,mùa xuân:0.24 | cảm ơn:0.19 | gần:0.07
+vsl2_mua_xuan_021555,vsl2_signer_025,mùa xuân,từ chối,False,0.7488,từ chối:0.75 | mùa hè:0.05 | buổi tối:0.01
+vsl2_mua_dong_001816,vsl2_signer_003,mùa đông,mùa đông,True,0.9611,mùa đông:0.96 | cũ:0.00 | chậm chạp:0.00
+vsl2_mua_dong_001817,vsl2_signer_003,mùa đông,mùa đông,True,0.9554,mùa đông:0.96 | chị:0.00 | viết:0.00
+vsl2_mua_dong_007037,vsl2_signer_010,mùa đông,mùa đông,True,0.9597,mùa đông:0.96 | uống:0.00 | cao (người):0.00
+vsl2_mua_dong_007038,vsl2_signer_010,mùa đông,mùa đông,True,0.9428,mùa đông:0.94 | mạnh:0.00 | uống:0.00
+vsl2_mua_dong_007039,vsl2_signer_010,mùa đông,mạnh,False,0.258,mạnh:0.26 | mùa đông:0.23 | cô:0.05
+vsl2_mua_dong_007040,vsl2_signer_010,mùa đông,mùa đông,True,0.9567,mùa đông:0.96 | cao (người):0.00 | cô:0.00
+vsl2_mua_dong_007933,vsl2_signer_011,mùa đông,mùa đông,True,0.9521,mùa đông:0.95 | đi:0.00 | nhà:0.00
+vsl2_mua_dong_007934,vsl2_signer_011,mùa đông,mùa đông,True,0.9669,mùa đông:0.97 | chị:0.00 | cô:0.00
+vsl2_mua_dong_019594,vsl2_signer_025,mùa đông,mạnh,False,0.7613,mạnh:0.76 | mùa đông:0.04 | nước:0.01
+vsl2_mua_dong_019595,vsl2_signer_025,mùa đông,mùa đông,True,0.6817,mùa đông:0.68 | mạnh:0.03 | nhà:0.03
+vsl2_mua_dong_021558,vsl2_signer_025,mùa đông,mùa đông,True,0.963,mùa đông:0.96 | mạnh:0.00 | cao (người):0.00
+vsl2_mua_dong_021658,vsl2_signer_025,mùa đông,nghe,False,0.4197,nghe:0.42 | đắt:0.24 | không quen:0.03
+vsl2_mu_bao_hiem_002053,vsl2_signer_003,mũ bảo hiểm,mũ bảo hiểm,True,0.9673,mũ bảo hiểm:0.97 | mùa hè:0.00 | dừng lại:0.00
+vsl2_mu_bao_hiem_002054,vsl2_signer_003,mũ bảo hiểm,mũ bảo hiểm,True,0.9644,mũ bảo hiểm:0.96 | đi:0.00 | nghe:0.00
+vsl2_mu_bao_hiem_007265,vsl2_signer_010,mũ bảo hiểm,mũ bảo hiểm,True,0.9446,mũ bảo hiểm:0.94 | nghỉ ngơi:0.00 | cao (đồ vật):0.00
+vsl2_mu_bao_hiem_008187,vsl2_signer_011,mũ bảo hiểm,mũ bảo hiểm,True,0.9559,mũ bảo hiểm:0.96 | uống:0.00 | học sinh:0.00
+vsl2_mu_bao_hiem_008188,vsl2_signer_011,mũ bảo hiểm,mũ bảo hiểm,True,0.9636,mũ bảo hiểm:0.96 | học sinh:0.00 | uống:0.00
+vsl2_mu_bao_hiem_021767,vsl2_signer_025,mũ bảo hiểm,mũ bảo hiểm,True,0.9492,mũ bảo hiểm:0.95 | từ chối:0.00 | học:0.00
+vsl2_mu_bao_hiem_021867,vsl2_signer_025,mũ bảo hiểm,mũ bảo hiểm,True,0.8692,mũ bảo hiểm:0.87 | nhà:0.01 | nói:0.01
+vsl2_manh_002278,vsl2_signer_003,mạnh,mạnh,True,0.9644,mạnh:0.96 | đắt:0.00 | có:0.00
+vsl2_manh_007505,vsl2_signer_010,mạnh,mạnh,True,0.962,mạnh:0.96 | chạy:0.00 | mùa thu:0.00
+vsl2_manh_007506,vsl2_signer_010,mạnh,mạnh,True,0.8023,mạnh:0.80 | mùa đông:0.03 | chạy:0.02
+vsl2_manh_008442,vsl2_signer_011,mạnh,mạnh,True,0.9572,mạnh:0.96 | chạy:0.00 | mùa thu:0.00
+vsl2_manh_008443,vsl2_signer_011,mạnh,mạnh,True,0.9593,mạnh:0.96 | chạy:0.00 | mùa thu:0.00
+vsl2_manh_021973,vsl2_signer_025,mạnh,mạnh,True,0.9235,mạnh:0.92 | khỏe:0.01 | mùa đông:0.00
+vsl2_manh_022073,vsl2_signer_025,mạnh,khỏe,False,0.4836,khỏe:0.48 | mạnh:0.17 | nước:0.02
+vsl2_me_002411,vsl2_signer_003,mẹ,mẹ,True,0.8431,mẹ:0.84 | đẹp (vật):0.04 | bố:0.01
+vsl2_me_007657,vsl2_signer_010,mẹ,mẹ,True,0.9667,mẹ:0.97 | bố:0.00 | trễ:0.00
+vsl2_me_008597,vsl2_signer_011,mẹ,mẹ,True,0.8217,mẹ:0.82 | chị:0.02 | đẹp (vật):0.02
+vsl2_me_008598,vsl2_signer_011,mẹ,đẹp (vật),False,0.9155,đẹp (vật):0.92 | mẹ:0.01 | bố:0.01
+vsl2_me_022138,vsl2_signer_025,mẹ,mẹ,True,0.8629,mẹ:0.86 | chị:0.04 | nhầm lẫn:0.01
+vsl2_me_022238,vsl2_signer_025,mẹ,mẹ,True,0.8399,mẹ:0.84 | chị:0.05 | nhầm lẫn:0.01
+vsl2_met_002532,vsl2_signer_003,mệt,mệt,True,0.9737,mệt:0.97 | giỏi:0.00 | mới:0.00
+vsl2_met_007797,vsl2_signer_010,mệt,mệt,True,0.9659,mệt:0.97 | mới:0.00 | thích:0.00
+vsl2_met_008733,vsl2_signer_011,mệt,mệt,True,0.9355,mệt:0.94 | mùa thu:0.00 | nước:0.00
+vsl2_met_022197,vsl2_signer_025,mệt,thích,False,0.9258,thích:0.93 | muốn:0.01 | cười:0.01
+vsl2_met_022297,vsl2_signer_025,mệt,thích,False,0.8644,thích:0.86 | muốn:0.05 | cười:0.00
+vsl2_moi_002302,vsl2_signer_003,mới,mới,True,0.9648,mới:0.96 | đẹp (người):0.00 | dừng lại:0.00
+vsl2_moi_002303,vsl2_signer_003,mới,mới,True,0.9568,mới:0.96 | mùa thu:0.00 | từ chối:0.00
+vsl2_moi_007532,vsl2_signer_010,mới,mới,True,0.9551,mới:0.96 | không quen:0.00 | nước:0.00
+vsl2_moi_007533,vsl2_signer_010,mới,mới,True,0.952,mới:0.95 | báo cáo:0.00 | cô:0.00
+vsl2_moi_008474,vsl2_signer_011,mới,mới,True,0.9599,mới:0.96 | dũng cảm:0.00 | không quen:0.00
+vsl2_moi_022085,vsl2_signer_025,mới,bây giờ,False,0.9325,bây giờ:0.93 | mới:0.00 | sách:0.00
+vsl2_nghe_002127,vsl2_signer_003,nghe,nghe,True,0.9494,nghe:0.95 | chị:0.00 | đau:0.00
+vsl2_nghe_002128,vsl2_signer_003,nghe,nghe,True,0.9586,nghe:0.96 | chị:0.00 | đau:0.00
+vsl2_nghe_002129,vsl2_signer_003,nghe,nghe,True,0.9485,nghe:0.95 | mùa thu:0.00 | chị:0.00
+vsl2_nghe_007339,vsl2_signer_010,nghe,nghe,True,0.963,nghe:0.96 | mùa thu:0.00 | chị:0.00
+vsl2_nghe_008272,vsl2_signer_011,nghe,chị,False,0.4754,chị:0.48 | nghe:0.17 | trễ:0.01
+vsl2_nghe_008273,vsl2_signer_011,nghe,nghe,True,0.9549,nghe:0.95 | chị:0.00 | đi:0.00
+vsl2_nghe_021801,vsl2_signer_025,nghe,nghe,True,0.9567,nghe:0.96 | mùa hè:0.01 | không quen:0.00
+vsl2_nghe_021901,vsl2_signer_025,nghe,nghe,True,0.8803,nghe:0.88 | đắt:0.02 | mùa thu:0.01
+vsl2_nghe_022339,vsl2_signer_025,nghe,nghe,True,0.9033,nghe:0.90 | mùa hè:0.04 | mùa thu:0.00
+vsl2_nghe_022381,vsl2_signer_025,nghe,mùa hè,False,0.9247,mùa hè:0.92 | nghe:0.01 | trường đại học:0.00
+vsl2_nghi_ngoi_002225,vsl2_signer_003,nghỉ ngơi,nghỉ ngơi,True,0.8016,nghỉ ngơi:0.80 | chậm chạp:0.02 | mũ bảo hiểm:0.01
+vsl2_nghi_ngoi_002226,vsl2_signer_003,nghỉ ngơi,nghỉ ngơi,True,0.9507,nghỉ ngơi:0.95 | chậm chạp:0.00 | chăm chỉ:0.00
+vsl2_nghi_ngoi_007447,vsl2_signer_010,nghỉ ngơi,nghỉ ngơi,True,0.9597,nghỉ ngơi:0.96 | mũ bảo hiểm:0.00 | chăm chỉ:0.00
+vsl2_nghi_ngoi_008382,vsl2_signer_011,nghỉ ngơi,nghỉ ngơi,True,0.9601,nghỉ ngơi:0.96 | cô:0.00 | cảm thấy:0.00
+vsl2_nghi_ngoi_008383,vsl2_signer_011,nghỉ ngơi,nghỉ ngơi,True,0.9394,nghỉ ngơi:0.94 | công ty:0.00 | trường đại học:0.00
+vsl2_nghi_ngoi_021947,vsl2_signer_025,nghỉ ngơi,nghỉ ngơi,True,0.9604,nghỉ ngơi:0.96 | cô:0.00 | trường đại học:0.00
+vsl2_nghi_ngoi_022047,vsl2_signer_025,nghỉ ngơi,nghỉ ngơi,True,0.9608,nghỉ ngơi:0.96 | sinh viên:0.00 | trường đại học:0.00
+vsl2_ngay_001878,vsl2_signer_003,ngày,ngày,True,0.9405,ngày:0.94 | không quen:0.00 | cao (đồ vật):0.00
+vsl2_ngay_001879,vsl2_signer_003,ngày,ngày,True,0.8884,ngày:0.89 | cao (đồ vật):0.01 | đồng ý:0.00
+vsl2_ngay_007095,vsl2_signer_010,ngày,ngày,True,0.6634,ngày:0.66 | đắt:0.10 | cậu:0.01
+vsl2_ngay_007096,vsl2_signer_010,ngày,ngày,True,0.8464,ngày:0.85 | mới:0.01 | đắt:0.01
+vsl2_ngay_007097,vsl2_signer_010,ngày,ngày,True,0.5234,ngày:0.52 | sinh viên:0.14 | cao (người):0.03
+vsl2_ngay_007098,vsl2_signer_010,ngày,ngày,True,0.6033,ngày:0.60 | cao (người):0.07 | sinh viên:0.06
+vsl2_ngay_007099,vsl2_signer_010,ngày,ngày,True,0.9307,ngày:0.93 | đắt:0.01 | mới:0.00
+vsl2_ngay_008001,vsl2_signer_011,ngày,ngày,True,0.9653,ngày:0.97 | giới thiệu:0.00 | không quen:0.00
+vsl2_ngay_008002,vsl2_signer_011,ngày,ngày,True,0.9657,ngày:0.97 | đắt:0.00 | mùa hè:0.00
+vsl2_ngay_019652,vsl2_signer_025,ngày,ngày,True,0.9604,ngày:0.96 | có:0.00 | dũng cảm:0.00
+vsl2_ngay_019653,vsl2_signer_025,ngày,ngày,True,0.9238,ngày:0.92 | đắt:0.00 | mẹ:0.00
+vsl2_ngay_021586,vsl2_signer_025,ngày,đắt,False,0.3494,đắt:0.35 | ngày:0.15 | mẹ:0.08
+vsl2_nha_001780,vsl2_signer_003,nhà,nhà,True,0.9621,nhà:0.96 | nhà trọ:0.00 | em:0.00
+vsl2_nha_001781,vsl2_signer_003,nhà,nhà,True,0.9661,nhà:0.97 | nhà trọ:0.00 | em:0.00
+vsl2_nha_007006,vsl2_signer_010,nhà,nhà,True,0.9609,nhà:0.96 | công ty:0.00 | nhà trọ:0.00
+vsl2_nha_007894,vsl2_signer_011,nhà,nhà,True,0.9687,nhà:0.97 | nhà trọ:0.00 | em:0.00
+vsl2_nha_019557,vsl2_signer_025,nhà,nhà,True,0.9487,nhà:0.95 | công ty:0.00 | nhà trọ:0.00
+vsl2_nha_019558,vsl2_signer_025,nhà,nhà,True,0.9646,nhà:0.96 | khỏe:0.00 | nhà trọ:0.00
+vsl2_nha_021542,vsl2_signer_025,nhà,nhầm lẫn,False,0.2269,nhầm lẫn:0.23 | bố:0.10 | ăn:0.08
+vsl2_nha_tro_001801,vsl2_signer_003,nhà trọ,nhà trọ,True,0.9527,nhà trọ:0.95 | đọc:0.00 | cảm ơn:0.00
+vsl2_nha_tro_001802,vsl2_signer_003,nhà trọ,nhà trọ,True,0.8308,nhà trọ:0.83 | đọc:0.03 | nhà:0.00
+vsl2_nha_tro_001803,vsl2_signer_003,nhà trọ,nhà trọ,True,0.9482,nhà trọ:0.95 | nhà:0.00 | đọc:0.00
+vsl2_nha_tro_007025,vsl2_signer_010,nhà trọ,nhà trọ,True,0.8882,nhà trọ:0.89 | đọc:0.02 | cũ:0.01
+vsl2_nha_tro_007026,vsl2_signer_010,nhà trọ,nhà trọ,True,0.9414,nhà trọ:0.94 | đọc:0.00 | nhà:0.00
+vsl2_nha_tro_007916,vsl2_signer_011,nhà trọ,nhà trọ,True,0.9724,nhà trọ:0.97 | nói:0.00 | mệt:0.00
+vsl2_nha_tro_007917,vsl2_signer_011,nhà trọ,nhà trọ,True,0.97,nhà trọ:0.97 | nhà:0.00 | nói:0.00
+vsl2_nha_tro_019577,vsl2_signer_025,nhà trọ,nhà trọ,True,0.8446,nhà trọ:0.84 | công ty:0.02 | chậm chạp:0.02
+vsl2_nha_tro_019578,vsl2_signer_025,nhà trọ,nhà trọ,True,0.5893,nhà trọ:0.59 | công ty:0.09 | chậm chạp:0.02
+vsl2_nha_tro_021552,vsl2_signer_025,nhà trọ,xin lỗi,False,0.9229,xin lỗi:0.92 | dừng lại:0.01 | bây giờ:0.00
+vsl2_nha_tro_021652,vsl2_signer_025,nhà trọ,nhà trọ,True,0.9268,nhà trọ:0.93 | mùa xuân:0.01 | đọc:0.01
+vsl2_nham_lan_002466,vsl2_signer_003,nhầm lẫn,nhầm lẫn,True,0.856,nhầm lẫn:0.86 | mùa thu:0.01 | cô:0.01
+vsl2_nham_lan_007720,vsl2_signer_010,nhầm lẫn,nhầm lẫn,True,0.9542,nhầm lẫn:0.95 | ăn:0.00 | không quen:0.00
+vsl2_nham_lan_007721,vsl2_signer_010,nhầm lẫn,nhầm lẫn,True,0.8512,nhầm lẫn:0.85 | ăn:0.03 | mùa thu:0.01
+vsl2_nham_lan_022164,vsl2_signer_025,nhầm lẫn,nói,False,0.215,nói:0.21 | ăn:0.12 | học:0.09
+vsl2_nham_lan_022264,vsl2_signer_025,nhầm lẫn,nhầm lẫn,True,0.3735,nhầm lẫn:0.37 | ăn:0.09 | mùa thu:0.07
+vsl2_noi_002149,vsl2_signer_003,nói,nói,True,0.9349,nói:0.93 | thích:0.01 | cười:0.00
+vsl2_noi_002150,vsl2_signer_003,nói,cười,False,0.5416,cười:0.54 | nói:0.11 | đẹp (người):0.05
+vsl2_noi_007360,vsl2_signer_010,nói,nói,True,0.9514,nói:0.95 | cậu:0.00 | thích:0.00
+vsl2_noi_007361,vsl2_signer_010,nói,nói,True,0.9555,nói:0.96 | thích:0.00 | mùa hè:0.00
+vsl2_noi_008295,vsl2_signer_011,nói,nói,True,0.9508,nói:0.95 | cười:0.00 | ăn:0.00
+vsl2_noi_008296,vsl2_signer_011,nói,nói,True,0.9474,nói:0.95 | thích:0.00 | cười:0.00
+vsl2_noi_021911,vsl2_signer_025,nói,nói,True,0.8951,nói:0.90 | cười:0.03 | đẹp (người):0.01
+vsl2_noi_022011,vsl2_signer_025,nói,nói,True,0.8986,nói:0.90 | đẹp (người):0.02 | cười:0.01
+vsl2_nuoc_001976,vsl2_signer_003,nước,nước,True,0.9556,nước:0.96 | mẹ:0.00 | viết:0.00
+vsl2_nuoc_001977,vsl2_signer_003,nước,nước,True,0.9259,nước:0.93 | anh:0.00 | đồng ý:0.00
+vsl2_nuoc_007190,vsl2_signer_010,nước,nước,True,0.9612,nước:0.96 | ngày:0.00 | viết:0.00
+vsl2_nuoc_007191,vsl2_signer_010,nước,nước,True,0.9604,nước:0.96 | ngày:0.00 | mệt:0.00
+vsl2_nuoc_008103,vsl2_signer_011,nước,nước,True,0.9155,nước:0.92 | mệt:0.01 | thích:0.00
+vsl2_nuoc_021730,vsl2_signer_025,nước,nước,True,0.9371,nước:0.94 | bố:0.00 | dũng cảm:0.00
+vsl2_nuoc_021830,vsl2_signer_025,nước,nước,True,0.7304,nước:0.73 | viết:0.03 | ngày:0.02
+vsl2_sinh_vien_002091,vsl2_signer_003,sinh viên,sinh viên,True,0.9691,sinh viên:0.97 | học:0.00 | uống:0.00
+vsl2_sinh_vien_007301,vsl2_signer_010,sinh viên,sinh viên,True,0.9249,sinh viên:0.92 | uống:0.01 | viết:0.00
+vsl2_sinh_vien_007302,vsl2_signer_010,sinh viên,sinh viên,True,0.5682,sinh viên:0.57 | uống:0.13 | viết:0.02
+vsl2_sinh_vien_008230,vsl2_signer_011,sinh viên,sinh viên,True,0.9688,sinh viên:0.97 | mới:0.00 | đồng ý:0.00
+vsl2_sinh_vien_008231,vsl2_signer_011,sinh viên,sinh viên,True,0.9657,sinh viên:0.97 | đồng ý:0.00 | học:0.00
+vsl2_sinh_vien_021783,vsl2_signer_025,sinh viên,sinh viên,True,0.8979,sinh viên:0.90 | uống:0.02 | tìm:0.00
+vsl2_sinh_vien_021883,vsl2_signer_025,sinh viên,đồng ý,False,0.5917,đồng ý:0.59 | đắt:0.07 | sinh viên:0.05
+vsl2_sach_001993,vsl2_signer_003,sách,sách,True,0.9464,sách:0.95 | báo cáo:0.00 | giới thiệu:0.00
+vsl2_sach_007204,vsl2_signer_010,sách,sách,True,0.8625,sách:0.86 | mùa xuân:0.01 | cảm ơn:0.01
+vsl2_sach_007205,vsl2_signer_010,sách,sách,True,0.8282,sách:0.83 | mới:0.02 | mùa xuân:0.01
+vsl2_sach_008118,vsl2_signer_011,sách,sách,True,0.9572,sách:0.96 | cô:0.00 | công ty:0.00
+vsl2_sach_008120,vsl2_signer_011,sách,sách,True,0.9578,sách:0.96 | bây giờ:0.00 | cô:0.00
+vsl2_sach_021737,vsl2_signer_025,sách,sách,True,0.7689,sách:0.77 | cảm ơn:0.07 | cần:0.01
+vsl2_sach_021837,vsl2_signer_025,sách,sách,True,0.859,sách:0.86 | bây giờ:0.01 | cảm ơn:0.01
+vsl2_thay_doi_002219,vsl2_signer_003,thay đổi,thay đổi,True,0.9593,thay đổi:0.96 | gần:0.00 | giúp đỡ:0.00
+vsl2_thay_doi_002220,vsl2_signer_003,thay đổi,thay đổi,True,0.9618,thay đổi:0.96 | không nên:0.00 | gần:0.00
+vsl2_thay_doi_007441,vsl2_signer_010,thay đổi,thay đổi,True,0.4034,thay đổi:0.40 | dừng lại:0.27 | dài:0.01
+vsl2_thay_doi_007442,vsl2_signer_010,thay đổi,thay đổi,True,0.8959,thay đổi:0.90 | dừng lại:0.01 | không nên:0.00
+vsl2_thay_doi_008376,vsl2_signer_011,thay đổi,thay đổi,True,0.9604,thay đổi:0.96 | trễ:0.00 | gần:0.00
+vsl2_thay_doi_008377,vsl2_signer_011,thay đổi,thay đổi,True,0.9559,thay đổi:0.96 | báo cáo:0.00 | mới:0.00
+vsl2_thay_doi_021944,vsl2_signer_025,thay đổi,thay đổi,True,0.9532,thay đổi:0.95 | chậm chạp:0.00 | mạnh:0.00
+vsl2_thich_002211,vsl2_signer_003,thích,thích,True,0.5417,thích:0.54 | cười:0.10 | đẹp (người):0.04
+vsl2_thich_007430,vsl2_signer_010,thích,thích,True,0.9581,thích:0.96 | ngày:0.00 | lười biếng:0.00
+vsl2_thich_007432,vsl2_signer_010,thích,thích,True,0.963,thích:0.96 | ngày:0.00 | nước:0.00
+vsl2_thich_007433,vsl2_signer_010,thích,thích,True,0.96,thích:0.96 | muốn:0.00 | ngày:0.00
+vsl2_thich_008364,vsl2_signer_011,thích,thích,True,0.8887,thích:0.89 | anh:0.02 | muốn:0.01
+vsl2_thich_008365,vsl2_signer_011,thích,thích,True,0.9576,thích:0.96 | muốn:0.00 | ngày:0.00
+vsl2_thich_008366,vsl2_signer_011,thích,thích,True,0.5536,thích:0.55 | muốn:0.29 | đẹp (người):0.01
+vsl2_thich_008367,vsl2_signer_011,thích,thích,True,0.9496,thích:0.95 | muốn:0.01 | mệt:0.00
+vsl2_thich_022040,vsl2_signer_025,thích,muốn,False,0.6016,muốn:0.60 | thích:0.27 | nói:0.01
+vsl2_truong_dai_hoc_001770,vsl2_signer_003,trường đại học,trường đại học,True,0.963,trường đại học:0.96 | công viên:0.00 | uống:0.00
+vsl2_truong_dai_hoc_001771,vsl2_signer_003,trường đại học,trường đại học,True,0.9641,trường đại học:0.96 | uống:0.00 | công viên:0.00
+vsl2_truong_dai_hoc_006999,vsl2_signer_010,trường đại học,trường đại học,True,0.9633,trường đại học:0.96 | uống:0.00 | ngày:0.00
+vsl2_truong_dai_hoc_007000,vsl2_signer_010,trường đại học,trường đại học,True,0.9624,trường đại học:0.96 | đau:0.00 | uống:0.00
+vsl2_truong_dai_hoc_007888,vsl2_signer_011,trường đại học,trường đại học,True,0.9513,trường đại học:0.95 | uống:0.00 | dụng cụ học tập:0.00
+vsl2_truong_dai_hoc_007889,vsl2_signer_011,trường đại học,trường đại học,True,0.9419,trường đại học:0.94 | dụng cụ học tập:0.00 | uống:0.00
+vsl2_truong_dai_hoc_019551,vsl2_signer_025,trường đại học,trường đại học,True,0.9557,trường đại học:0.96 | dụng cụ học tập:0.00 | buổi sáng:0.00
+vsl2_truong_dai_hoc_019552,vsl2_signer_025,trường đại học,dụng cụ học tập,False,0.2375,dụng cụ học tập:0.24 | trường đại học:0.13 | học:0.13
+vsl2_truong_dai_hoc_021639,vsl2_signer_025,trường đại học,trường đại học,True,0.7192,trường đại học:0.72 | dụng cụ học tập:0.04 | buổi sáng:0.02
+vsl2_tre_002306,vsl2_signer_003,trễ,trễ,True,0.9682,trễ:0.97 | buổi tối:0.00 | công ty:0.00
+vsl2_tre_002307,vsl2_signer_003,trễ,trễ,True,0.9643,trễ:0.96 | học:0.00 | uống:0.00
+vsl2_tre_007536,vsl2_signer_010,trễ,trễ,True,0.9647,trễ:0.96 | công ty:0.00 | buổi tối:0.00
+vsl2_tre_007537,vsl2_signer_010,trễ,trễ,True,0.97,trễ:0.97 | công ty:0.00 | bây giờ:0.00
+vsl2_tre_008478,vsl2_signer_011,trễ,trễ,True,0.9428,trễ:0.94 | học:0.00 | uống:0.00
+vsl2_tre_008479,vsl2_signer_011,trễ,trễ,True,0.9409,trễ:0.94 | học:0.00 | uống:0.00
+vsl2_tre_021987,vsl2_signer_025,trễ,trễ,True,0.9523,trễ:0.95 | mẹ:0.00 | đi:0.00
+vsl2_tim_002223,vsl2_signer_003,tìm,tìm,True,0.9451,tìm:0.95 | em:0.00 | đi:0.00
+vsl2_tim_002224,vsl2_signer_003,tìm,tìm,True,0.9556,tìm:0.96 | đi:0.00 | em:0.00
+vsl2_tim_007445,vsl2_signer_010,tìm,tìm,True,0.9579,tìm:0.96 | đi:0.00 | uống:0.00
+vsl2_tim_007446,vsl2_signer_010,tìm,tìm,True,0.9548,tìm:0.95 | đi:0.00 | em:0.00
+vsl2_tim_008380,vsl2_signer_011,tìm,tìm,True,0.9545,tìm:0.95 | ngày:0.00 | không cần:0.00
+vsl2_tim_008381,vsl2_signer_011,tìm,tìm,True,0.9008,tìm:0.90 | ngày:0.02 | cao (người):0.00
+vsl2_tu_choi_002193,vsl2_signer_003,từ chối,từ chối,True,0.963,từ chối:0.96 | gần:0.00 | không quen:0.00
+vsl2_tu_choi_002194,vsl2_signer_003,từ chối,từ chối,True,0.9612,từ chối:0.96 | đau:0.00 | gần:0.00
+vsl2_tu_choi_007414,vsl2_signer_010,từ chối,từ chối,True,0.9657,từ chối:0.97 | mới:0.00 | anh:0.00
+vsl2_tu_choi_008346,vsl2_signer_011,từ chối,từ chối,True,0.9597,từ chối:0.96 | mới:0.00 | mệt:0.00
+vsl2_tu_choi_008347,vsl2_signer_011,từ chối,từ chối,True,0.9639,từ chối:0.96 | gần:0.00 | mới:0.00
+vsl2_tu_choi_021932,vsl2_signer_025,từ chối,từ chối,True,0.9394,từ chối:0.94 | học:0.01 | mũ bảo hiểm:0.00
+vsl2_tu_choi_022032,vsl2_signer_025,từ chối,từ chối,True,0.8112,từ chối:0.81 | mùa hè:0.02 | học:0.01
+vsl2_tu_choi_022337,vsl2_signer_025,từ chối,từ chối,True,0.9157,từ chối:0.92 | học:0.01 | mùa hè:0.00
+vsl2_tu_choi_022379,vsl2_signer_025,từ chối,từ chối,True,0.9236,từ chối:0.92 | mùa hè:0.01 | tìm:0.00
+vsl2_uong_002432,vsl2_signer_003,uống,uống,True,0.8079,uống:0.81 | học sinh:0.01 | đi:0.01
+vsl2_uong_002433,vsl2_signer_003,uống,uống,True,0.9436,uống:0.94 | học sinh:0.00 | tìm:0.00
+vsl2_uong_007682,vsl2_signer_010,uống,uống,True,0.9755,uống:0.98 | tìm:0.00 | học:0.00
+vsl2_uong_007683,vsl2_signer_010,uống,uống,True,0.9744,uống:0.97 | cười:0.00 | mệt:0.00
+vsl2_uong_008618,vsl2_signer_011,uống,uống,True,0.9618,uống:0.96 | trễ:0.00 | mùa đông:0.00
+vsl2_uong_008619,vsl2_signer_011,uống,uống,True,0.9646,uống:0.96 | trường đại học:0.00 | cần:0.00
+vsl2_uong_022148,vsl2_signer_025,uống,cười,False,0.2592,cười:0.26 | uống:0.22 | mùa thu:0.06
+vsl2_uong_022248,vsl2_signer_025,uống,uống,True,0.483,uống:0.48 | sinh viên:0.08 | trường đại học:0.05
+vsl2_viet_002132,vsl2_signer_003,viết,viết,True,0.9454,viết:0.95 | cậu:0.00 | đồng ý:0.00
+vsl2_viet_002133,vsl2_signer_003,viết,viết,True,0.9599,viết:0.96 | đồng ý:0.00 | trễ:0.00
+vsl2_viet_007342,vsl2_signer_010,viết,viết,True,0.9429,viết:0.94 | trễ:0.00 | giỏi:0.00
+vsl2_viet_007343,vsl2_signer_010,viết,dũng cảm,False,0.9539,dũng cảm:0.95 | cũ:0.00 | làm bài tập:0.00
+vsl2_viet_008277,vsl2_signer_011,viết,viết,True,0.9564,viết:0.96 | trễ:0.00 | cậu:0.00
+vsl2_viet_021803,vsl2_signer_025,viết,đắt,False,0.3782,đắt:0.38 | viết:0.15 | ngày:0.05
+vsl2_viet_021903,vsl2_signer_025,viết,đắt,False,0.6823,đắt:0.68 | viết:0.05 | trường đại học:0.02
+vsl2_xin_loi_002170,vsl2_signer_003,xin lỗi,xin lỗi,True,0.7657,xin lỗi:0.77 | cần:0.04 | dũng cảm:0.04
+vsl2_xin_loi_002171,vsl2_signer_003,xin lỗi,xin lỗi,True,0.9578,xin lỗi:0.96 | dũng cảm:0.00 | đẹp (người):0.00
+vsl2_xin_loi_007387,vsl2_signer_010,xin lỗi,xin lỗi,True,0.9663,xin lỗi:0.97 | dũng cảm:0.00 | anh:0.00
+vsl2_xin_loi_007388,vsl2_signer_010,xin lỗi,xin lỗi,True,0.9485,xin lỗi:0.95 | dũng cảm:0.00 | dừng lại:0.00
+vsl2_xin_loi_008320,vsl2_signer_011,xin lỗi,buổi chiều,False,0.4062,buổi chiều:0.41 | xin lỗi:0.23 | mẹ:0.02
+vsl2_xin_loi_008321,vsl2_signer_011,xin lỗi,xin lỗi,True,0.9594,xin lỗi:0.96 | cần:0.00 | dũng cảm:0.00
+vsl2_xin_loi_021921,vsl2_signer_025,xin lỗi,xin lỗi,True,0.272,xin lỗi:0.27 | gần:0.18 | dừng lại:0.14
+vsl2_xin_loi_022021,vsl2_signer_025,xin lỗi,mùa xuân,False,0.2994,mùa xuân:0.30 | cần:0.12 | xin lỗi:0.11
+vsl2_an_002430,vsl2_signer_003,ăn,ăn,True,0.9552,ăn:0.96 | nhầm lẫn:0.00 | bố:0.00
+vsl2_an_002431,vsl2_signer_003,ăn,ăn,True,0.9627,ăn:0.96 | nhầm lẫn:0.00 | bố:0.00
+vsl2_an_007680,vsl2_signer_010,ăn,ăn,True,0.9673,ăn:0.97 | nhầm lẫn:0.00 | bố:0.00
+vsl2_an_007681,vsl2_signer_010,ăn,ăn,True,0.965,ăn:0.96 | bố:0.00 | nhầm lẫn:0.00
+vsl2_an_008616,vsl2_signer_011,ăn,ăn,True,0.9521,ăn:0.95 | nhầm lẫn:0.00 | bố:0.00
+vsl2_an_008617,vsl2_signer_011,ăn,ăn,True,0.9617,ăn:0.96 | bố:0.00 | nhầm lẫn:0.00
+vsl2_an_022147,vsl2_signer_025,ăn,ăn,True,0.8898,ăn:0.89 | bố:0.03 | anh:0.01
+vsl2_dau_002534,vsl2_signer_003,đau,đau,True,0.9618,đau:0.96 | từ chối:0.00 | không quen:0.00
+vsl2_dau_007798,vsl2_signer_010,đau,đau,True,0.9468,đau:0.95 | bố:0.00 | ăn:0.00
+vsl2_dau_007799,vsl2_signer_010,đau,đau,True,0.9426,đau:0.94 | giới thiệu:0.00 | nghe:0.00
+vsl2_dau_008734,vsl2_signer_011,đau,đau,True,0.9586,đau:0.96 | bố:0.00 | cần:0.00
+vsl2_dau_008735,vsl2_signer_011,đau,đau,True,0.9517,đau:0.95 | bố:0.00 | không cần:0.00
+vsl2_dau_008736,vsl2_signer_011,đau,đau,True,0.9554,đau:0.96 | trễ:0.00 | bố:0.00
+vsl2_dau_008737,vsl2_signer_011,đau,đau,True,0.9465,đau:0.95 | bố:0.00 | từ chối:0.00
+vsl2_dau_022198,vsl2_signer_025,đau,chị,False,0.4984,chị:0.50 | cười:0.05 | ăn:0.04
+vsl2_dau_022298,vsl2_signer_025,đau,nói,False,0.1743,nói:0.17 | muốn:0.13 | ăn:0.10
+vsl2_di_002450,vsl2_signer_003,đi,đi,True,0.8463,đi:0.85 | có:0.02 | sinh viên:0.01
+vsl2_di_002451,vsl2_signer_003,đi,đi,True,0.9669,đi:0.97 | có:0.00 | nhà:0.00
+vsl2_di_007703,vsl2_signer_010,đi,đi,True,0.9669,đi:0.97 | cười:0.00 | tìm:0.00
+vsl2_di_007704,vsl2_signer_010,đi,đi,True,0.8905,đi:0.89 | sinh viên:0.01 | uống:0.01
+vsl2_di_008640,vsl2_signer_011,đi,đi,True,0.9693,đi:0.97 | cười:0.00 | tìm:0.00
+vsl2_di_022157,vsl2_signer_025,đi,đi,True,0.9542,đi:0.95 | cảm thấy:0.00 | cần:0.00
+vsl2_dat_002266,vsl2_signer_003,đắt,đắt,True,0.8195,đắt:0.82 | viết:0.03 | cũ:0.01
+vsl2_dat_002267,vsl2_signer_003,đắt,đắt,True,0.8939,đắt:0.89 | viết:0.01 | đau:0.01
+vsl2_dat_007491,vsl2_signer_010,đắt,đắt,True,0.895,đắt:0.89 | có:0.01 | trễ:0.01
+vsl2_dat_007492,vsl2_signer_010,đắt,đắt,True,0.9311,đắt:0.93 | có:0.00 | trễ:0.00
+vsl2_dat_008429,vsl2_signer_011,đắt,đắt,True,0.9479,đắt:0.95 | nghe:0.00 | cậu:0.00
+vsl2_dat_008430,vsl2_signer_011,đắt,đắt,True,0.9573,đắt:0.96 | nghe:0.00 | trễ:0.00
+vsl2_dat_008431,vsl2_signer_011,đắt,đắt,True,0.9153,đắt:0.92 | trễ:0.00 | cậu:0.00
+vsl2_dat_021967,vsl2_signer_025,đắt,đắt,True,0.9282,đắt:0.93 | uống:0.00 | mẹ:0.00
+vsl2_dat_022067,vsl2_signer_025,đắt,đắt,True,0.9394,đắt:0.94 | chị:0.00 | tìm:0.00
+vsl2_dep_nguoi_002312,vsl2_signer_003,đẹp (người),đẹp (người),True,0.9639,đẹp (người):0.96 | cười:0.00 | không nên:0.00
+vsl2_dep_nguoi_002313,vsl2_signer_003,đẹp (người),đẹp (người),True,0.963,đẹp (người):0.96 | giỏi:0.00 | cười:0.00
+vsl2_dep_nguoi_007542,vsl2_signer_010,đẹp (người),đẹp (người),True,0.846,đẹp (người):0.85 | nói:0.03 | không nên:0.01
+vsl2_dep_nguoi_007543,vsl2_signer_010,đẹp (người),đẹp (người),True,0.9622,đẹp (người):0.96 | giỏi:0.00 | muốn:0.00
+vsl2_dep_nguoi_007544,vsl2_signer_010,đẹp (người),đẹp (người),True,0.7553,đẹp (người):0.76 | cười:0.11 | muốn:0.01
+vsl2_dep_nguoi_008485,vsl2_signer_011,đẹp (người),đẹp (người),True,0.7011,đẹp (người):0.70 | cười:0.11 | anh:0.01
+vsl2_dep_nguoi_008486,vsl2_signer_011,đẹp (người),đẹp (người),True,0.8886,đẹp (người):0.89 | cười:0.01 | anh:0.00
+vsl2_dep_nguoi_008487,vsl2_signer_011,đẹp (người),đẹp (người),True,0.9009,đẹp (người):0.90 | cười:0.01 | anh:0.00
+vsl2_dep_nguoi_021990,vsl2_signer_025,đẹp (người),đẹp (người),True,0.939,đẹp (người):0.94 | cười:0.01 | gần:0.00
+vsl2_dep_nguoi_022090,vsl2_signer_025,đẹp (người),đẹp (người),True,0.9243,đẹp (người):0.92 | mới:0.01 | từ chối:0.01
+vsl2_dep_vat_002508,vsl2_signer_003,đẹp (vật),đẹp (vật),True,0.9289,đẹp (vật):0.93 | mẹ:0.00 | nhầm lẫn:0.00
+vsl2_dep_vat_002509,vsl2_signer_003,đẹp (vật),đẹp (vật),True,0.9638,đẹp (vật):0.96 | mẹ:0.00 | cảm ơn:0.00
+vsl2_dep_vat_007769,vsl2_signer_010,đẹp (vật),đẹp (vật),True,0.8137,đẹp (vật):0.81 | mẹ:0.04 | chị:0.01
+vsl2_dep_vat_007770,vsl2_signer_010,đẹp (vật),đẹp (vật),True,0.9135,đẹp (vật):0.91 | mẹ:0.02 | không nên:0.00
+vsl2_dep_vat_008705,vsl2_signer_011,đẹp (vật),đẹp (vật),True,0.7846,đẹp (vật):0.78 | mẹ:0.08 | buổi trưa:0.01
+vsl2_dep_vat_008706,vsl2_signer_011,đẹp (vật),đẹp (vật),True,0.9269,đẹp (vật):0.93 | mẹ:0.01 | chị:0.00
+vsl2_dep_vat_022285,vsl2_signer_025,đẹp (vật),mẹ,False,0.146,mẹ:0.15 | mới:0.12 | ngày:0.07
+vsl2_doc_002212,vsl2_signer_003,đọc,đọc,True,0.9428,đọc:0.94 | nhà trọ:0.00 | buổi tối:0.00
+vsl2_doc_002213,vsl2_signer_003,đọc,đọc,True,0.9534,đọc:0.95 | dũng cảm:0.00 | chị:0.00
+vsl2_doc_002214,vsl2_signer_003,đọc,đọc,True,0.9629,đọc:0.96 | đi:0.00 | học:0.00
+vsl2_doc_007436,vsl2_signer_010,đọc,đọc,True,0.9621,đọc:0.96 | học:0.00 | laptop:0.00
+vsl2_doc_008368,vsl2_signer_011,đọc,đọc,True,0.9553,đọc:0.96 | học:0.00 | trễ:0.00
+vsl2_doc_008369,vsl2_signer_011,đọc,đọc,True,0.9624,đọc:0.96 | học:0.00 | dũng cảm:0.00
+vsl2_doc_022041,vsl2_signer_025,đọc,đọc,True,0.3285,đọc:0.33 | giới thiệu:0.10 | nhà trọ:0.04
+vsl2_dong_y_002172,vsl2_signer_003,đồng ý,đồng ý,True,0.9669,đồng ý:0.97 | viết:0.00 | chị:0.00
+vsl2_dong_y_002173,vsl2_signer_003,đồng ý,đồng ý,True,0.9724,đồng ý:0.97 | chị:0.00 | đẹp (người):0.00
+vsl2_dong_y_007390,vsl2_signer_010,đồng ý,đồng ý,True,0.8894,đồng ý:0.89 | viết:0.02 | chị:0.01
+vsl2_dong_y_007391,vsl2_signer_010,đồng ý,đồng ý,True,0.962,đồng ý:0.96 | viết:0.00 | chị:0.00
+vsl2_dong_y_008322,vsl2_signer_011,đồng ý,đồng ý,True,0.9415,đồng ý:0.94 | có:0.01 | đẹp (vật):0.00
+vsl2_dong_y_008323,vsl2_signer_011,đồng ý,đồng ý,True,0.7183,đồng ý:0.72 | có:0.14 | bây giờ:0.00
+vsl2_dong_y_021922,vsl2_signer_025,đồng ý,ngày,False,0.6012,ngày:0.60 | có:0.12 | đồng ý:0.11
+vsl2_dong_y_022022,vsl2_signer_025,đồng ý,đồng ý,True,0.9446,đồng ý:0.94 | ngày:0.01 | đắt:0.00

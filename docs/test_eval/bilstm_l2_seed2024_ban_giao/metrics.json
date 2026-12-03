@@ -1,0 +1,19 @@
+{
+  "n": 760,
+  "accuracy": 0.8803,
+  "top3_accuracy": 0.9447,
+  "top5_accuracy": 0.95,
+  "macro_precision": 0.8978,
+  "macro_recall": 0.8852,
+  "macro_f1": 0.8844,
+  "weighted_precision": 0.8934,
+  "weighted_recall": 0.8803,
+  "weighted_f1": 0.88,
+  "split": "test",
+  "checkpoint": "C:\\Users\\khoa\\Downloads\\Nhan dien ki hieu (1)\\Nhan dien ki hieu\\artifacts\\final\\best_model.pt",
+  "arch": "bilstm",
+  "seed": 2024,
+  "best_epoch": 21,
+  "num_classes": 80,
+  "evaluated_at": "2026-12-03T20:05:39"
+}
