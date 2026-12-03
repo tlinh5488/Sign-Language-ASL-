@@ -20,7 +20,7 @@
 
 ## Đo đạc
 
-Chưa có video webcam tự quay (Bước 12), nên mình **mô phỏng webcam** bằng 160 video tập test (2 video/lớp, 4 người chưa từng có trong train). Mỗi video 224×224 được đặt vào khung 4:3 hoặc 16:9, người chiếm 80% chiều cao, đứng giữa, sát đáy, nền xám. Sau đó chạy nguyên pipeline MediaPipe → chuẩn hóa → mô hình BiGRU bàn giao. Script: `scripts/crop_experiment.py`.
+Nhóm không quay video webcam riêng để kiểm tra, nên mình **mô phỏng webcam** bằng 160 video tập test (2 video/lớp, 4 người chưa từng có trong train). Mỗi video 224×224 được đặt vào khung 4:3 hoặc 16:9, người chiếm 80% chiều cao, đứng giữa, sát đáy, nền xám. Sau đó chạy nguyên pipeline MediaPipe → chuẩn hóa → mô hình BiGRU bàn giao. Script: `scripts/crop_experiment.py`.
 
 | Biến thể | Khung 4:3 | Khung 16:9 |
 |---|---:|---:|
@@ -41,12 +41,6 @@ So từng video với `none`:
 ## Kết luận
 
 - Khung không vuông làm giảm 1,2 điểm % (4:3) đến 3,7 điểm % (16:9). Khung càng rộng thì giảm càng nhiều.
-- **Chọn `frame_fix: aspect` làm mặc định** cho webcam trực tiếp (`run_webcam_demo.py`) và cho script đo video tự quay (`eval_webcam_set.py`). Đây là cách tốt nhất ở cả hai khung, đưa độ chính xác về ngang (thậm chí nhỉnh hơn) mốc video gốc, và không tốn thêm tính toán.
+- **Chọn `frame_fix: aspect` làm mặc định** cho webcam trực tiếp (`run_webcam_demo.py`). Đây là cách tốt nhất ở cả hai khung, đưa độ chính xác về ngang (thậm chí nhỉnh hơn) mốc video gốc, và không tốn thêm tính toán.
 - `crop` cũng có ích nhưng kém `aspect` một chút. Resize về 224 làm mất chi tiết bàn tay nên kém nhất.
-- Đây là **mô phỏng**: bố cục và độ phân giải của người trong khung webcam thật có thể khác. Khi đã có video tự quay ở Bước 12, chạy lại trên video thật:
-
-```powershell
-python scripts/crop_experiment.py --video-dir data/raw/self_recorded --out outputs/crop_self
-```
-
-Nếu trên video thật `crop` tốt hơn `aspect` (ví dụ người đứng xa camera, chiếm phần nhỏ khung hình), hãy đổi `frame_fix: crop` trong `configs/demo_config.yaml`.
+- Đây là **mô phỏng**: bố cục và độ phân giải của người trong khung webcam thật có thể khác. Khi chạy thử trực tiếp, nếu nhận kém (nhất là khi người đứng xa camera, chiếm phần nhỏ khung hình), hãy thử `frame_fix: crop` trong `configs/demo_config.yaml`.
