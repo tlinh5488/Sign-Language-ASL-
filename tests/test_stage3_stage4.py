@@ -142,6 +142,7 @@ def test_realtime_predictor_activity_gate_and_sentence(tmp_path: Path) -> None:
         min_active_frames=4,
         conf_threshold=0.0,  # luôn đủ ngưỡng để kiểm tra cơ chế commit + cooldown
         cooldown_frames=10,
+        mode="sliding",  # kiểm tra cơ chế cửa sổ trượt + cooldown (chế độ segment có test riêng)
     )
 
     # 1. Frame không có tay -> active=False
