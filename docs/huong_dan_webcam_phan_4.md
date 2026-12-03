@@ -47,6 +47,8 @@ Dữ liệu huấn luyện là video studio 224×224 cắt sát người, nên w
    - nếu cả người hay bị nhận kém, thử `frame_fix: crop` thay cho `aspect` (xem [khung_hinh_webcam.md](khung_hinh_webcam.md)).
 5. Nên có ít nhất 2 người thử, vì mô hình nhận khác nhau theo cách ký của từng người.
 
+Kiểm thử camera trực tiếp tại lớp (yêu cầu mục 5): xem đánh giá mức sẵn sàng, giới hạn và các khoảng trống cần bổ sung ở [danh_gia_san_sang_kiem_thu_camera.md](danh_gia_san_sang_kiem_thu_camera.md).
+
 ## 3. Câu gợi ý cho buổi trình bày
 
 Chọn từ có F1 cao trên tập test, câu đã kiểm tra bằng `reconstruct_vietnamese_sentence`:
