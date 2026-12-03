@@ -99,6 +99,24 @@ def test_segment_mode_commits_once_after_hands_drop(tmp_path: Path) -> None:
     assert committed[2] is not None and len(pred.sentence) == 1
 
 
+def test_segment_preview_stride_reuses_preview(tmp_path: Path) -> None:
+    from tests.test_stage3_stage4 import _synthetic_raw
+
+    labels = [f"lop_{i}" for i in range(4)]
+    onnx_path, _ = _make_model(tmp_path, 4, labels)
+    meta_path = tmp_path / "feature_meta.json"
+    meta_path.write_text(json.dumps(_meta(4, labels)), encoding="utf-8")
+    pred = VSLRealtimePredictor(onnx_path, meta_path, min_active_frames=4, preview_stride=3)
+    calls = []
+    orig = pred._classify
+    pred._classify = lambda f, h: calls.append(len(f)) or orig(f, h)
+    raw = _synthetic_raw(T=12)
+    for t in range(12):
+        pred.step({k: v[t] for k, v in raw.items()})
+    # frame 4 (lần đầu) rồi mỗi 3 frame: 6, 9, 12
+    assert calls == [4, 6, 9, 12]
+
+
 def test_webcam_script_is_live_only() -> None:
     import scripts.run_webcam_demo as app
 

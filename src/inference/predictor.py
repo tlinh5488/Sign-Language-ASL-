@@ -63,6 +63,7 @@ class VSLRealtimePredictor:
         mode: str = "segment",
         end_gap: int = 8,
         max_segment: int = 120,
+        preview_stride: int = 1,
     ) -> None:
         if mode not in ("segment", "sliding"):
             raise ValueError("mode phải là 'segment' hoặc 'sliding'")
@@ -88,6 +89,8 @@ class VSLRealtimePredictor:
         self.mode = mode
         self.end_gap = int(end_gap)
         self.max_segment = int(max_segment)
+        self.preview_stride = max(1, int(preview_stride))
+        self._last_preview: PredictionResult | None = None
         self._seg_feats: list[np.ndarray] = []
         self._seg_hands: list[bool] = []
         self._seg_gap = 0
@@ -282,11 +285,16 @@ class VSLRealtimePredictor:
         finished = self._seg_gap >= self.end_gap or len(self._seg_feats) >= self.max_segment
         if not finished:
             if n_hand < self.min_active_frames:
+                self._last_preview = None
                 return self._idle_result()
-            probs = self._classify(self._seg_feats, self._seg_hands)  # dự đoán tạm, chưa chốt
+            # Dự đoán tạm (chưa chốt); preview_stride > 1 để giảm tải CPU trên máy yếu
+            if self._last_preview is not None and len(self._seg_feats) % self.preview_stride != 0:
+                return self._last_preview
+            probs = self._classify(self._seg_feats, self._seg_hands)
             pid = int(np.argmax(probs))
-            return PredictionResult(True, self.class_names[pid], pid, float(probs[pid]), None,
-                                    list(self.sentence), probs)
+            self._last_preview = PredictionResult(True, self.class_names[pid], pid, float(probs[pid]), None,
+                                                  list(self.sentence), probs)
+            return self._last_preview
 
         # Kết thúc đoạn: bỏ các frame không tay ở cuối rồi phân loại cả đoạn
         end = len(self._seg_hands)
@@ -294,6 +302,7 @@ class VSLRealtimePredictor:
             end -= 1
         feats, hands = self._seg_feats[:end], self._seg_hands[:end]
         self._seg_feats, self._seg_hands, self._seg_gap = [], [], 0
+        self._last_preview = None
         if n_hand < self.min_active_frames:
             return self._idle_result()
         probs = self._classify(feats, hands)

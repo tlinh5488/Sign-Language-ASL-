@@ -33,7 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.train.dataset import VSLFeatureDataset, load_npz_split
+from src.train.dataset import VSLFeatureDataset, load_feature_layout, load_npz_split, make_dataloader
 from src.train.model import MODEL_REGISTRY, build_model
 
 
@@ -165,6 +165,7 @@ def train_and_evaluate(
     weight_decay: float = 1e-4,
     label_smoothing: float = 0.05,
     augment: bool = True,
+    augment_params: dict[str, Any] | None = None,
     patience: int = 8,
     seed: int = 42,
     export_onnx_model: bool = True,
@@ -185,7 +186,9 @@ def train_and_evaluate(
     class_names = [c["label"] for c in meta.get("class_list", [])] or None
 
     splits = {s: load_npz_split(fdir / f"{s}.npz") for s in ("train", "val", "test")}
-    train_ds = VSLFeatureDataset(splits["train"]["X"], splits["train"]["y"], splits["train"].get("mask"), augment=augment, seed=seed)
+    layout = load_feature_layout(meta) if meta.get("feature_names") else None
+    train_ds = VSLFeatureDataset(splits["train"]["X"], splits["train"]["y"], splits["train"].get("mask"), augment=augment, seed=seed,
+                                 feature_layout=layout, **(augment_params or {}))
     val_ds = VSLFeatureDataset(splits["val"]["X"], splits["val"]["y"], splits["val"].get("mask"))
     test_ds = VSLFeatureDataset(splits["test"]["X"], splits["test"]["y"], splits["test"].get("mask"))
 
@@ -193,10 +196,9 @@ def train_and_evaluate(
     input_dim = int(train_ds.X.shape[2])
     num_classes = int(meta.get("num_classes", int(train_ds.y.max()) + 1))
 
-    g = torch.Generator().manual_seed(seed)
-    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, generator=g)
-    val_loader = DataLoader(val_ds, batch_size=256, shuffle=False)
-    test_loader = DataLoader(test_ds, batch_size=256, shuffle=False)
+    train_loader = make_dataloader(train_ds, batch_size, shuffle=True, seed=seed)
+    val_loader = make_dataloader(val_ds, 256, shuffle=False)
+    test_loader = make_dataloader(test_ds, 256, shuffle=False)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = build_model(arch, input_dim, num_classes, hidden_dim=hidden_dim, num_layers=num_layers, dropout=dropout).to(device)
@@ -212,6 +214,8 @@ def train_and_evaluate(
         "label_smoothing": label_smoothing, "augment": augment, "epochs": epochs,
         "patience": patience, "seed": seed,
     }
+    if augment_params:
+        hparams["augment_params"] = dict(augment_params)
     ckpt_path = odir / "best_model.pt"
     best = {"f1": -1.0, "loss": float("inf"), "epoch": 0}
     no_improve = 0
@@ -334,8 +338,52 @@ def train_and_evaluate(
     return report
 
 
+AUGMENT_KEYS = ("noise_std", "scale_jitter", "time_mask_prob", "max_time_mask",
+                "rotate_deg", "time_warp", "frame_drop_prob", "hand_drop_prob", "hand_drop_max_frac")
+
+
+def load_train_config(path: str | Path) -> dict[str, Any]:
+    """Đọc configs/train_config.yaml và trả về dict theo tên tham số của ``build_arg_parser``."""
+    import yaml
+
+    cfg = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    model, train, aug = cfg.get("model", {}) or {}, cfg.get("train", {}) or {}, cfg.get("augment", {}) or {}
+    out: dict[str, Any] = {}
+    for key in ("features_dir", "output_dir"):
+        if key in cfg:
+            out[key] = cfg[key]
+    for key in ("arch", "hidden_dim", "num_layers", "dropout"):
+        if key in model:
+            out[key] = model[key]
+    for key in ("epochs", "batch_size", "lr", "weight_decay", "label_smoothing", "patience", "seed", "num_threads"):
+        if key in train and train[key] is not None:
+            out[key] = train[key]
+    if "enabled" in aug:
+        out["no_augment"] = not bool(aug["enabled"])
+    out["augment_params"] = {k: aug[k] for k in AUGMENT_KEYS if k in aug} or None
+    if "export_onnx" in cfg:
+        out["no_onnx"] = not bool(cfg["export_onnx"])
+    out["expected"] = cfg.get("data", {}) or {}
+    return out
+
+
+def check_features_match(features_dir: str | Path, expected: dict[str, Any]) -> None:
+    """Báo lỗi sớm nếu num_classes / seq_len / input_dim trong config khác feature_meta.json."""
+    meta_path = Path(features_dir) / "feature_meta.json"
+    if not expected or not meta_path.exists():
+        return
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    actual = {"num_classes": meta.get("num_classes"), "seq_len": meta.get("L"), "input_dim": meta.get("D")}
+    wrong = {k: (v, actual[k]) for k, v in expected.items() if k in actual and actual[k] is not None and int(v) != int(actual[k])}
+    if wrong:
+        detail = ", ".join(f"{k}: config={a}, features={b}" for k, (a, b) in wrong.items())
+        raise SystemExit(f"Config không khớp {meta_path}: {detail}")
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Train VSL LSTM/BiLSTM & export ONNX (Stage 3 — Hiếu)")
+    p.add_argument("--config", default=None,
+                   help="YAML cấu hình (vd. configs/train_config.yaml); tham số dòng lệnh ghi đè lên config")
     p.add_argument("--features-dir", default="data/features")
     p.add_argument("--output-dir", default="artifacts/experiments/my_run")
     p.add_argument("--arch", choices=sorted(MODEL_REGISTRY), default="bilstm")
@@ -356,12 +404,20 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    a = build_arg_parser().parse_args(argv)
+    parser = build_arg_parser()
+    pre, _ = parser.parse_known_args(argv)
+    augment_params, expected = None, {}
+    if pre.config:
+        cfg = load_train_config(pre.config)
+        augment_params, expected = cfg.pop("augment_params"), cfg.pop("expected")
+        parser.set_defaults(**cfg)
+    a = parser.parse_args(argv)
+    check_features_match(a.features_dir, expected)
     r = train_and_evaluate(
         features_dir=a.features_dir, output_dir=a.output_dir, arch=a.arch, epochs=a.epochs,
         batch_size=a.batch_size, lr=a.lr, hidden_dim=a.hidden_dim, num_layers=a.num_layers,
         dropout=a.dropout, weight_decay=a.weight_decay, label_smoothing=a.label_smoothing,
-        augment=not a.no_augment, patience=a.patience, seed=a.seed,
+        augment=not a.no_augment, augment_params=augment_params, patience=a.patience, seed=a.seed,
         export_onnx_model=not a.no_onnx, num_threads=a.num_threads,
     )
     print(

@@ -1,0 +1,29 @@
+# Giai đoạn 4 (Linh) — Cấu hình nhận diện trực tiếp qua webcam.
+# Chạy: python scripts/run_webcam_demo.py            (tự đọc file này)
+# Tham số dòng lệnh ghi đè file này, vd: --camera 1 --conf 0.8
+
+model: "artifacts/final/model.onnx"         # tên lớp lấy từ artifacts/final/model_card.json
+meta: "data/features/feature_meta.json"     # cấu hình chuẩn hóa dùng chung với Phần 2
+camera: 0                                   # laptop nhiều camera: thử 1, 2
+
+# Cách chốt từ
+mode: "segment"          # segment: chốt khi hạ tay (khuyên dùng) | sliding: chốt ngay khi đang ký
+conf: 0.65               # ngưỡng tin cậy để chốt từ; chốt nhầm nhiều -> 0.75–0.8
+end_gap: 8               # (segment) số frame liên tiếp không thấy tay = hết một từ (~0,3 giây ở 30 FPS)
+min_active: 10           # số frame thấy tay tối thiểu; đoạn ngắn hơn bị bỏ qua
+preview_stride: 1        # (segment) dự đoán tạm mỗi N frame; máy yếu đặt 2–3
+window: 48               # (sliding) số frame trong cửa sổ trượt
+cooldown: 18             # (sliding) số frame chờ sau mỗi từ được chốt
+
+# Câu
+clear_after_idle_sec: 0  # tự bắt đầu câu mới sau N giây không thấy tay; 0 = tắt (xóa tay bằng phím c)
+
+# Hiển thị
+mirror_display: false    # chỉ lật ảnh HIỂN THỊ như gương, mô hình vẫn nhận ảnh gốc
+
+# MediaPipe Holistic — giữ giống configs/preprocess_config.yaml lúc tạo dữ liệu huấn luyện
+holistic:
+  model_complexity: 1
+  min_detection_confidence: 0.4
+  min_tracking_confidence: 0.4
+  max_side: 640          # thu nhỏ khung hình về cạnh dài 640 px

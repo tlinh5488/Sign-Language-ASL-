@@ -1,0 +1,44 @@
+# Giai đoạn 3 (Hiếu) — Cấu hình huấn luyện MỘT mô hình (cấu hình bàn giao hiện tại).
+# Chạy:  python -m src.train.train --config configs/train_config.yaml
+# Ghi đè từng tham số bằng dòng lệnh, vd: --config configs/train_config.yaml --epochs 5 --output-dir artifacts/experiments/thu
+# So sánh nhiều cấu hình: scripts/run_hieu_experiments.py --config configs/train_experiments_80.yaml
+
+features_dir: "data/features"               # train/val/test.npz + feature_meta.json (Phần 2 — Thiên)
+output_dir: "artifacts/experiments/train_config_run"   # best_model.pt, model.onnx, eval_report.json, train_history.json
+export_onnx: true                           # xuất ONNX opset 17 + kiểm tra khớp PyTorch
+
+# Kiểm tra với data/features/feature_meta.json trước khi train (khác -> dừng ngay)
+data:
+  num_classes: 80
+  seq_len: 48        # L
+  input_dim: 207     # D: pose 75 + 2 tay 63x2 + cổ tay toàn cục 3x2
+
+model:
+  arch: "bilstm"     # lstm | bilstm | bilstm_attn
+  hidden_dim: 128
+  num_layers: 2
+  dropout: 0.3
+
+train:
+  epochs: 30
+  batch_size: 64
+  lr: 0.001                  # AdamW
+  weight_decay: 0.0001
+  label_smoothing: 0.05
+  patience: 7                # early stopping theo val macro-F1 (KHÔNG dùng test để chọn)
+  seed: 2024                 # seed của mô hình bàn giao
+  num_threads: null          # null = dùng mọi nhân CPU
+
+# Tăng cường online trên landmark, chỉ áp dụng cho tập train
+augment:
+  enabled: true
+  scale_jitter: 0.05         # nhân toàn chuỗi với hệ số ngẫu nhiên trong [0.95, 1.05]
+  noise_std: 0.012           # nhiễu Gaussian trên các giá trị khác 0
+  time_mask_prob: 0.25       # xác suất che một đoạn thời gian ngắn
+  max_time_mask: 4           # độ dài tối đa đoạn bị che (frame)
+  # Bổ sung ở Bước 6 — TẮT (0) để tái lập đúng mô hình bàn giao; bật để thử ở Bước 9 (ablation)
+  rotate_deg: 0.0            # xoay 2D (x, y) ±độ, gợi ý 10
+  time_warp: 0.0             # đổi nhịp ký, gợi ý 0.3 (gamma trong [e^-0.3, e^0.3])
+  frame_drop_prob: 0.0       # bỏ ngẫu nhiên từng frame rồi lấy lại 48 frame, gợi ý 0.1
+  hand_drop_prob: 0.0        # xóa một tay trong một đoạn ngắn, gợi ý 0.3
+  hand_drop_max_frac: 0.3    # đoạn bị xóa dài tối đa 30% chuỗi (không xóa cả chuỗi để giữ nhãn ký hiệu 1 tay)
