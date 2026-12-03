@@ -34,47 +34,18 @@ Tham số chỉnh khi chạy (trong config dùng dấu gạch dưới, vd. `end_
 
 Tham khảo ngưỡng (đo trên 760 mẫu test, chưa qua EMA): mẫu đúng có xác suất trung vị 0.96, mẫu sai 0.66. Giữ dự đoán ≥ 0.65 thì giữ lại 90% mẫu với độ chính xác 93%; ≥ 0.8 giữ 86% mẫu với độ chính xác 95%.
 
-## 2. Bộ kiểm tra webcam tự quay (bắt buộc trước buổi trình bày)
+## 2. Chạy thử trực tiếp trước buổi trình bày
 
-Dữ liệu huấn luyện là video studio 224×224 cắt sát người, nên webcam laptop có thể kém hơn số liệu trên. Mỗi thành viên (3–4 người) tự quay các từ sẽ dùng khi trình bày, **trên đúng laptop/webcam và trong phòng giống lúc trình bày**, rồi đo lệch miền.
+Dữ liệu huấn luyện là video studio 224×224 cắt sát người, nên webcam laptop có thể nhận kém hơn số liệu trên tập test. Không cần quay video riêng; hãy chạy thử trực tiếp **trên đúng laptop/webcam và trong phòng giống lúc trình bày**:
 
-**Bước 2.1 — Quay (mỗi người khoảng 8–10 phút).** Danh sách từ, số lần quay (3), độ dài clip (2,5 s) nằm trong `configs/webcam_test_set.yaml`.
-
-```powershell
-python scripts/record_webcam_set.py --signer signer_hieu --dry-run   # xem còn phải quay những từ nào
-python scripts/record_webcam_set.py --signer signer_hieu             # quay lần lượt 14 từ x 3 lần
-```
-
-- Mã người ký viết không dấu, mỗi người một mã (`signer_hieu`, `signer_linh`, `signer_thien`, `signer_quy`).
-- Mỗi lần quay: SPACE/Enter để đếm ngược → **bắt đầu ở tư thế tay hạ**, ký một lần, **hạ tay về** trước khi hết 2,5 s → xem lại: `s`/Enter lưu, `r` quay lại, `q` thoát.
-- Bị ngắt giữa chừng thì chạy lại đúng lệnh cũ; từ nào đủ 3 lần sẽ được bỏ qua.
-- Video lưu ở `data/raw/self_recorded/<từ>/<người>_<từ>_<thời gian>.mp4`. **Thư mục này không nằm trong git: nén lại và tải lên Google Drive của nhóm** sau mỗi buổi quay.
-
-**Bước 2.2 — Đo.**
-
-```powershell
-python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded --out outputs/webcam_eval
-```
-
-Mở `outputs/webcam_eval/report.md`:
-
-- **Lệch miền**: accuracy trên video tự quay so với accuracy trên tập test **của cùng các từ** (tự lấy từ `docs/test_eval/<mô hình bàn giao>`). Với 14 từ trong danh sách, mô hình đạt 0,98 trên tập test.
-
-  | Chênh lệch | Ý nghĩa | Việc cần làm |
-  |---|---|---|
-  | ≤ 10 điểm % | Lệch miền nhỏ | Dùng được ngay |
-  | 10–20 điểm % | Lệch miền vừa | Bỏ các từ yếu khỏi câu trình bày; so sánh `frame_fix` trên video thật bằng `scripts/crop_experiment.py --video-dir ...` |
-  | > 20 điểm % | Lệch miền lớn | So sánh `frame_fix` trên video thật (Bước 13), rồi fine-tune bằng video tự quay: [finetune_webcam.md](finetune_webcam.md) |
-
-- **Theo người ký**: nếu chỉ một người thấp, thường do cách ký hoặc khung hình của người đó; xem lại video của họ.
-- **Theo từ**: cột "Tay thấy" thấp (< 0,8) nghĩa là MediaPipe hay mất tay (thiếu sáng, tay ra khỏi khung, tay áo che); sửa môi trường trước khi kết luận mô hình kém.
-- Chi tiết từng video (top-3, độ tin cậy) ở `predictions.csv`.
-
-Kiểm tra nhanh script trên video gốc tập test (kết quả phải gần số liệu của Phần 3):
-
-```powershell
-python scripts/eval_webcam_set.py --from-split test --limit 160 --out outputs/check_test
-```
+1. Chuẩn bị môi trường theo mục 4, rồi chạy `python scripts/run_webcam_demo.py`.
+2. Lần lượt ký từng từ trong các câu ở mục 3, mỗi từ vài lần (mỗi lần bắt đầu và kết thúc ở tư thế tay hạ). Ghi lại từ nào hay bị nhận sai hoặc không chốt được.
+3. Ký trọn từng câu, kiểm tra dòng "Câu:" hiện đúng câu mong đợi.
+4. Bỏ các từ hay sai khỏi câu trình bày (đổi sang câu khác ở mục 3), hoặc chỉnh tham số ở mục 1:
+   - chốt nhầm thì tăng `conf`;
+   - một từ bị tách đôi thì tăng `end_gap`;
+   - nếu cả người hay bị nhận kém, thử `frame_fix: crop` thay cho `aspect` (xem [khung_hinh_webcam.md](khung_hinh_webcam.md)).
+5. Nên có ít nhất 2 người thử, vì mô hình nhận khác nhau theo cách ký của từng người.
 
 ## 3. Câu gợi ý cho buổi trình bày
 
@@ -105,5 +76,5 @@ Giữa hai từ, hạ tay xuống khỏi khung hình khoảng nửa giây để 
 ## 5. Nếu nhận diện trên webcam kém
 
 1. Kiểm tra lại mục 4 (ánh sáng, khung hình thấy đủ hai tay), tăng `--conf` nếu chốt nhầm.
-2. Chọn câu chỉ gồm các từ đạt kết quả tốt khi đo ở mục 2.
-3. Nếu độ chính xác trên video tự quay vẫn quá thấp (lệch > 20 điểm % so với test): fine-tune bằng video tự quay theo [finetune_webcam.md](finetune_webcam.md) (`scripts/finetune_webcam.py --cv`, rồi `--train-all`).
+2. Chọn câu chỉ gồm các từ nhận đúng khi chạy thử ở mục 2.
+3. Thử `frame_fix: crop` trong `configs/demo_config.yaml` (cắt khung vuông quanh người, hữu ích khi người đứng xa camera).
