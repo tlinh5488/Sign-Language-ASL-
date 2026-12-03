@@ -267,6 +267,13 @@ python -m src.train.train --config configs/train_config.yaml --epochs 5 --output
 
 Hướng dẫn đầy đủ (lệnh chạy, quay video tự kiểm tra, danh sách câu gợi ý, chuẩn bị môi trường): [docs/huong_dan_webcam_phan_4.md](docs/huong_dan_webcam_phan_4.md).
 
+- `src/inference/classifier.py` (`SignClassifier`): API dùng chung để phân loại **một ký hiệu trọn vẹn** từ chuỗi đặc trưng, landmark thô hoặc file video, chạy được cả PyTorch (`best_model.pt`) lẫn ONNX. Tiền xử lý dùng đúng `process_sample` như lúc tạo đặc trưng huấn luyện (đã kiểm tra: video gốc qua API cho ra đặc trưng trùng khớp `val.npz`).
+  ```python
+  from src.inference.classifier import SignClassifier
+  clf = SignClassifier("artifacts/final")            # backend="torch" để dùng best_model.pt
+  clf.predict_video("clip.mp4", top_k=3)             # [("buổi sáng", 0.97), ...]
+  ```
+- `python scripts/export_onnx.py --checkpoint <best_model.pt>`: xuất ONNX và kiểm tra khớp PyTorch trên 100 mẫu val (lệch > 1e-4 thì báo lỗi).
 - `src/inference/predictor.py` (`VSLRealtimePredictor`): dùng chung chuẩn hóa và xử lý cửa sổ với Phần 2, lấy tên lớp từ `model_card.json` và báo lỗi nếu số lớp của mô hình không khớp nhãn.
 - Chốt từ theo từng ký hiệu trọn vẹn (hạ tay xuống thì chốt), giống cách tạo mẫu huấn luyện. Kiểm tra trên video ghép câu của 4 người ở tập test: 17/20 câu đúng hoàn toàn.
 - Chỉ chạy trực tiếp bằng webcam: xem lệnh trong hướng dẫn trên.
