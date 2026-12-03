@@ -1,0 +1,28 @@
+# Bước 12 — Bộ kiểm tra webcam tự quay (đo lệch miền studio -> webcam trước buổi trình bày)
+# Quay:   python scripts/record_webcam_set.py --signer signer_hieu
+# Đo:     python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded --out outputs/webcam_eval
+# Video lưu ở data/raw/self_recorded/<slug>/<signer>_<slug>_<thời gian>.mp4 — KHÔNG có trong git,
+# phải tự sao lưu (vd. nén thư mục data/raw/self_recorded rồi tải lên Google Drive của nhóm).
+
+camera_index: 0       # đúng webcam sẽ dùng khi trình bày
+takes: 3              # số lần quay mỗi từ cho mỗi người
+duration_sec: 2.5     # độ dài mỗi clip (video test trung vị 2.36 s): bắt đầu và kết thúc ở tư thế tay hạ
+countdown_sec: 3.0
+fps: 30
+
+# Các từ trong 5 câu gợi ý (docs/huong_dan_webcam_phan_4.md mục 3) + "cảm ơn"
+words:
+  - buổi sáng
+  - buổi tối
+  - em
+  - đi
+  - trường đại học
+  - cần
+  - giúp đỡ
+  - làm bài tập
+  - sinh viên
+  - đọc
+  - sách
+  - cảm thấy
+  - khỏe
+  - cảm ơn
