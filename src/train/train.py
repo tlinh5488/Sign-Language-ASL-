@@ -2,13 +2,18 @@
 
 Một lần chạy = một thí nghiệm, ghi đầy đủ vào ``<output-dir>/``:
     best_model.pt         checkpoint tốt nhất theo val macro-F1 (kèm cấu hình để dựng lại)
-    train_history.json    loss/acc/F1 từng epoch
+    train_history.json    loss/acc/F1 từng epoch (bản CSV: history.csv, có val top-5)
     eval_report.json      chỉ số val + test, ONNX parity
     predictions_val.npz   logits/y/sample_ids/signer_ids tập val  -> Thiên phân tích lỗi
     predictions_test.npz  logits/y/sample_ids/signer_ids tập test -> Thiên phân tích lỗi
     model.onnx            mô hình xuất cho Linh (features, mask) -> logits
 
+Chọn checkpoint và early stopping CHỈ theo val macro-F1; test chỉ để báo cáo
+(``--no-test`` để không nạp test, dành cho lần đánh giá test duy nhất ở Bước 10).
+
 Ví dụ:
+    python -m src.train.train --config configs/train_config.yaml
+    python -m src.train.train --config configs/train_config.yaml --epochs 2 --limit 500 --no-onnx   # chạy thử nhanh
     python -m src.train.train --arch lstm   --output-dir artifacts/experiments/lstm_baseline
     python -m src.train.train --arch bilstm --num-layers 2 --output-dir artifacts/experiments/bilstm_l2
 """
@@ -49,6 +54,7 @@ def compute_metrics(
     names = class_names if class_names and len(class_names) == num_classes else [str(i) for i in labels]
     preds = np.argmax(logits, axis=1)
     top3 = np.argsort(logits, axis=1)[:, -3:]
+    top5 = np.argsort(logits, axis=1)[:, -5:]
 
     p_m, r_m, f_m, _ = precision_recall_fscore_support(y_true, preds, labels=labels, average="macro", zero_division=0)
     p_w, r_w, f_w, _ = precision_recall_fscore_support(y_true, preds, labels=labels, average="weighted", zero_division=0)
@@ -67,6 +73,7 @@ def compute_metrics(
         "n": int(len(y_true)),
         "accuracy": round(float(np.mean(preds == y_true)), 4),
         "top3_accuracy": round(float(np.mean([yt in row for yt, row in zip(y_true, top3)])), 4),
+        "top5_accuracy": round(float(np.mean([yt in row for yt, row in zip(y_true, top5)])), 4),
         "macro_precision": round(float(p_m), 4),
         "macro_recall": round(float(r_m), 4),
         "macro_f1": round(float(f_m), 4),
@@ -171,6 +178,9 @@ def train_and_evaluate(
     export_onnx_model: bool = True,
     num_threads: int | None = None,
     verbose: bool = True,
+    grad_clip: float = 1.0,
+    limit: int = 0,
+    evaluate_test: bool = True,
 ) -> dict[str, Any]:
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -185,12 +195,23 @@ def train_and_evaluate(
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     class_names = [c["label"] for c in meta.get("class_list", [])] or None
 
-    splits = {s: load_npz_split(fdir / f"{s}.npz") for s in ("train", "val", "test")}
+    split_names = ("train", "val", "test") if evaluate_test else ("train", "val")
+    splits = {s: load_npz_split(fdir / f"{s}.npz") for s in split_names}
+    if limit and limit > 0:
+        # Chạy thử nhanh: lấy ngẫu nhiên (theo seed) tối đa ``limit`` mẫu mỗi tập
+        rng = np.random.default_rng(seed)
+        for name, d in splits.items():
+            n = len(d["y"])
+            if n > limit:
+                idx = np.sort(rng.choice(n, size=limit, replace=False))
+                splits[name] = {k: (v[idx] if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == n else v)
+                                for k, v in d.items()}
     layout = load_feature_layout(meta) if meta.get("feature_names") else None
     train_ds = VSLFeatureDataset(splits["train"]["X"], splits["train"]["y"], splits["train"].get("mask"), augment=augment, seed=seed,
                                  feature_layout=layout, **(augment_params or {}))
     val_ds = VSLFeatureDataset(splits["val"]["X"], splits["val"]["y"], splits["val"].get("mask"))
-    test_ds = VSLFeatureDataset(splits["test"]["X"], splits["test"]["y"], splits["test"].get("mask"))
+    test_ds = (VSLFeatureDataset(splits["test"]["X"], splits["test"]["y"], splits["test"].get("mask"))
+               if evaluate_test else None)
 
     seq_len = int(train_ds.X.shape[1])
     input_dim = int(train_ds.X.shape[2])
@@ -198,7 +219,7 @@ def train_and_evaluate(
 
     train_loader = make_dataloader(train_ds, batch_size, shuffle=True, seed=seed)
     val_loader = make_dataloader(val_ds, 256, shuffle=False)
-    test_loader = make_dataloader(test_ds, 256, shuffle=False)
+    test_loader = make_dataloader(test_ds, 256, shuffle=False) if test_ds is not None else None
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = build_model(arch, input_dim, num_classes, hidden_dim=hidden_dim, num_layers=num_layers, dropout=dropout).to(device)
@@ -212,8 +233,10 @@ def train_and_evaluate(
         "arch": arch, "hidden_dim": hidden_dim, "num_layers": num_layers, "dropout": dropout,
         "lr": lr, "batch_size": batch_size, "weight_decay": weight_decay,
         "label_smoothing": label_smoothing, "augment": augment, "epochs": epochs,
-        "patience": patience, "seed": seed,
+        "patience": patience, "seed": seed, "grad_clip": grad_clip,
     }
+    if limit:
+        hparams["limit"] = int(limit)
     if augment_params:
         hparams["augment_params"] = dict(augment_params)
     ckpt_path = odir / "best_model.pt"
@@ -231,7 +254,8 @@ def train_and_evaluate(
             logits = model(x, m)
             loss = criterion(logits, y)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            if grad_clip and grad_clip > 0:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), float(grad_clip))
             optimizer.step()
             tr_loss += float(loss.item()) * int(y.size(0))
             tr_correct += int((logits.argmax(1) == y).sum().item())
@@ -249,6 +273,7 @@ def train_and_evaluate(
             "val_loss": round(val_loss, 4),
             "val_acc": val_m["accuracy"],
             "val_macro_f1": val_m["macro_f1"],
+            "val_top5": val_m["top5_accuracy"],
             "elapsed_sec": round(time.time() - t_start, 1),
         }
         history.append(rec)
@@ -268,6 +293,9 @@ def train_and_evaluate(
                     "class_names": class_names,
                     "features_dir": str(fdir),
                     "best_epoch": epoch,
+                    # Cấu hình chuẩn hóa / chuỗi của Phần 2: suy luận phải dùng đúng cấu hình này
+                    "feature_set": (meta.get("config_snapshot") or {}).get("normalization", {}).get("feature_set"),
+                    "feature_config": meta.get("config_snapshot") or meta.get("config"),
                 },
                 ckpt_path,
             )
@@ -290,6 +318,9 @@ def train_and_evaluate(
 
     results: dict[str, Any] = {}
     for split, loader in (("val", val_loader), ("test", test_loader)):
+        if loader is None:
+            results[split] = None
+            continue
         logits, y = predict_logits(model, loader, device)
         results[split] = {"loss": round(_ce_loss(logits, y), 4), **compute_metrics(y, logits, class_names)}
         np.savez_compressed(
@@ -305,7 +336,8 @@ def train_and_evaluate(
     parity = None
     if export_onnx_model:
         export_onnx(model, onnx_path, seq_len=seq_len, input_dim=input_dim)
-        parity = verify_onnx_parity(model, onnx_path, splits["test"]["X"], splits["test"].get("mask", np.ones(splits["test"]["X"].shape[:2], bool)))
+        ps = splits["test"] if evaluate_test else splits["val"]
+        parity = verify_onnx_parity(model, onnx_path, ps["X"], ps.get("mask", np.ones(ps["X"].shape[:2], bool)))
 
     last = history[-1]
     best_rec = history[best["epoch"] - 1]
@@ -334,6 +366,12 @@ def train_and_evaluate(
         "onnx_parity": parity,
     }
     (odir / "train_history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
+    import csv
+
+    with open(odir / "history.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(history[0].keys()))
+        w.writeheader()
+        w.writerows(history)
     (odir / "eval_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return report
 
@@ -355,7 +393,8 @@ def load_train_config(path: str | Path) -> dict[str, Any]:
     for key in ("arch", "hidden_dim", "num_layers", "dropout"):
         if key in model:
             out[key] = model[key]
-    for key in ("epochs", "batch_size", "lr", "weight_decay", "label_smoothing", "patience", "seed", "num_threads"):
+    for key in ("epochs", "batch_size", "lr", "weight_decay", "label_smoothing", "patience", "seed", "num_threads",
+                "grad_clip"):
         if key in train and train[key] is not None:
             out[key] = train[key]
     if "enabled" in aug:
@@ -400,6 +439,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--num-threads", type=int, default=os.cpu_count())
     p.add_argument("--no-onnx", action="store_true")
+    p.add_argument("--grad-clip", type=float, default=1.0, help="Cắt chuẩn gradient (0 = tắt)")
+    p.add_argument("--limit", type=int, default=0, help="Chỉ dùng tối đa N mẫu mỗi tập để chạy thử nhanh (0 = tất cả)")
+    p.add_argument("--no-test", action="store_true",
+                   help="Không nạp/đánh giá tập test (để dành đánh giá test một lần ở Bước 10)")
     return p
 
 
@@ -419,11 +462,14 @@ def main(argv: list[str] | None = None) -> int:
         dropout=a.dropout, weight_decay=a.weight_decay, label_smoothing=a.label_smoothing,
         augment=not a.no_augment, augment_params=augment_params, patience=a.patience, seed=a.seed,
         export_onnx_model=not a.no_onnx, num_threads=a.num_threads,
+        grad_clip=a.grad_clip, limit=a.limit, evaluate_test=not a.no_test,
     )
+    test_txt = ("test=bỏ qua" if r["test"] is None
+                else f"test_acc={r['test']['accuracy']:.4f} test_f1={r['test']['macro_f1']:.4f}")
     print(
         f"[train] {r['run_name']} params={r['num_params']:,} time={r['elapsed_sec']}s best_ep={r['best_epoch']} | "
         f"val_acc={r['val']['accuracy']:.4f} val_f1={r['val']['macro_f1']:.4f} | "
-        f"test_acc={r['test']['accuracy']:.4f} test_f1={r['test']['macro_f1']:.4f} "
+        f"{test_txt} "
         f"| onnx_parity={None if r['onnx_parity'] is None else r['onnx_parity']['passed']}"
     )
     return 0
