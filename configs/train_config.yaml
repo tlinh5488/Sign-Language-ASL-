@@ -15,7 +15,7 @@ data:
   input_dim: 207     # D: pose 75 + 2 tay 63x2 + cổ tay toàn cục 3x2
 
 model:
-  arch: "bilstm"     # lstm | bilstm | bilstm_attn
+  arch: "bigru"      # lstm | bilstm | bilstm_attn | bigru | transformer (bàn giao: bigru, xem docs/so_sanh_mo_hinh_80.md)
   hidden_dim: 128
   num_layers: 2
   dropout: 0.3

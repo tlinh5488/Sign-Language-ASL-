@@ -17,7 +17,7 @@ from src.train import train as train_mod
 
 def test_train_config_maps_to_cli_and_matches_features() -> None:
     cfg = train_mod.load_train_config(REPO_ROOT / "configs/train_config.yaml")
-    assert cfg["arch"] == "bilstm" and cfg["num_layers"] == 2 and cfg["seed"] == 2024
+    assert cfg["arch"] == "bigru" and cfg["num_layers"] == 2 and cfg["seed"] == 2024
     assert cfg["no_augment"] is False and cfg["no_onnx"] is False
     assert set(cfg["augment_params"]) == set(train_mod.AUGMENT_KEYS)
     assert cfg["expected"] == {"num_classes": 80, "seq_len": 48, "input_dim": 207}
