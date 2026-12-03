@@ -249,13 +249,13 @@ Huấn luyện lại trên bộ **80 lớp** (train 10.737 mẫu gồm tăng cư
 | BiLSTM 2 tầng, tắt tăng cường | 707K | 0.968 | 0.875 |
 | **BiLSTM 2 tầng, dropout 0.3 — 3 seed (TB ± std)** | 707K | **0.972 ± 0.004** | **0.878 ± 0.005** |
 
-So sánh thêm BiGRU / Transformer và ablation tăng cường (chỉ trên val, 3 seed): [docs/so_sanh_mo_hinh_80.md](docs/so_sanh_mo_hinh_80.md). BiGRU 2 tầng cho val macro-F1 trung bình 0.979 so với 0.972 của BiLSTM và được chọn để đánh giá test ở bước tiếp theo.
+So sánh thêm BiGRU / Transformer và ablation tăng cường (chỉ trên val, 3 seed): [docs/so_sanh_mo_hinh_80.md](docs/so_sanh_mo_hinh_80.md). BiGRU 2 tầng cho val macro-F1 trung bình 0.979 so với 0.972 của BiLSTM nên được chọn (chỉ theo val), sau đó đánh giá test một lần: [docs/test_eval/README.md](docs/test_eval/README.md).
 
-Mô hình bàn giao (`artifacts/final/`, seed 2024): **test accuracy 0.880, macro-F1 0.884, top-3 0.945**. Giao kèo: `features (B,48,207) float32` + `mask (B,48) bool` → `logits (B,80)`; tên lớp lấy từ `model_card.json`. Bản ONNX khớp PyTorch trên toàn bộ 760 mẫu test (sai khác tối đa 5.2e-6, argmax trùng 100% ở batch 1 và 64). Khoảng cách val → test chủ yếu do một người ký hiệu trong tập test (`vsl2_signer_025`, accuracy 0.70; ba người còn lại 0.93–0.97).
+**Mô hình bàn giao hiện tại (`artifacts/final/`): BiGRU 2 tầng, seed 2024, 543K tham số — test accuracy 0.896, macro-F1 0.901, top-3 0.955** (BiLSTM bàn giao trước đó: 0.880 / 0.884 / 0.945). Giao kèo: `features (B,48,207) float32` + `mask (B,48) bool` → `logits (B,80)`; tên lớp lấy từ `model_card.json`. Bản ONNX khớp PyTorch trên toàn bộ 760 mẫu test (sai khác tối đa 6.2e-06, argmax trùng 100% ở batch 1 và 64). Khoảng cách val → test chủ yếu do một người ký hiệu trong tập test (`vsl2_signer_025`, accuracy 0.73; ba người còn lại 0.94–0.97).
 
 ```powershell
 python scripts/run_hieu_experiments.py --config configs/train_experiments_80.yaml   # chạy lại thí nghiệm 80 lớp (~1 giờ trên CPU 8 nhân)
-python -m src.train.train --config configs/train_config.yaml                       # huấn luyện lại đúng cấu hình bàn giao (seed 2024)
+python -m src.train.train --config configs/train_config.yaml                       # huấn luyện lại đúng cấu hình bàn giao (BiGRU, seed 2024)
 python -m src.train.train --config configs/train_config.yaml --arch transformer --num-layers 3 --output-dir artifacts/experiments/tf   # kiến trúc: lstm | bilstm | bilstm_attn | bigru | transformer
 python -m src.train.train --config configs/train_config.yaml --epochs 2 --limit 500 --no-onnx   # chạy thử nhanh (~5 giây); thêm --no-test để không nạp tập test
 python -m src.train.train --config configs/train_config.yaml --epochs 5 --output-dir artifacts/experiments/thu   # dòng lệnh ghi đè config
@@ -268,7 +268,7 @@ python -m src.train.train --config configs/train_config.yaml --epochs 5 --output
 Hướng dẫn đầy đủ (lệnh chạy, quay video tự kiểm tra, danh sách câu gợi ý, chuẩn bị môi trường): [docs/huong_dan_webcam_phan_4.md](docs/huong_dan_webcam_phan_4.md).
 
 - `src/inference/predictor.py` (`VSLRealtimePredictor`): dùng chung chuẩn hóa và xử lý cửa sổ với Phần 2, lấy tên lớp từ `model_card.json` và báo lỗi nếu số lớp của mô hình không khớp nhãn.
-- Chốt từ theo từng ký hiệu trọn vẹn (hạ tay xuống thì chốt), giống cách tạo mẫu huấn luyện. Kiểm tra trên video ghép câu của 4 người ở tập test: 61/64 từ đúng.
+- Chốt từ theo từng ký hiệu trọn vẹn (hạ tay xuống thì chốt), giống cách tạo mẫu huấn luyện. Kiểm tra trên video ghép câu của 4 người ở tập test: 17/20 câu đúng hoàn toàn.
 - Chỉ chạy trực tiếp bằng webcam: xem lệnh trong hướng dẫn trên.
 - Đo độ chính xác trên video tự quay: `python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded`.
 
