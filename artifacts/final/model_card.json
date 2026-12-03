@@ -1,11 +1,12 @@
 {
-  "model_name": "VSL-30 sign classifier",
-  "source_run": "B_dropout_0.5",
+  "model_name": "VSL-80 sign classifier",
+  "num_classes": 80,
+  "source_run": "C_final_seed2024",
   "hparams": {
     "arch": "bilstm",
-    "num_layers": 3,
+    "num_layers": 2,
     "hidden_dim": 128,
-    "dropout": 0.5,
+    "dropout": 0.3,
     "lr": 0.001,
     "batch_size": 64,
     "weight_decay": 0.0001,
@@ -13,9 +14,9 @@
     "augment": true,
     "epochs": 30,
     "patience": 7,
-    "seed": 42
+    "seed": 2024
   },
-  "num_params": 1089822,
+  "num_params": 707408,
   "onnx": {
     "file": "model.onnx",
     "opset": 17,
@@ -42,21 +43,21 @@
         "dtype": "float32",
         "shape": [
           "batch",
-          30
+          80
         ],
         "note": "Chưa softmax; class_id = argmax"
       }
     },
     "parity_vs_pytorch_on_test": {
-      "n_samples": 309,
+      "n_samples": 760,
       "atol": 0.0001,
       "batch1": {
-        "max_abs_diff": 3.337860107421875e-06,
+        "max_abs_diff": 5.245208740234375e-06,
         "argmax_agreement": 1.0,
         "passed": true
       },
       "batch64": {
-        "max_abs_diff": 3.337860107421875e-06,
+        "max_abs_diff": 5.0067901611328125e-06,
         "argmax_agreement": 1.0,
         "passed": true
       },
@@ -70,49 +71,99 @@
     "seq_len": 48
   },
   "class_names": [
-    "giúp đỡ",
-    "muốn",
-    "tiếp tục",
-    "từ chối",
-    "hứa",
-    "không nên",
-    "không cho",
-    "không quen",
-    "xem",
-    "dỗi",
+    "anh",
     "chị",
-    "ông nội",
-    "ông ngoại",
-    "thông minh",
-    "thơm",
-    "mới",
-    "yếu",
-    "phở",
-    "sữa",
-    "trứng",
-    "kẹo",
-    "gạo",
-    "quả dừa",
-    "con chó",
-    "con mèo",
-    "công viên",
+    "em",
+    "bố",
+    "mẹ",
+    "cô",
+    "cậu",
+    "học sinh",
+    "sinh viên",
     "buổi sáng",
     "buổi trưa",
+    "buổi chiều",
     "buổi tối",
-    "mùa hè"
+    "bây giờ",
+    "ngày",
+    "mùa xuân",
+    "mùa hè",
+    "mùa thu",
+    "mùa đông",
+    "nhà",
+    "nhà trọ",
+    "trường đại học",
+    "công ty",
+    "công viên",
+    "giới thiệu",
+    "cảm ơn",
+    "xin lỗi",
+    "giúp đỡ",
+    "đồng ý",
+    "từ chối",
+    "muốn",
+    "cần",
+    "không cần",
+    "không nên",
+    "có",
+    "đi",
+    "chạy",
+    "dừng lại",
+    "ăn",
+    "uống",
+    "học",
+    "làm bài tập",
+    "làm việc",
+    "đọc",
+    "viết",
+    "nói",
+    "báo cáo",
+    "tìm",
+    "thay đổi",
+    "nghỉ ngơi",
+    "nghe",
+    "cảm thấy",
+    "thích",
+    "sách",
+    "nước",
+    "laptop",
+    "dụng cụ học tập",
+    "mũ bảo hiểm",
+    "cười",
+    "nhầm lẫn",
+    "không quen",
+    "khỏe",
+    "mệt",
+    "đau",
+    "cao (người)",
+    "đẹp (người)",
+    "chăm chỉ",
+    "lười biếng",
+    "giỏi",
+    "dũng cảm",
+    "mạnh",
+    "chậm chạp",
+    "cao (đồ vật)",
+    "đẹp (vật)",
+    "mới",
+    "cũ",
+    "đắt",
+    "dài",
+    "gần",
+    "trễ"
   ],
   "metrics": {
     "val": {
-      "accuracy": 0.9354,
-      "top3_accuracy": 0.9592,
-      "macro_f1": 0.9376,
-      "weighted_f1": 0.935
+      "accuracy": 0.9747,
+      "top3_accuracy": 0.9947,
+      "macro_f1": 0.9775,
+      "weighted_f1": 0.9744
     },
     "test": {
-      "accuracy": 0.8511,
-      "top3_accuracy": 0.9353,
-      "macro_f1": 0.851,
-      "weighted_f1": 0.8493
+      "accuracy": 0.8803,
+      "top3_accuracy": 0.9447,
+      "macro_f1": 0.8844,
+      "weighted_f1": 0.88
     },
     "seed_stability": {
       "seeds": [
@@ -121,16 +172,16 @@
         2024
       ],
       "val_macro_f1": {
-        "mean": 0.9293,
-        "std": 0.0099
+        "mean": 0.9717,
+        "std": 0.0042
       },
       "test_macro_f1": {
-        "mean": 0.8542,
-        "std": 0.0023
+        "mean": 0.8776,
+        "std": 0.0048
       },
       "test_accuracy": {
-        "mean": 0.8533,
-        "std": 0.0016
+        "mean": 0.8746,
+        "std": 0.0041
       }
     }
   }
