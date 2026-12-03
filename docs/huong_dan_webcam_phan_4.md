@@ -1,6 +1,6 @@
 # Hướng dẫn Phần 4 (Linh) — Nhận diện trực tiếp qua webcam
 
-Mô hình dùng: `artifacts/final/model.onnx` (BiLSTM 2 tầng, **80 lớp**, test accuracy 0.880 / macro-F1 0.884 trên video studio). Tên lớp lấy từ `artifacts/final/model_card.json`.
+Mô hình dùng: `artifacts/final/model.onnx` (BiGRU 2 tầng, **80 lớp**, test accuracy 0.896 / macro-F1 0.901 trên video studio; chạy cả video qua đúng pipeline trên 160 video test: accuracy 0.931). Tên lớp lấy từ `artifacts/final/model_card.json`.
 
 ## 1. Lệnh chạy
 
@@ -67,9 +67,9 @@ Chọn từ có F1 cao trên tập test, câu đã kiểm tra bằng `reconstruc
 | sinh viên (8) → đọc (43) → sách (53) | Sinh viên đọc sách. |
 | em (2) → cảm thấy (51) → khỏe (61) | Em cảm thấy khỏe. |
 
-Kết quả kiểm tra (trước khi bỏ chế độ chạy trên file video): ghép video gốc tập test (4 người chưa từng có trong dữ liệu huấn luyện, giữa các từ chèn 15 frame trống) rồi chạy qua cùng bộ suy luận. Kết quả: **17/20 câu đúng hoàn toàn, 61/64 từ đúng (95%)**. Ba lỗi gồm: "buổi tối" thành "dừng lại" (1 người); với người khó nhất (`vsl2_signer_025`), "trường đại học" thành "nhà trọ" và mất từ "đọc". Đây là video studio, nên trên webcam cần đo lại theo mục 2.
+Kết quả kiểm tra với mô hình BiGRU: ghép video gốc tập test (4 người chưa từng có trong dữ liệu huấn luyện, giữa các từ chèn 15 frame trống) rồi chạy qua cùng bộ suy luận và cùng tham số MediaPipe. Kết quả: **17/20 câu đúng hoàn toàn, 60/64 từ đúng (94%)** (BiLSTM cũ: 17/20 câu, 61/64 từ). Các lỗi: mất "buổi tối" (1 người); với người khó nhất (`vsl2_signer_025`), mất "đi", "trường đại học" thành "nhà trọ", và mất "đọc". Đây là video studio, nên trên webcam cần đo lại theo mục 2.
 
-Tránh các từ yếu (test F1 < 0.75): chị, anh, muốn, giỏi, bố, cô, nghe, nói — các ký hiệu này gần giống nhau ở vùng mặt.
+Tránh các từ yếu (test F1 ≤ 0.75): anh, chị, giỏi, cô, mùa xuân, đẹp (vật), thích, nghe — các ký hiệu này gần giống nhau ở vùng mặt.
 
 Giữa hai từ, hạ tay xuống khỏi khung hình khoảng nửa giây để chốt từ.
 

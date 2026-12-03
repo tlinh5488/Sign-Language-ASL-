@@ -1,6 +1,8 @@
 # Kết quả thí nghiệm Giai đoạn 3 (Hiếu)
 
-## Bản 80 lớp — hiện hành (mô hình bàn giao ở `artifacts/final/`)
+## Bản 80 lớp — thí nghiệm BiLSTM
+
+> Mô hình bàn giao hiện tại đã chuyển sang **BiGRU 2 tầng** (so sánh ở [so_sanh_mo_hinh_80.md](so_sanh_mo_hinh_80.md), test ở [test_eval/README.md](test_eval/README.md)). Bảng dưới là các thí nghiệm BiLSTM; "mô hình bàn giao" trong mục này là BiLSTM C_final_seed2024 trước đó.
 
 Dữ liệu: `data/features/` 80 lớp, train 10.737 (gồm tăng cường) / val 751 / test 760, tách biệt người ký hiệu.
 Sinh bởi `python scripts/run_hieu_experiments.py --config configs/train_experiments_80.yaml` (kế hoạch rút gọn 8 lần chạy, CPU). Hình: `docs/figures/hieu_*.png`.

@@ -1,9 +1,10 @@
 {
   "model_name": "VSL-80 sign classifier",
   "num_classes": 80,
-  "source_run": "C_final_seed2024",
+  "source_run": "artifacts/compare_80/bigru_l2_seed2024",
+  "selection": "Bước 9 (docs/so_sanh_mo_hinh_80.md): BiGRU 2 tầng có val macro-F1 trung bình 3 seed cao nhất (0.979 ± 0.002, BiLSTM 0.972 ± 0.004); seed 2024 có val cao nhất. Test chỉ để báo cáo.",
   "hparams": {
-    "arch": "bilstm",
+    "arch": "bigru",
     "num_layers": 2,
     "hidden_dim": 128,
     "dropout": 0.3,
@@ -14,9 +15,10 @@
     "augment": true,
     "epochs": 30,
     "patience": 7,
-    "seed": 2024
+    "seed": 2024,
+    "grad_clip": 1.0
   },
-  "num_params": 707408,
+  "num_params": 542544,
   "onnx": {
     "file": "model.onnx",
     "opset": 17,
@@ -52,12 +54,12 @@
       "n_samples": 760,
       "atol": 0.0001,
       "batch1": {
-        "max_abs_diff": 5.245208740234375e-06,
+        "max_abs_diff": 5.7220458984375e-06,
         "argmax_agreement": 1.0,
         "passed": true
       },
       "batch64": {
-        "max_abs_diff": 5.0067901611328125e-06,
+        "max_abs_diff": 6.198883056640625e-06,
         "argmax_agreement": 1.0,
         "passed": true
       },
@@ -68,7 +70,8 @@
     "must_use": "src.preprocess.normalize.normalize_frame + src.preprocess.sequence.process_realtime_window",
     "feature_meta": "data/features/feature_meta.json",
     "feature_dim": 207,
-    "seq_len": 48
+    "seq_len": 48,
+    "feature_set": "pose_upper+hands"
   },
   "class_names": [
     "anh",
@@ -154,17 +157,20 @@
   ],
   "metrics": {
     "val": {
-      "accuracy": 0.9747,
-      "top3_accuracy": 0.9947,
-      "macro_f1": 0.9775,
-      "weighted_f1": 0.9744
+      "accuracy": 0.9774,
+      "top3_accuracy": 0.9973,
+      "top5_accuracy": 1.0,
+      "macro_f1": 0.9812,
+      "weighted_f1": 0.9775
     },
     "test": {
-      "accuracy": 0.8803,
-      "top3_accuracy": 0.9447,
-      "macro_f1": 0.8844,
-      "weighted_f1": 0.88
+      "accuracy": 0.8961,
+      "top3_accuracy": 0.9553,
+      "top5_accuracy": 0.9632,
+      "macro_f1": 0.901,
+      "weighted_f1": 0.8958
     },
+    "test_evaluated_once_by": "scripts/evaluate.py",
     "seed_stability": {
       "seeds": [
         42,
@@ -172,16 +178,13 @@
         2024
       ],
       "val_macro_f1": {
-        "mean": 0.9717,
-        "std": 0.0042
-      },
-      "test_macro_f1": {
-        "mean": 0.8776,
-        "std": 0.0048
-      },
-      "test_accuracy": {
-        "mean": 0.8746,
-        "std": 0.0041
+        "values": [
+          0.9783,
+          0.9762,
+          0.9812
+        ],
+        "mean": 0.9786,
+        "std": 0.002
       }
     }
   }
