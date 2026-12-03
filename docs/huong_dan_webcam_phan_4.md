@@ -64,7 +64,7 @@ Mở `outputs/webcam_eval/report.md`:
   |---|---|---|
   | ≤ 10 điểm % | Lệch miền nhỏ | Dùng được ngay |
   | 10–20 điểm % | Lệch miền vừa | Bỏ các từ yếu khỏi câu trình bày; so sánh `frame_fix` trên video thật bằng `scripts/crop_experiment.py --video-dir ...` |
-  | > 20 điểm % | Lệch miền lớn | Làm Bước 13 và/hoặc Bước 14 (fine-tune với video tự quay) |
+  | > 20 điểm % | Lệch miền lớn | So sánh `frame_fix` trên video thật (Bước 13), rồi fine-tune bằng video tự quay: [finetune_webcam.md](finetune_webcam.md) |
 
 - **Theo người ký**: nếu chỉ một người thấp, thường do cách ký hoặc khung hình của người đó; xem lại video của họ.
 - **Theo từ**: cột "Tay thấy" thấp (< 0,8) nghĩa là MediaPipe hay mất tay (thiếu sáng, tay ra khỏi khung, tay áo che); sửa môi trường trước khi kết luận mô hình kém.
@@ -106,4 +106,4 @@ Giữa hai từ, hạ tay xuống khỏi khung hình khoảng nửa giây để 
 
 1. Kiểm tra lại mục 4 (ánh sáng, khung hình thấy đủ hai tay), tăng `--conf` nếu chốt nhầm.
 2. Chọn câu chỉ gồm các từ đạt kết quả tốt khi đo ở mục 2.
-3. Nếu độ chính xác trên video tự quay vẫn quá thấp: thêm video tự quay vào dữ liệu và huấn luyện lại (xem `--hybrid` trong `src/data/` và Phần 3).
+3. Nếu độ chính xác trên video tự quay vẫn quá thấp (lệch > 20 điểm % so với test): fine-tune bằng video tự quay theo [finetune_webcam.md](finetune_webcam.md) (`scripts/finetune_webcam.py --cv`, rồi `--train-all`).
