@@ -1,9 +1,9 @@
 """Đo độ chính xác của mô hình bàn giao trên video TỰ QUAY (webcam) — kiểm tra lệch miền
 trước khi trình bày trực tiếp (Phần 3 → Phần 4).
 
-Dùng ĐÚNG pipeline lúc tạo đặc trưng huấn luyện cho từng video trọn vẹn:
-    extract_video_landmarks (MediaPipe Holistic, cùng tham số) -> process_sample (nội suy tay,
-    chuẩn hóa, cắt nghỉ, resample L=48) -> ONNX/PyTorch -> top-k.
+Dùng ĐÚNG pipeline lúc tạo đặc trưng huấn luyện cho từng video trọn vẹn, qua API chung
+``src.inference.classifier.SignClassifier``: extract_video_landmarks (MediaPipe Holistic, cùng
+tham số) -> process_sample (nội suy tay, chuẩn hóa, cắt nghỉ, resample L=48) -> ONNX/PyTorch -> top-k.
 
 Nguồn video (chọn 1):
     --manifest data/manifests/self_manifest.csv   # do src/data/collect_videos.py sinh ra (mặc định)
@@ -24,7 +24,6 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -34,29 +33,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.preprocess.build_features import process_sample  # noqa: E402
-from src.preprocess.extract_landmarks import extract_video_landmarks  # noqa: E402
-
-
-def _softmax(z: np.ndarray) -> np.ndarray:
-    z = z - z.max(axis=-1, keepdims=True)
-    e = np.exp(z)
-    return e / e.sum(axis=-1, keepdims=True)
+from src.inference.classifier import SignClassifier  # noqa: E402
 
 
 def _slug(text: str) -> str:
     from src.data.collect_videos import slugify
 
     return slugify(text)
-
-
-def load_class_names(model_path: Path, meta: dict[str, Any]) -> list[str]:
-    card = model_path.parent / "model_card.json"
-    if card.exists():
-        names = json.loads(card.read_text(encoding="utf-8")).get("class_names")
-        if names:
-            return [str(n) for n in names]
-    return [str(c["label"]) for c in meta.get("class_list", [])]
 
 
 def collect_items(args: argparse.Namespace, class_names: list[str]) -> pd.DataFrame:
@@ -92,33 +75,6 @@ def collect_items(args: argparse.Namespace, class_names: list[str]) -> pd.DataFr
     return df[["video_path", "class_id", "label", "signer_id"]].reset_index(drop=True)
 
 
-class Model:
-    def __init__(self, path: Path) -> None:
-        self.path = path
-        if path.suffix.lower() == ".onnx":
-            import onnxruntime as ort
-
-            self.sess = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
-            self.torch_model = None
-        else:
-            import torch
-
-            from src.train.model import build_model_from_checkpoint
-
-            self.sess = None
-            self.torch_model = build_model_from_checkpoint(torch.load(path, map_location="cpu", weights_only=False))
-
-    def logits(self, X: np.ndarray, mask: np.ndarray) -> np.ndarray:
-        x = X[None].astype(np.float32)
-        m = mask[None].astype(bool)
-        if self.sess is not None:
-            return self.sess.run(None, {"features": x, "mask": m})[0][0]
-        import torch
-
-        with torch.no_grad():
-            return self.torch_model(torch.from_numpy(x), torch.from_numpy(m)).numpy()[0]
-
-
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--model", default="artifacts/final/model.onnx")
@@ -136,12 +92,8 @@ def main(argv: list[str] | None = None) -> int:
 
     model_path = REPO_ROOT / args.model
     meta = json.loads((REPO_ROOT / args.meta).read_text(encoding="utf-8"))
-    cfg = dict(meta.get("config_snapshot") or meta.get("config") or {})
-    # Tham số Holistic lấy đúng như lúc trích landmark huấn luyện
-    pre_cfg = yaml.safe_load((REPO_ROOT / "configs/preprocess_config.yaml").read_text(encoding="utf-8"))
-    hcfg = cfg.get("holistic") or pre_cfg.get("holistic", {}) or {}
-    class_names = load_class_names(model_path, meta)
-    model = Model(model_path)
+    clf = SignClassifier(model_path, REPO_ROOT / args.meta)
+    class_names = clf.class_names
 
     meta_labels = [str(c["label"]) for c in meta.get("class_list", [])]
     if meta_labels and [n.lower() for n in class_names] != [n.lower() for n in meta_labels]:
@@ -160,16 +112,8 @@ def main(argv: list[str] | None = None) -> int:
     for i, r in items.iterrows():
         vp = Path(r.video_path)
         vp = vp if vp.is_absolute() else REPO_ROOT / vp
-        raw = extract_video_landmarks(
-            vp,
-            model_complexity=int(hcfg.get("model_complexity", 1)),
-            min_detection_confidence=float(hcfg.get("min_detection_confidence", 0.4)),
-            min_tracking_confidence=float(hcfg.get("min_tracking_confidence", 0.4)),
-            min_side=hcfg.get("min_side", 0),
-            max_side=hcfg.get("max_side", 640),
-        )
-        X, mask, info = process_sample(raw, cfg)
-        prob = _softmax(model.logits(X, mask))
+        X, mask, info = clf.features_from_raw(clf.extract(vp))
+        prob = clf.predict_proba(X, mask)
         top = np.argsort(prob)[::-1][: args.top_k]
         rows.append({
             "video_path": str(r.video_path), "signer_id": r.signer_id, "class_id": int(r.class_id),
