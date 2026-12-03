@@ -1,295 +1,752 @@
 ﻿sample_id,video_path,label,class_id,signer_id,source,split,is_augmented,parent_sample_id,aug_type,fps,num_frames,duration_sec,width,height,is_valid
-vsl2_chi_003417,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Chị/003417.mp4,chị,10,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_chi_015017,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Chị/015017.mp4,chị,10,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
-vsl2_con_cho_004036,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Con chó/004036.mp4,con chó,23,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_con_cho_022107,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Con chó/022107.mp4,con chó,23,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
-vsl2_con_cho_022390,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Con chó/022390.mp4,con chó,23,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
-vsl2_con_meo_004039,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Con mèo/004039.mp4,con mèo,24,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_cong_vien_009673,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Công viên/009673.mp4,công viên,25,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_cong_vien_019562,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Công viên/019562.mp4,công viên,25,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_doi_015877,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dỗi/015877.mp4,dỗi,9,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,45,1.8,224,224,True
-vsl2_giup_do_015602,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Giúp đỡ/015602.mp4,giúp đỡ,0,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,83,3.32,224,224,True
-vsl2_giup_do_015603,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Giúp đỡ/015603.mp4,giúp đỡ,0,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
-vsl2_khong_cho_010357,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không cho/010357.mp4,không cho,6,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_khong_cho_015922,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không cho/015922.mp4,không cho,6,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_khong_cho_015924,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không cho/015924.mp4,không cho,6,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_khong_cho_022175,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không cho/022175.mp4,không cho,6,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_khong_nen_004180,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không nên/004180.mp4,không nên,5,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
-vsl2_khong_nen_022377,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không nên/022377.mp4,không nên,5,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
-vsl2_khong_quen_010351,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không quen/010351.mp4,không quen,7,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,80,3.2,224,224,True
-vsl2_khong_quen_015914,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không quen/015914.mp4,không quen,7,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_keo_003662,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Kẹo/003662.mp4,kẹo,20,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_keo_009847,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Kẹo/009847.mp4,kẹo,20,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_keo_009848,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Kẹo/009848.mp4,kẹo,20,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_keo_021826,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Kẹo/021826.mp4,kẹo,20,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,78,3.12,224,224,True
-vsl2_muon_003835,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Muốn/003835.mp4,muốn,1,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_muon_010017,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Muốn/010017.mp4,muốn,1,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_muon_015505,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Muốn/015505.mp4,muốn,1,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_mua_he_003516,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa hè/003516.mp4,mùa hè,29,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_mua_he_021556,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa hè/021556.mp4,mùa hè,29,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
-vsl2_mua_he_022340,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa hè/022340.mp4,mùa hè,29,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_moi_021985,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mới/021985.mp4,mới,15,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
-vsl2_pho_009835,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Phở/009835.mp4,phở,17,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_pho_015293,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Phở/015293.mp4,phở,17,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_pho_015294,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Phở/015294.mp4,phở,17,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_sua_003680,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Sữa/003680.mp4,sữa,18,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_thong_minh_010202,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Thông minh/010202.mp4,thông minh,13,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_thong_minh_015746,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Thông minh/015746.mp4,thông minh,13,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_thom_015644,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Thơm/015644.mp4,thơm,14,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_thom_015648,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Thơm/015648.mp4,thơm,14,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,48,1.92,224,224,True
-vsl2_tiep_tuc_010052,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Tiếp tục/010052.mp4,tiếp tục,2,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
-vsl2_tiep_tuc_021926,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Tiếp tục/021926.mp4,tiếp tục,2,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_tiep_tuc_022373,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Tiếp tục/022373.mp4,tiếp tục,2,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_trung_009843,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Trứng/009843.mp4,trứng,19,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_trung_015301,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Trứng/015301.mp4,trứng,19,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_tu_choi_010063,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Từ chối/010063.mp4,từ chối,3,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
-vsl2_tu_choi_015576,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Từ chối/015576.mp4,từ chối,3,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_tu_choi_015578,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Từ chối/015578.mp4,từ chối,3,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
-vsl2_xem_004130,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Xem/004130.mp4,xem,8,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_xem_015862,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Xem/015862.mp4,xem,8,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_xem_015863,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Xem/015863.mp4,xem,8,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_xem_015864,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Xem/015864.mp4,xem,8,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_yeu_003989,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Yếu/003989.mp4,yếu,16,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_yeu_022083,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Yếu/022083.mp4,yếu,16,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
-vsl2_ong_ngoai_010297,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ông ngoại/010297.mp4,ông ngoại,12,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,80,3.2,224,224,True
-vsl2_ong_noi_004115,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ông nội/004115.mp4,ông nội,11,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_ong_noi_015850,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ông nội/015850.mp4,ông nội,11,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_ong_noi_022143,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ông nội/022143.mp4,ông nội,11,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,83,3.32,224,224,True
-vsl2_buoi_sang_003596,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/003596.mp4,buổi sáng,26,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_buoi_sang_003597,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/003597.mp4,buổi sáng,26,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
-vsl2_buoi_sang_009779,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/009779.mp4,buổi sáng,26,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_buoi_sang_009780,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/009780.mp4,buổi sáng,26,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_buoi_sang_015228,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/015228.mp4,buổi sáng,26,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
-vsl2_buoi_sang_015229,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/015229.mp4,buổi sáng,26,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_buoi_sang_021594,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/021594.mp4,buổi sáng,26,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_buoi_sang_021694,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/021694.mp4,buổi sáng,26,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
-vsl2_buoi_trua_003598,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/003598.mp4,buổi trưa,27,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_buoi_trua_003599,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/003599.mp4,buổi trưa,27,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
-vsl2_buoi_trua_009781,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/009781.mp4,buổi trưa,27,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
-vsl2_buoi_trua_009782,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/009782.mp4,buổi trưa,27,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_buoi_trua_015230,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/015230.mp4,buổi trưa,27,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_buoi_trua_015231,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/015231.mp4,buổi trưa,27,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_buoi_trua_021595,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/021595.mp4,buổi trưa,27,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_buoi_trua_021695,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/021695.mp4,buổi trưa,27,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_buoi_toi_003602,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/003602.mp4,buổi tối,28,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_buoi_toi_003603,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/003603.mp4,buổi tối,28,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
-vsl2_buoi_toi_009785,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/009785.mp4,buổi tối,28,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_buoi_toi_009786,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/009786.mp4,buổi tối,28,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_buoi_toi_015234,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/015234.mp4,buổi tối,28,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_buoi_toi_015235,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/015235.mp4,buổi tối,28,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_buoi_toi_021597,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/021597.mp4,buổi tối,28,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_buoi_toi_021697,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/021697.mp4,buổi tối,28,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_chi_003418,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/003418.mp4,chị,10,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_chi_003419,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/003419.mp4,chị,10,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_chi_009600,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/009600.mp4,chị,10,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
-vsl2_chi_009601,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/009601.mp4,chị,10,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
-vsl2_chi_015014,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/015014.mp4,chị,10,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,77,3.08,224,224,True
-vsl2_chi_015015,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/015015.mp4,chị,10,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_chi_015016,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/015016.mp4,chị,10,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
-vsl2_chi_019486,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/019486.mp4,chị,10,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,48,1.92,224,224,True
-vsl2_chi_019487,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/019487.mp4,chị,10,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_chi_021508,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/021508.mp4,chị,10,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_chi_021608,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/021608.mp4,chị,10,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_con_cho_004037,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con chó/004037.mp4,con chó,23,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_con_cho_010218,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con chó/010218.mp4,con chó,23,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,76,3.04,224,224,True
-vsl2_con_cho_010219,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con chó/010219.mp4,con chó,23,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
-vsl2_con_cho_015762,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con chó/015762.mp4,con chó,23,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_con_cho_015763,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con chó/015763.mp4,con chó,23,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_con_cho_022207,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con chó/022207.mp4,con chó,23,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_con_cho_022348,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con chó/022348.mp4,con chó,23,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_con_meo_004038,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con mèo/004038.mp4,con mèo,24,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
-vsl2_con_meo_010220,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con mèo/010220.mp4,con mèo,24,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
-vsl2_con_meo_010221,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con mèo/010221.mp4,con mèo,24,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_con_meo_015764,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con mèo/015764.mp4,con mèo,24,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_con_meo_015765,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con mèo/015765.mp4,con mèo,24,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_con_meo_022108,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con mèo/022108.mp4,con mèo,24,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_con_meo_022208,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Con mèo/022208.mp4,con mèo,24,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,76,3.04,224,224,True
-vsl2_cong_vien_003491,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/003491.mp4,công viên,25,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_cong_vien_003492,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/003492.mp4,công viên,25,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_cong_vien_009672,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/009672.mp4,công viên,25,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_cong_vien_015102,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/015102.mp4,công viên,25,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_cong_vien_015103,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/015103.mp4,công viên,25,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
-vsl2_cong_vien_019561,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/019561.mp4,công viên,25,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
-vsl2_cong_vien_021544,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/021544.mp4,công viên,25,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_cong_vien_021644,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/021644.mp4,công viên,25,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_doi_004143,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dỗi/004143.mp4,dỗi,9,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_doi_004144,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dỗi/004144.mp4,dỗi,9,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_doi_010316,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dỗi/010316.mp4,dỗi,9,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_doi_010317,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dỗi/010317.mp4,dỗi,9,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_doi_015876,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dỗi/015876.mp4,dỗi,9,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
-vsl2_doi_022155,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dỗi/022155.mp4,dỗi,9,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_doi_022255,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dỗi/022255.mp4,dỗi,9,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_giup_do_003904,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/003904.mp4,giúp đỡ,0,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
-vsl2_giup_do_003905,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/003905.mp4,giúp đỡ,0,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_giup_do_010083,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/010083.mp4,giúp đỡ,0,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,82,3.28,224,224,True
-vsl2_giup_do_010084,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/010084.mp4,giúp đỡ,0,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,79,3.16,224,224,True
-vsl2_giup_do_015601,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/015601.mp4,giúp đỡ,0,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_giup_do_015604,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/015604.mp4,giúp đỡ,0,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
-vsl2_giup_do_021942,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/021942.mp4,giúp đỡ,0,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_giup_do_022042,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/022042.mp4,giúp đỡ,0,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_gao_003643,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gạo/003643.mp4,gạo,21,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
-vsl2_gao_003644,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gạo/003644.mp4,gạo,21,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_gao_009827,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gạo/009827.mp4,gạo,21,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_gao_009828,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gạo/009828.mp4,gạo,21,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_gao_015283,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gạo/015283.mp4,gạo,21,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_gao_015284,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gạo/015284.mp4,gạo,21,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_gao_021717,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gạo/021717.mp4,gạo,21,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
-vsl2_gao_021817,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gạo/021817.mp4,gạo,21,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,83,3.32,224,224,True
-vsl2_hua_003889,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Hứa/003889.mp4,hứa,4,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_hua_003890,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Hứa/003890.mp4,hứa,4,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_hua_010069,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Hứa/010069.mp4,hứa,4,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_hua_010070,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Hứa/010070.mp4,hứa,4,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_hua_015584,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Hứa/015584.mp4,hứa,4,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
-vsl2_hua_015585,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Hứa/015585.mp4,hứa,4,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
-vsl2_hua_021935,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Hứa/021935.mp4,hứa,4,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_hua_022035,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Hứa/022035.mp4,hứa,4,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_khong_cho_004183,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cho/004183.mp4,không cho,6,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_khong_cho_004184,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cho/004184.mp4,không cho,6,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
-vsl2_khong_cho_010356,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cho/010356.mp4,không cho,6,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
-vsl2_khong_cho_015920,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cho/015920.mp4,không cho,6,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_khong_cho_015921,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cho/015921.mp4,không cho,6,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_khong_cho_015923,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cho/015923.mp4,không cho,6,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
-vsl2_khong_cho_022275,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cho/022275.mp4,không cho,6,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_khong_nen_004179,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/004179.mp4,không nên,5,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_khong_nen_010352,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/010352.mp4,không nên,5,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_khong_nen_010353,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/010353.mp4,không nên,5,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_khong_nen_015916,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/015916.mp4,không nên,5,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
-vsl2_khong_nen_015917,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/015917.mp4,không nên,5,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
-vsl2_khong_nen_022173,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/022173.mp4,không nên,5,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_khong_nen_022273,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/022273.mp4,không nên,5,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_khong_nen_022335,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/022335.mp4,không nên,5,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,77,3.08,224,224,True
-vsl2_khong_quen_004177,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/004177.mp4,không quen,7,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_khong_quen_004178,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/004178.mp4,không quen,7,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
-vsl2_khong_quen_010350,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/010350.mp4,không quen,7,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,80,3.2,224,224,True
-vsl2_khong_quen_015915,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/015915.mp4,không quen,7,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_khong_quen_022172,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/022172.mp4,không quen,7,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_khong_quen_022272,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/022272.mp4,không quen,7,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,82,3.28,224,224,True
-vsl2_keo_003661,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Kẹo/003661.mp4,kẹo,20,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_keo_003663,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Kẹo/003663.mp4,kẹo,20,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
-vsl2_keo_015304,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Kẹo/015304.mp4,kẹo,20,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_keo_015305,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Kẹo/015305.mp4,kẹo,20,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
-vsl2_keo_021726,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Kẹo/021726.mp4,kẹo,20,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_muon_003833,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/003833.mp4,muốn,1,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_muon_003834,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/003834.mp4,muốn,1,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_muon_010016,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/010016.mp4,muốn,1,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_muon_015504,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/015504.mp4,muốn,1,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
-vsl2_muon_015506,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/015506.mp4,muốn,1,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_muon_015507,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/015507.mp4,muốn,1,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
-vsl2_muon_015508,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/015508.mp4,muốn,1,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
-vsl2_muon_015509,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/015509.mp4,muốn,1,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
-vsl2_muon_021909,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/021909.mp4,muốn,1,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_muon_022009,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/022009.mp4,muốn,1,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_mua_he_003515,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/003515.mp4,mùa hè,29,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_mua_he_009696,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/009696.mp4,mùa hè,29,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_mua_he_009697,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/009697.mp4,mùa hè,29,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
-vsl2_mua_he_015128,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/015128.mp4,mùa hè,29,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_mua_he_015129,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/015129.mp4,mùa hè,29,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_mua_he_015130,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/015130.mp4,mùa hè,29,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
-vsl2_mua_he_015131,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/015131.mp4,mùa hè,29,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
-vsl2_mua_he_019588,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/019588.mp4,mùa hè,29,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
-vsl2_mua_he_019589,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/019589.mp4,mùa hè,29,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
-vsl2_mua_he_019590,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/019590.mp4,mùa hè,29,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
-vsl2_mua_he_019591,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/019591.mp4,mùa hè,29,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
-vsl2_mua_he_021656,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/021656.mp4,mùa hè,29,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_mua_he_022382,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/022382.mp4,mùa hè,29,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_moi_003992,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/003992.mp4,mới,15,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_moi_003993,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/003993.mp4,mới,15,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_moi_010172,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/010172.mp4,mới,15,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_moi_010173,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/010173.mp4,mới,15,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_moi_015713,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/015713.mp4,mới,15,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
-vsl2_moi_015714,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/015714.mp4,mới,15,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,48,1.92,224,224,True
-vsl2_moi_022085,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/022085.mp4,mới,15,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_pho_003651,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Phở/003651.mp4,phở,17,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_pho_003652,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Phở/003652.mp4,phở,17,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_pho_009836,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Phở/009836.mp4,phở,17,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_pho_015295,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Phở/015295.mp4,phở,17,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_pho_021721,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Phở/021721.mp4,phở,17,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_pho_021821,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Phở/021821.mp4,phở,17,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
-vsl2_qua_dua_004096,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Quả dừa/004096.mp4,quả dừa,22,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_qua_dua_004097,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Quả dừa/004097.mp4,quả dừa,22,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_qua_dua_010278,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Quả dừa/010278.mp4,quả dừa,22,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_qua_dua_010279,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Quả dừa/010279.mp4,quả dừa,22,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_qua_dua_015831,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Quả dừa/015831.mp4,quả dừa,22,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_qua_dua_015832,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Quả dừa/015832.mp4,quả dừa,22,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
-vsl2_qua_dua_022136,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Quả dừa/022136.mp4,quả dừa,22,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_qua_dua_022236,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Quả dừa/022236.mp4,quả dừa,22,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_sua_003681,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sữa/003681.mp4,sữa,18,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_sua_009865,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sữa/009865.mp4,sữa,18,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_sua_009866,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sữa/009866.mp4,sữa,18,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_sua_009867,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sữa/009867.mp4,sữa,18,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_sua_015327,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sữa/015327.mp4,sữa,18,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_sua_015328,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sữa/015328.mp4,sữa,18,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_sua_021735,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sữa/021735.mp4,sữa,18,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_sua_021835,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sữa/021835.mp4,sữa,18,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
-vsl2_thong_minh_004020,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thông minh/004020.mp4,thông minh,13,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_thong_minh_004021,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thông minh/004021.mp4,thông minh,13,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_thong_minh_010203,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thông minh/010203.mp4,thông minh,13,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_thong_minh_015745,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thông minh/015745.mp4,thông minh,13,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_thong_minh_021999,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thông minh/021999.mp4,thông minh,13,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_thong_minh_022099,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thông minh/022099.mp4,thông minh,13,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_thom_003940,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/003940.mp4,thơm,14,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_thom_003941,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/003941.mp4,thơm,14,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
-vsl2_thom_010119,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/010119.mp4,thơm,14,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_thom_010120,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/010120.mp4,thơm,14,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_thom_015643,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/015643.mp4,thơm,14,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_thom_015645,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/015645.mp4,thơm,14,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_thom_015646,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/015646.mp4,thơm,14,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_thom_015647,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/015647.mp4,thơm,14,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
-vsl2_thom_021959,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/021959.mp4,thơm,14,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_thom_022059,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/022059.mp4,thơm,14,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
-vsl2_thom_022341,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/022341.mp4,thơm,14,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_thom_022383,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thơm/022383.mp4,thơm,14,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
-vsl2_tiep_tuc_003871,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tiếp tục/003871.mp4,tiếp tục,2,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
-vsl2_tiep_tuc_003872,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tiếp tục/003872.mp4,tiếp tục,2,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_tiep_tuc_010051,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tiếp tục/010051.mp4,tiếp tục,2,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_tiep_tuc_015561,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tiếp tục/015561.mp4,tiếp tục,2,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
-vsl2_tiep_tuc_015562,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tiếp tục/015562.mp4,tiếp tục,2,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
-vsl2_tiep_tuc_015563,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tiếp tục/015563.mp4,tiếp tục,2,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
-vsl2_tiep_tuc_015564,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tiếp tục/015564.mp4,tiếp tục,2,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
-vsl2_tiep_tuc_022026,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tiếp tục/022026.mp4,tiếp tục,2,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_tiep_tuc_022331,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tiếp tục/022331.mp4,tiếp tục,2,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_trung_003657,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trứng/003657.mp4,trứng,19,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_trung_003658,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trứng/003658.mp4,trứng,19,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_trung_009842,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trứng/009842.mp4,trứng,19,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_trung_009844,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trứng/009844.mp4,trứng,19,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_trung_015300,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trứng/015300.mp4,trứng,19,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_trung_021724,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trứng/021724.mp4,trứng,19,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_trung_021824,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trứng/021824.mp4,trứng,19,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
-vsl2_tu_choi_003883,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/003883.mp4,từ chối,3,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
-vsl2_tu_choi_003884,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/003884.mp4,từ chối,3,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_tu_choi_010064,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/010064.mp4,từ chối,3,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
-vsl2_tu_choi_015577,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/015577.mp4,từ chối,3,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_tu_choi_015579,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/015579.mp4,từ chối,3,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_tu_choi_021932,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/021932.mp4,từ chối,3,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_tu_choi_022032,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/022032.mp4,từ chối,3,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
-vsl2_tu_choi_022337,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/022337.mp4,từ chối,3,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_tu_choi_022379,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/022379.mp4,từ chối,3,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
-vsl2_xem_004131,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xem/004131.mp4,xem,8,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
-vsl2_xem_010304,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xem/010304.mp4,xem,8,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_xem_010305,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xem/010305.mp4,xem,8,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
-vsl2_xem_015865,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xem/015865.mp4,xem,8,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
-vsl2_xem_022149,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xem/022149.mp4,xem,8,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
-vsl2_xem_022249,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xem/022249.mp4,xem,8,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
-vsl2_yeu_003988,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Yếu/003988.mp4,yếu,16,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_yeu_010168,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Yếu/010168.mp4,yếu,16,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,77,3.08,224,224,True
-vsl2_yeu_010169,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Yếu/010169.mp4,yếu,16,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,86,3.44,224,224,True
-vsl2_yeu_015709,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Yếu/015709.mp4,yếu,16,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_yeu_015710,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Yếu/015710.mp4,yếu,16,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
-vsl2_yeu_021983,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Yếu/021983.mp4,yếu,16,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,76,3.04,224,224,True
-vsl2_ong_ngoai_004119,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông ngoại/004119.mp4,ông ngoại,12,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_ong_ngoai_004120,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông ngoại/004120.mp4,ông ngoại,12,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
-vsl2_ong_ngoai_004121,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông ngoại/004121.mp4,ông ngoại,12,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
-vsl2_ong_ngoai_004122,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông ngoại/004122.mp4,ông ngoại,12,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
-vsl2_ong_ngoai_010296,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông ngoại/010296.mp4,ông ngoại,12,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,76,3.04,224,224,True
-vsl2_ong_ngoai_015854,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông ngoại/015854.mp4,ông ngoại,12,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
-vsl2_ong_ngoai_015855,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông ngoại/015855.mp4,ông ngoại,12,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_ong_ngoai_022145,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông ngoại/022145.mp4,ông ngoại,12,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,88,3.52,224,224,True
-vsl2_ong_ngoai_022245,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông ngoại/022245.mp4,ông ngoại,12,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,109,4.36,224,224,True
-vsl2_ong_noi_004111,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông nội/004111.mp4,ông nội,11,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_ong_noi_004112,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông nội/004112.mp4,ông nội,11,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
-vsl2_ong_noi_004113,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông nội/004113.mp4,ông nội,11,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
-vsl2_ong_noi_004114,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông nội/004114.mp4,ông nội,11,vsl2_signer_006,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
-vsl2_ong_noi_010292,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông nội/010292.mp4,ông nội,11,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
-vsl2_ong_noi_010293,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông nội/010293.mp4,ông nội,11,vsl2_signer_013,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
-vsl2_ong_noi_015851,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông nội/015851.mp4,ông nội,11,vsl2_signer_020,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
-vsl2_ong_noi_022243,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ông nội/022243.mp4,ông nội,11,vsl2_signer_025,kaggle_vsl_v2,val,False,,,25.0,83,3.32,224,224,True
+vsl2_anh_000000,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Anh/000000.mp4,anh,0,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_anh_011354,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Anh/011354.mp4,anh,0,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_buoi_chieu_000194,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Buổi chiều/000194.mp4,buổi chiều,11,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_buoi_chieu_001056,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Buổi chiều/001056.mp4,buổi chiều,11,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_buoi_trua_000192,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Buổi trưa/000192.mp4,buổi trưa,10,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_buoi_trua_001053,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Buổi trưa/001053.mp4,buổi trưa,10,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_buoi_trua_001054,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Buổi trưa/001054.mp4,buổi trưa,10,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_buoi_trua_011718,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Buổi trưa/011718.mp4,buổi trưa,10,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_buoi_toi_000197,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Buổi tối/000197.mp4,buổi tối,12,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_buoi_toi_001057,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Buổi tối/001057.mp4,buổi tối,12,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_bay_gio_000200,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Bây giờ/000200.mp4,bây giờ,13,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_bay_gio_001059,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Bây giờ/001059.mp4,bây giờ,13,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_bay_gio_011727,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Bây giờ/011727.mp4,bây giờ,13,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,35,1.4,224,224,True
+vsl2_bo_012339,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Bố/012339.mp4,bố,3,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_bo_012340,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Bố/012340.mp4,bố,3,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
+vsl2_cao_nguoi_000827,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cao (người)/000827.mp4,cao (người),64,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_cao_nguoi_012466,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cao (người)/012466.mp4,cao (người),64,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_cao_nguoi_016827,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cao (người)/016827.mp4,cao (người),64,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_cham_chi_012491,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Chăm chỉ/012491.mp4,chăm chỉ,66,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
+vsl2_chay_016759,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Chạy/016759.mp4,chạy,36,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,81,3.24,224,224,True
+vsl2_cham_chap_000554,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Chậm chạp/000554.mp4,chậm chạp,71,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_cham_chap_016557,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Chậm chạp/016557.mp4,chậm chạp,71,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,80,3.2,224,224,True
+vsl2_chi_011363,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Chị/011363.mp4,chị,1,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_chi_011365,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Chị/011365.mp4,chị,1,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_co_000520,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Có/000520.mp4,có,34,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_co_000014,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cô/000014.mp4,cô,5,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_co_011400,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cô/011400.mp4,cô,5,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_cong_ty_016086,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Công ty/016086.mp4,công ty,22,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_cuoi_000746,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cười/000746.mp4,cười,58,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_cam_thay_000479,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cảm thấy/000479.mp4,cảm thấy,51,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_cam_thay_012035,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cảm thấy/012035.mp4,cảm thấy,51,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_cam_thay_012036,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cảm thấy/012036.mp4,cảm thấy,51,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_cam_thay_016481,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cảm thấy/016481.mp4,cảm thấy,51,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_cam_on_012044,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cảm ơn/012044.mp4,cảm ơn,25,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_can_001332,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cần/001332.mp4,cần,31,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_cau_011381,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cậu/011381.mp4,cậu,6,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_cau_011384,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cậu/011384.mp4,cậu,6,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_cau_011385,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Cậu/011385.mp4,cậu,6,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_dai_001667,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dài/001667.mp4,dài,77,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_dai_016824,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dài/016824.mp4,dài,77,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_dung_cam_000858,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dũng cảm/000858.mp4,dũng cảm,69,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dung_cam_012505,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dũng cảm/012505.mp4,dũng cảm,69,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_dung_cu_hoc_tap_001138,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dụng cụ học tập/001138.mp4,dụng cụ học tập,56,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_dung_cu_hoc_tap_011812,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dụng cụ học tập/011812.mp4,dụng cụ học tập,56,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,87,3.48,224,224,True
+vsl2_dung_lai_000452,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dừng lại/000452.mp4,dừng lại,37,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_dung_lai_012003,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dừng lại/012003.mp4,dừng lại,37,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_dung_lai_016457,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Dừng lại/016457.mp4,dừng lại,37,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_em_011369,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Em/011369.mp4,em,2,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_em_011371,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Em/011371.mp4,em,2,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_em_011373,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Em/011373.mp4,em,2,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,48,1.92,224,224,True
+vsl2_giup_do_001357,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Giúp đỡ/001357.mp4,giúp đỡ,27,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_giup_do_001358,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Giúp đỡ/001358.mp4,giúp đỡ,27,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_giup_do_012071,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Giúp đỡ/012071.mp4,giúp đỡ,27,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_gioi_000846,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Giỏi/000846.mp4,giỏi,68,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_gioi_012488,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Giỏi/012488.mp4,giỏi,68,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_gioi_thieu_001284,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Giới thiệu/001284.mp4,giới thiệu,24,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_gioi_thieu_011979,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Giới thiệu/011979.mp4,giới thiệu,24,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_gan_012227,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Gần/012227.mp4,gần,78,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_gan_016628,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Gần/016628.mp4,gần,78,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_hoc_000749,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Học/000749.mp4,học,40,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_hoc_012379,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Học/012379.mp4,học,40,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_hoc_sinh_011920,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Học sinh/011920.mp4,học sinh,7,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_khong_can_000789,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không cần/000789.mp4,không cần,32,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_khong_can_012422,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không cần/012422.mp4,không cần,32,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_khong_nen_000787,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không nên/000787.mp4,không nên,33,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_khong_quen_001633,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không quen/001633.mp4,không quen,60,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_khong_quen_016790,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không quen/016790.mp4,không quen,60,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_khong_quen_016791,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Không quen/016791.mp4,không quen,60,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_khoe_000838,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Khỏe/000838.mp4,khỏe,61,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_khoe_000839,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Khỏe/000839.mp4,khỏe,61,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_lam_bai_tap_000491,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Làm bài tập/000491.mp4,làm bài tập,41,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_lam_viec_012007,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Làm việc/012007.mp4,làm việc,42,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_luoi_bieng_012492,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Lười biếng/012492.mp4,lười biếng,67,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_luoi_bieng_012494,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Lười biếng/012494.mp4,lười biếng,67,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_mua_he_000107,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa hè/000107.mp4,mùa hè,16,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_mua_he_000961,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa hè/000961.mp4,mùa hè,16,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_mua_he_011621,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa hè/011621.mp4,mùa hè,16,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_mua_thu_000108,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa thu/000108.mp4,mùa thu,17,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_mua_thu_000109,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa thu/000109.mp4,mùa thu,17,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_mua_thu_011624,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa thu/011624.mp4,mùa thu,17,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_mua_thu_016114,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa thu/016114.mp4,mùa thu,17,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_mua_xuan_000103,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mùa xuân/000103.mp4,mùa xuân,15,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_mu_bao_hiem_001201,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mũ bảo hiểm/001201.mp4,mũ bảo hiểm,57,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,76,3.04,224,224,True
+vsl2_mu_bao_hiem_011881,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mũ bảo hiểm/011881.mp4,mũ bảo hiểm,57,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,86,3.44,224,224,True
+vsl2_mu_bao_hiem_016356,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mũ bảo hiểm/016356.mp4,mũ bảo hiểm,57,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,79,3.16,224,224,True
+vsl2_manh_012145,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mạnh/012145.mp4,mạnh,70,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_me_001562,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mẹ/001562.mp4,mẹ,4,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_me_001563,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mẹ/001563.mp4,mẹ,4,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,45,1.8,224,224,True
+vsl2_me_016718,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mẹ/016718.mp4,mẹ,4,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_met_001683,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mệt/001683.mp4,mệt,62,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_moi_012175,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mới/012175.mp4,mới,74,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_moi_012176,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Mới/012176.mp4,mới,74,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_nghe_000419,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nghe/000419.mp4,nghe,50,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_nghe_001272,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nghe/001272.mp4,nghe,50,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_nghe_001273,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nghe/001273.mp4,nghe,50,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_nghi_ngoi_000517,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nghỉ ngơi/000517.mp4,nghỉ ngơi,49,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_ngay_001034,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ngày/001034.mp4,ngày,14,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_ngay_001036,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ngày/001036.mp4,ngày,14,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_ngay_011696,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ngày/011696.mp4,ngày,14,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_ngay_011700,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ngày/011700.mp4,ngày,14,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_ngay_016187,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ngày/016187.mp4,ngày,14,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_nha_016084,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nhà/016084.mp4,nhà,19,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_nha_tro_000953,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nhà trọ/000953.mp4,nhà trọ,20,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_nha_tro_011608,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nhà trọ/011608.mp4,nhà trọ,20,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,82,3.28,224,224,True
+vsl2_nha_tro_016104,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nhà trọ/016104.mp4,nhà trọ,20,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_noi_001293,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nói/001293.mp4,nói,45,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_nuoc_000266,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nước/000266.mp4,nước,54,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_nuoc_000267,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nước/000267.mp4,nước,54,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,88,3.52,224,224,True
+vsl2_nuoc_011799,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nước/011799.mp4,nước,54,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_nuoc_016282,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Nước/016282.mp4,nước,54,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_sinh_vien_001234,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Sinh viên/001234.mp4,sinh viên,8,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_sinh_vien_011922,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Sinh viên/011922.mp4,sinh viên,8,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_sinh_vien_016390,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Sinh viên/016390.mp4,sinh viên,8,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_sach_001141,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Sách/001141.mp4,sách,53,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_sach_011814,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Sách/011814.mp4,sách,53,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_sach_011815,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Sách/011815.mp4,sách,53,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_sach_016296,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Sách/016296.mp4,sách,53,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_thich_000503,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Thích/000503.mp4,thích,52,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_thich_001354,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Thích/001354.mp4,thích,52,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_thich_016506,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Thích/016506.mp4,thích,52,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_tre_000608,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Trễ/000608.mp4,trễ,79,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_tre_001455,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Trễ/001455.mp4,trễ,79,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_tre_001456,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Trễ/001456.mp4,trễ,79,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_tre_012181,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Trễ/012181.mp4,trễ,79,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_tim_016521,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Tìm/016521.mp4,tìm,47,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_tu_choi_000487,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Từ chối/000487.mp4,từ chối,29,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_tu_choi_012046,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Từ chối/012046.mp4,từ chối,29,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_tu_choi_012048,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Từ chối/012048.mp4,từ chối,29,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_uong_000736,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Uống/000736.mp4,uống,39,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_uong_001583,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Uống/001583.mp4,uống,39,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_uong_012364,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Uống/012364.mp4,uống,39,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_uong_012365,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Uống/012365.mp4,uống,39,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
+vsl2_viet_016430,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Viết/016430.mp4,viết,44,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_xin_loi_001316,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Xin lỗi/001316.mp4,xin lỗi,26,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_an_012362,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Ăn/012362.mp4,ăn,38,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_dau_012485,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đau/012485.mp4,đau,63,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_dau_016842,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đau/016842.mp4,đau,63,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dat_001410,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đắt/001410.mp4,đắt,76,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_dat_012131,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đắt/012131.mp4,đắt,76,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_dep_nguoi_001461,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đẹp (người)/001461.mp4,đẹp (người),65,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_dep_vat_000811,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đẹp (vật)/000811.mp4,đẹp (vật),73,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dep_vat_012449,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đẹp (vật)/012449.mp4,đẹp (vật),73,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_doc_012068,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đọc/012068.mp4,đọc,43,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_dong_y_000467,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đồng ý/000467.mp4,đồng ý,28,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_dong_y_012018,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/test/Đồng ý/012018.mp4,đồng ý,28,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_anh_000001,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/000001.mp4,anh,0,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_anh_000861,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/000861.mp4,anh,0,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_anh_000862,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/000862.mp4,anh,0,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_anh_011351,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/011351.mp4,anh,0,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_anh_011352,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/011352.mp4,anh,0,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_anh_011353,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/011353.mp4,anh,0,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_anh_011355,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/011355.mp4,anh,0,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_anh_011356,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/011356.mp4,anh,0,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_anh_011357,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/011357.mp4,anh,0,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_anh_011358,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/011358.mp4,anh,0,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_anh_016009,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/016009.mp4,anh,0,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_anh_016010,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Anh/016010.mp4,anh,0,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_buoi_chieu_000195,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi chiều/000195.mp4,buổi chiều,11,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_buoi_chieu_001055,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi chiều/001055.mp4,buổi chiều,11,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_buoi_chieu_011719,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi chiều/011719.mp4,buổi chiều,11,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_buoi_chieu_011720,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi chiều/011720.mp4,buổi chiều,11,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,89,3.56,224,224,True
+vsl2_buoi_chieu_016208,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi chiều/016208.mp4,buổi chiều,11,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,111,4.44,224,224,True
+vsl2_buoi_chieu_016209,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi chiều/016209.mp4,buổi chiều,11,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_buoi_sang_000190,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/000190.mp4,buổi sáng,9,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_buoi_sang_000191,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/000191.mp4,buổi sáng,9,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_buoi_sang_001051,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/001051.mp4,buổi sáng,9,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_buoi_sang_001052,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/001052.mp4,buổi sáng,9,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_buoi_sang_011715,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/011715.mp4,buổi sáng,9,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_buoi_sang_011716,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/011716.mp4,buổi sáng,9,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_buoi_sang_016204,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/016204.mp4,buổi sáng,9,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_buoi_sang_016205,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi sáng/016205.mp4,buổi sáng,9,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_buoi_trua_000193,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/000193.mp4,buổi trưa,10,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_buoi_trua_011717,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/011717.mp4,buổi trưa,10,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_buoi_trua_016206,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/016206.mp4,buổi trưa,10,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,96,3.84,224,224,True
+vsl2_buoi_trua_016207,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi trưa/016207.mp4,buổi trưa,10,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_buoi_toi_000196,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/000196.mp4,buổi tối,12,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_buoi_toi_001058,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/001058.mp4,buổi tối,12,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_buoi_toi_011721,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/011721.mp4,buổi tối,12,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_buoi_toi_011722,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/011722.mp4,buổi tối,12,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,77,3.08,224,224,True
+vsl2_buoi_toi_016210,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/016210.mp4,buổi tối,12,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_buoi_toi_016211,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Buổi tối/016211.mp4,buổi tối,12,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_bao_cao_000780,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Báo cáo/000780.mp4,báo cáo,46,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_bao_cao_000781,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Báo cáo/000781.mp4,báo cáo,46,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_bao_cao_001628,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Báo cáo/001628.mp4,báo cáo,46,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_bao_cao_001629,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Báo cáo/001629.mp4,báo cáo,46,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_bao_cao_012413,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Báo cáo/012413.mp4,báo cáo,46,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_bao_cao_012414,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Báo cáo/012414.mp4,báo cáo,46,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_bao_cao_016783,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Báo cáo/016783.mp4,báo cáo,46,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_bao_cao_016784,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Báo cáo/016784.mp4,báo cáo,46,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_bao_cao_016785,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Báo cáo/016785.mp4,báo cáo,46,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_bay_gio_000198,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bây giờ/000198.mp4,bây giờ,13,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,48,1.92,224,224,True
+vsl2_bay_gio_000199,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bây giờ/000199.mp4,bây giờ,13,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_bay_gio_001060,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bây giờ/001060.mp4,bây giờ,13,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_bay_gio_011723,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bây giờ/011723.mp4,bây giờ,13,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_bay_gio_011724,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bây giờ/011724.mp4,bây giờ,13,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_bay_gio_011725,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bây giờ/011725.mp4,bây giờ,13,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,38,1.52,224,224,True
+vsl2_bay_gio_011726,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bây giờ/011726.mp4,bây giờ,13,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_bay_gio_016212,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bây giờ/016212.mp4,bây giờ,13,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_bay_gio_016213,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bây giờ/016213.mp4,bây giờ,13,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_bo_000713,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/000713.mp4,bố,3,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_bo_000714,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/000714.mp4,bố,3,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_bo_000715,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/000715.mp4,bố,3,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_bo_001560,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/001560.mp4,bố,3,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_bo_001561,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/001561.mp4,bố,3,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_bo_012341,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/012341.mp4,bố,3,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_bo_012342,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/012342.mp4,bố,3,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_bo_012343,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/012343.mp4,bố,3,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_bo_016716,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/016716.mp4,bố,3,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_bo_016717,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Bố/016717.mp4,bố,3,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_cao_nguoi_000826,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (người)/000826.mp4,cao (người),64,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cao_nguoi_001668,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (người)/001668.mp4,cao (người),64,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cao_nguoi_001669,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (người)/001669.mp4,cao (người),64,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_cao_nguoi_012467,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (người)/012467.mp4,cao (người),64,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cao_nguoi_016826,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (người)/016826.mp4,cao (người),64,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_cao_do_vat_000547,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (đồ vật)/000547.mp4,cao (đồ vật),72,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_cao_do_vat_000548,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (đồ vật)/000548.mp4,cao (đồ vật),72,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cao_do_vat_001396,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (đồ vật)/001396.mp4,cao (đồ vật),72,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_cao_do_vat_001397,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (đồ vật)/001397.mp4,cao (đồ vật),72,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_cao_do_vat_012116,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (đồ vật)/012116.mp4,cao (đồ vật),72,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_cao_do_vat_012117,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (đồ vật)/012117.mp4,cao (đồ vật),72,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_cao_do_vat_016551,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (đồ vật)/016551.mp4,cao (đồ vật),72,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_cao_do_vat_016552,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cao (đồ vật)/016552.mp4,cao (đồ vật),72,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_cham_chi_000847,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chăm chỉ/000847.mp4,chăm chỉ,66,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_cham_chi_000848,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chăm chỉ/000848.mp4,chăm chỉ,66,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_cham_chi_001688,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chăm chỉ/001688.mp4,chăm chỉ,66,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cham_chi_001689,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chăm chỉ/001689.mp4,chăm chỉ,66,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_cham_chi_012490,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chăm chỉ/012490.mp4,chăm chỉ,66,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_cham_chi_016846,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chăm chỉ/016846.mp4,chăm chỉ,66,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_cham_chi_016847,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chăm chỉ/016847.mp4,chăm chỉ,66,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_chay_000756,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chạy/000756.mp4,chạy,36,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_chay_000757,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chạy/000757.mp4,chạy,36,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_chay_001603,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chạy/001603.mp4,chạy,36,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_chay_001604,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chạy/001604.mp4,chạy,36,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,40,1.6,224,224,True
+vsl2_chay_012388,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chạy/012388.mp4,chạy,36,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_chay_012389,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chạy/012389.mp4,chạy,36,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_chay_016758,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chạy/016758.mp4,chạy,36,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,80,3.2,224,224,True
+vsl2_cham_chap_000553,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chậm chạp/000553.mp4,chậm chạp,71,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cham_chap_001402,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chậm chạp/001402.mp4,chậm chạp,71,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_cham_chap_001403,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chậm chạp/001403.mp4,chậm chạp,71,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_cham_chap_012122,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chậm chạp/012122.mp4,chậm chạp,71,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cham_chap_012123,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chậm chạp/012123.mp4,chậm chạp,71,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,77,3.08,224,224,True
+vsl2_cham_chap_016558,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chậm chạp/016558.mp4,chậm chạp,71,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_chi_000002,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/000002.mp4,chị,1,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_chi_000003,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/000003.mp4,chị,1,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_chi_000863,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/000863.mp4,chị,1,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_chi_000864,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/000864.mp4,chị,1,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_chi_011359,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/011359.mp4,chị,1,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_chi_011360,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/011360.mp4,chị,1,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_chi_011361,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/011361.mp4,chị,1,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_chi_011362,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/011362.mp4,chị,1,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_chi_011364,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/011364.mp4,chị,1,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_chi_011366,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/011366.mp4,chị,1,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_chi_016011,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/016011.mp4,chị,1,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_chi_016012,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Chị/016012.mp4,chị,1,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_co_000518,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Có/000518.mp4,có,34,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,48,1.92,224,224,True
+vsl2_co_000519,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Có/000519.mp4,có,34,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_co_001370,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Có/001370.mp4,có,34,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_co_001371,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Có/001371.mp4,có,34,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_co_012084,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Có/012084.mp4,có,34,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_co_012085,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Có/012085.mp4,có,34,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_co_016525,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Có/016525.mp4,có,34,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_co_016526,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Có/016526.mp4,có,34,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_co_000015,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/000015.mp4,cô,5,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_co_000875,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/000875.mp4,cô,5,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_co_000876,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/000876.mp4,cô,5,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_co_011399,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/011399.mp4,cô,5,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_co_011401,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/011401.mp4,cô,5,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_co_011402,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/011402.mp4,cô,5,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_co_011403,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/011403.mp4,cô,5,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_co_011404,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/011404.mp4,cô,5,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_co_011405,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/011405.mp4,cô,5,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_co_011406,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/011406.mp4,cô,5,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_co_011407,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/011407.mp4,cô,5,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_co_016023,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/016023.mp4,cô,5,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_co_016024,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cô/016024.mp4,cô,5,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_cong_ty_000076,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công ty/000076.mp4,công ty,22,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_cong_ty_000077,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công ty/000077.mp4,công ty,22,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_cong_ty_000934,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công ty/000934.mp4,công ty,22,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cong_ty_000935,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công ty/000935.mp4,công ty,22,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_cong_ty_011568,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công ty/011568.mp4,công ty,22,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_cong_ty_011569,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công ty/011569.mp4,công ty,22,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_cong_ty_011570,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công ty/011570.mp4,công ty,22,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_cong_ty_011571,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công ty/011571.mp4,công ty,22,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_cong_ty_016087,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công ty/016087.mp4,công ty,22,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_cong_vien_000078,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/000078.mp4,công viên,23,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_cong_vien_000079,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/000079.mp4,công viên,23,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_cong_vien_000936,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/000936.mp4,công viên,23,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_cong_vien_000937,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/000937.mp4,công viên,23,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_cong_vien_011572,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/011572.mp4,công viên,23,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_cong_vien_011573,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/011573.mp4,công viên,23,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_cong_vien_011574,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/011574.mp4,công viên,23,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_cong_vien_011575,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/011575.mp4,công viên,23,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_cong_vien_016088,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/016088.mp4,công viên,23,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_cong_vien_016089,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Công viên/016089.mp4,công viên,23,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_cu_000581,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cũ/000581.mp4,cũ,75,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_cu_000582,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cũ/000582.mp4,cũ,75,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_cu_001428,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cũ/001428.mp4,cũ,75,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_cu_001429,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cũ/001429.mp4,cũ,75,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_cu_012148,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cũ/012148.mp4,cũ,75,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_cu_012149,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cũ/012149.mp4,cũ,75,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cu_016582,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cũ/016582.mp4,cũ,75,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_cu_016583,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cũ/016583.mp4,cũ,75,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_cuoi_000747,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cười/000747.mp4,cười,58,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_cuoi_001593,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cười/001593.mp4,cười,58,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_cuoi_001594,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cười/001594.mp4,cười,58,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_cuoi_012376,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cười/012376.mp4,cười,58,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_cuoi_012377,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cười/012377.mp4,cười,58,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_cuoi_016748,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cười/016748.mp4,cười,58,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_cuoi_016749,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cười/016749.mp4,cười,58,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_cam_thay_000478,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm thấy/000478.mp4,cảm thấy,51,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cam_thay_001329,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm thấy/001329.mp4,cảm thấy,51,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_cam_thay_001330,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm thấy/001330.mp4,cảm thấy,51,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_cam_thay_016480,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm thấy/016480.mp4,cảm thấy,51,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
+vsl2_cam_on_000484,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm ơn/000484.mp4,cảm ơn,25,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_cam_on_000485,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm ơn/000485.mp4,cảm ơn,25,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_cam_on_001335,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm ơn/001335.mp4,cảm ơn,25,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_cam_on_001336,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm ơn/001336.mp4,cảm ơn,25,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cam_on_012043,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm ơn/012043.mp4,cảm ơn,25,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_cam_on_016486,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm ơn/016486.mp4,cảm ơn,25,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_cam_on_016487,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cảm ơn/016487.mp4,cảm ơn,25,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_can_000480,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cần/000480.mp4,cần,31,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_can_000481,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cần/000481.mp4,cần,31,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_can_001331,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cần/001331.mp4,cần,31,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_can_012037,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cần/012037.mp4,cần,31,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_can_012038,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cần/012038.mp4,cần,31,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_can_016482,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cần/016482.mp4,cần,31,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_can_016483,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cần/016483.mp4,cần,31,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_cau_000008,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cậu/000008.mp4,cậu,6,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_cau_000009,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cậu/000009.mp4,cậu,6,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_cau_000869,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cậu/000869.mp4,cậu,6,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_cau_000870,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cậu/000870.mp4,cậu,6,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_cau_011382,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cậu/011382.mp4,cậu,6,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_cau_011383,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cậu/011383.mp4,cậu,6,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_cau_011386,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cậu/011386.mp4,cậu,6,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_cau_016017,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cậu/016017.mp4,cậu,6,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_cau_016018,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Cậu/016018.mp4,cậu,6,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_dai_000823,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dài/000823.mp4,dài,77,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_dai_000824,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dài/000824.mp4,dài,77,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dai_000825,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dài/000825.mp4,dài,77,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_dai_001666,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dài/001666.mp4,dài,77,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_dai_012462,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dài/012462.mp4,dài,77,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,48,1.92,224,224,True
+vsl2_dai_012463,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dài/012463.mp4,dài,77,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_dai_012464,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dài/012464.mp4,dài,77,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_dai_012465,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dài/012465.mp4,dài,77,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_dai_016825,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dài/016825.mp4,dài,77,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dung_cam_000857,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dũng cảm/000857.mp4,dũng cảm,69,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dung_cam_001698,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dũng cảm/001698.mp4,dũng cảm,69,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_dung_cam_001699,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dũng cảm/001699.mp4,dũng cảm,69,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_dung_cam_012504,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dũng cảm/012504.mp4,dũng cảm,69,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_dung_cam_016856,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dũng cảm/016856.mp4,dũng cảm,69,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_dung_cam_016857,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dũng cảm/016857.mp4,dũng cảm,69,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_dung_cu_hoc_tap_000279,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dụng cụ học tập/000279.mp4,dụng cụ học tập,56,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_dung_cu_hoc_tap_000280,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dụng cụ học tập/000280.mp4,dụng cụ học tập,56,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_dung_cu_hoc_tap_001139,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dụng cụ học tập/001139.mp4,dụng cụ học tập,56,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_dung_cu_hoc_tap_011811,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dụng cụ học tập/011811.mp4,dụng cụ học tập,56,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,88,3.52,224,224,True
+vsl2_dung_cu_hoc_tap_016294,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dụng cụ học tập/016294.mp4,dụng cụ học tập,56,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,85,3.4,224,224,True
+vsl2_dung_cu_hoc_tap_016295,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dụng cụ học tập/016295.mp4,dụng cụ học tập,56,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,79,3.16,224,224,True
+vsl2_dung_lai_000453,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dừng lại/000453.mp4,dừng lại,37,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_dung_lai_000454,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dừng lại/000454.mp4,dừng lại,37,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_dung_lai_001304,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dừng lại/001304.mp4,dừng lại,37,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_dung_lai_001305,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dừng lại/001305.mp4,dừng lại,37,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_dung_lai_012002,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dừng lại/012002.mp4,dừng lại,37,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dung_lai_016456,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Dừng lại/016456.mp4,dừng lại,37,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_em_000004,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/000004.mp4,em,2,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_em_000005,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/000005.mp4,em,2,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_em_000865,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/000865.mp4,em,2,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_em_000866,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/000866.mp4,em,2,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_em_011367,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/011367.mp4,em,2,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_em_011368,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/011368.mp4,em,2,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_em_011370,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/011370.mp4,em,2,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_em_011372,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/011372.mp4,em,2,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_em_011374,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/011374.mp4,em,2,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_em_016013,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/016013.mp4,em,2,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_em_016014,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Em/016014.mp4,em,2,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_giup_do_000506,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/000506.mp4,giúp đỡ,27,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_giup_do_000507,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/000507.mp4,giúp đỡ,27,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_giup_do_012070,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/012070.mp4,giúp đỡ,27,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
+vsl2_giup_do_012072,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/012072.mp4,giúp đỡ,27,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_giup_do_012073,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/012073.mp4,giúp đỡ,27,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_giup_do_016509,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/016509.mp4,giúp đỡ,27,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_giup_do_016510,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giúp đỡ/016510.mp4,giúp đỡ,27,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_gioi_000845,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giỏi/000845.mp4,giỏi,68,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_gioi_001686,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giỏi/001686.mp4,giỏi,68,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_gioi_001687,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giỏi/001687.mp4,giỏi,68,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_gioi_012489,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giỏi/012489.mp4,giỏi,68,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_gioi_016844,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giỏi/016844.mp4,giỏi,68,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_gioi_016845,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giỏi/016845.mp4,giỏi,68,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,76,3.04,224,224,True
+vsl2_gioi_thieu_000430,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giới thiệu/000430.mp4,giới thiệu,24,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_gioi_thieu_000431,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giới thiệu/000431.mp4,giới thiệu,24,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_gioi_thieu_001285,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giới thiệu/001285.mp4,giới thiệu,24,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_gioi_thieu_011978,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giới thiệu/011978.mp4,giới thiệu,24,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,120,4.8,224,224,True
+vsl2_gioi_thieu_016438,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giới thiệu/016438.mp4,giới thiệu,24,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_gioi_thieu_016439,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Giới thiệu/016439.mp4,giới thiệu,24,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_gan_000627,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gần/000627.mp4,gần,78,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_gan_000628,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gần/000628.mp4,gần,78,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_gan_001474,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gần/001474.mp4,gần,78,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_gan_001475,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gần/001475.mp4,gần,78,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,48,1.92,224,224,True
+vsl2_gan_012225,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gần/012225.mp4,gần,78,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_gan_012226,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gần/012226.mp4,gần,78,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_gan_012228,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gần/012228.mp4,gần,78,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_gan_016629,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Gần/016629.mp4,gần,78,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_hoc_000748,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học/000748.mp4,học,40,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_hoc_001595,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học/001595.mp4,học,40,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_hoc_001596,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học/001596.mp4,học,40,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,45,1.8,224,224,True
+vsl2_hoc_012378,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học/012378.mp4,học,40,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_hoc_016750,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học/016750.mp4,học,40,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_hoc_016751,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học/016751.mp4,học,40,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_hoc_sinh_000377,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học sinh/000377.mp4,học sinh,7,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_hoc_sinh_000378,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học sinh/000378.mp4,học sinh,7,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_hoc_sinh_001232,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học sinh/001232.mp4,học sinh,7,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_hoc_sinh_001233,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học sinh/001233.mp4,học sinh,7,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_hoc_sinh_011921,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học sinh/011921.mp4,học sinh,7,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_hoc_sinh_016387,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học sinh/016387.mp4,học sinh,7,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_hoc_sinh_016388,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Học sinh/016388.mp4,học sinh,7,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_khong_can_000788,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cần/000788.mp4,không cần,32,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_khong_can_001636,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cần/001636.mp4,không cần,32,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_khong_can_001637,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cần/001637.mp4,không cần,32,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_khong_can_012421,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cần/012421.mp4,không cần,32,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_khong_can_016794,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cần/016794.mp4,không cần,32,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_khong_can_016795,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không cần/016795.mp4,không cần,32,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_khong_nen_000786,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/000786.mp4,không nên,33,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_khong_nen_001634,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/001634.mp4,không nên,33,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_khong_nen_001635,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/001635.mp4,không nên,33,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_khong_nen_012419,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/012419.mp4,không nên,33,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_khong_nen_012420,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/012420.mp4,không nên,33,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_khong_nen_016792,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/016792.mp4,không nên,33,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_khong_nen_016793,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không nên/016793.mp4,không nên,33,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,77,3.08,224,224,True
+vsl2_khong_quen_000784,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/000784.mp4,không quen,60,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_khong_quen_000785,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/000785.mp4,không quen,60,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_khong_quen_001632,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/001632.mp4,không quen,60,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_khong_quen_012417,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/012417.mp4,không quen,60,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_khong_quen_012418,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/012418.mp4,không quen,60,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_khong_quen_016789,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Không quen/016789.mp4,không quen,60,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_khoe_001680,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Khỏe/001680.mp4,khỏe,61,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_khoe_001681,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Khỏe/001681.mp4,khỏe,61,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
+vsl2_khoe_012480,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Khỏe/012480.mp4,khỏe,61,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_khoe_012481,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Khỏe/012481.mp4,khỏe,61,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_khoe_016838,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Khỏe/016838.mp4,khỏe,61,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_khoe_016839,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Khỏe/016839.mp4,khỏe,61,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_laptop_000294,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Laptop/000294.mp4,laptop,55,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_laptop_000295,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Laptop/000295.mp4,laptop,55,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_laptop_001152,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Laptop/001152.mp4,laptop,55,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_laptop_001153,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Laptop/001153.mp4,laptop,55,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_laptop_011826,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Laptop/011826.mp4,laptop,55,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_laptop_011827,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Laptop/011827.mp4,laptop,55,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_laptop_016308,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Laptop/016308.mp4,laptop,55,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_laptop_016309,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Laptop/016309.mp4,laptop,55,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_lam_bai_tap_000490,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm bài tập/000490.mp4,làm bài tập,41,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_lam_bai_tap_001341,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm bài tập/001341.mp4,làm bài tập,41,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_lam_bai_tap_001342,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm bài tập/001342.mp4,làm bài tập,41,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_lam_bai_tap_012051,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm bài tập/012051.mp4,làm bài tập,41,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_lam_bai_tap_012052,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm bài tập/012052.mp4,làm bài tập,41,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_lam_bai_tap_016492,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm bài tập/016492.mp4,làm bài tập,41,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_lam_bai_tap_016493,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm bài tập/016493.mp4,làm bài tập,41,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_lam_viec_000457,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm việc/000457.mp4,làm việc,42,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_lam_viec_000458,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm việc/000458.mp4,làm việc,42,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_lam_viec_001308,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm việc/001308.mp4,làm việc,42,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_lam_viec_001309,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm việc/001309.mp4,làm việc,42,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_lam_viec_012006,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm việc/012006.mp4,làm việc,42,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_lam_viec_012008,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm việc/012008.mp4,làm việc,42,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_lam_viec_012009,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm việc/012009.mp4,làm việc,42,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_lam_viec_016460,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm việc/016460.mp4,làm việc,42,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
+vsl2_lam_viec_016461,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Làm việc/016461.mp4,làm việc,42,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_luoi_bieng_000849,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Lười biếng/000849.mp4,lười biếng,67,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_luoi_bieng_000850,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Lười biếng/000850.mp4,lười biếng,67,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_luoi_bieng_001690,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Lười biếng/001690.mp4,lười biếng,67,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_luoi_bieng_001691,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Lười biếng/001691.mp4,lười biếng,67,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_luoi_bieng_012493,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Lười biếng/012493.mp4,lười biếng,67,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_luoi_bieng_012495,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Lười biếng/012495.mp4,lười biếng,67,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_luoi_bieng_016848,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Lười biếng/016848.mp4,lười biếng,67,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_luoi_bieng_016849,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Lười biếng/016849.mp4,lười biếng,67,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,79,3.16,224,224,True
+vsl2_muon_000434,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/000434.mp4,muốn,30,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_muon_000435,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/000435.mp4,muốn,30,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_muon_000436,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/000436.mp4,muốn,30,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_muon_001288,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/001288.mp4,muốn,30,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_muon_001289,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/001289.mp4,muốn,30,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_muon_011982,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/011982.mp4,muốn,30,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_muon_011983,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/011983.mp4,muốn,30,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_muon_011984,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/011984.mp4,muốn,30,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_muon_011985,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/011985.mp4,muốn,30,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_muon_016442,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/016442.mp4,muốn,30,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_muon_016443,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Muốn/016443.mp4,muốn,30,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_mua_he_000104,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/000104.mp4,mùa hè,16,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_mua_he_000105,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/000105.mp4,mùa hè,16,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_mua_he_000106,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/000106.mp4,mùa hè,16,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_mua_he_000962,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/000962.mp4,mùa hè,16,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_mua_he_000963,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/000963.mp4,mùa hè,16,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_mua_he_000964,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/000964.mp4,mùa hè,16,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_mua_he_000965,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/000965.mp4,mùa hè,16,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_mua_he_011618,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/011618.mp4,mùa hè,16,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_mua_he_011619,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/011619.mp4,mùa hè,16,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_mua_he_011620,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/011620.mp4,mùa hè,16,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
+vsl2_mua_he_011622,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/011622.mp4,mùa hè,16,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_mua_he_016112,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/016112.mp4,mùa hè,16,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_mua_he_016113,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa hè/016113.mp4,mùa hè,16,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_mua_thu_000966,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa thu/000966.mp4,mùa thu,17,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_mua_thu_000967,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa thu/000967.mp4,mùa thu,17,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_mua_thu_011623,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa thu/011623.mp4,mùa thu,17,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_mua_thu_011625,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa thu/011625.mp4,mùa thu,17,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_mua_thu_011626,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa thu/011626.mp4,mùa thu,17,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_mua_thu_016115,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa thu/016115.mp4,mùa thu,17,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_mua_xuan_000102,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa xuân/000102.mp4,mùa xuân,15,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_mua_xuan_000959,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa xuân/000959.mp4,mùa xuân,15,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_mua_xuan_000960,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa xuân/000960.mp4,mùa xuân,15,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_mua_xuan_011615,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa xuân/011615.mp4,mùa xuân,15,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_mua_xuan_011616,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa xuân/011616.mp4,mùa xuân,15,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,79,3.16,224,224,True
+vsl2_mua_xuan_011617,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa xuân/011617.mp4,mùa xuân,15,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,86,3.44,224,224,True
+vsl2_mua_xuan_016110,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa xuân/016110.mp4,mùa xuân,15,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_mua_xuan_016111,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa xuân/016111.mp4,mùa xuân,15,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_mua_dong_000110,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/000110.mp4,mùa đông,18,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_mua_dong_000111,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/000111.mp4,mùa đông,18,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_mua_dong_000968,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/000968.mp4,mùa đông,18,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_mua_dong_000969,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/000969.mp4,mùa đông,18,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,47,1.88,224,224,True
+vsl2_mua_dong_011627,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/011627.mp4,mùa đông,18,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_mua_dong_011628,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/011628.mp4,mùa đông,18,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_mua_dong_011629,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/011629.mp4,mùa đông,18,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_mua_dong_011630,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/011630.mp4,mùa đông,18,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_mua_dong_016116,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/016116.mp4,mùa đông,18,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_mua_dong_016117,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mùa đông/016117.mp4,mùa đông,18,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_mu_bao_hiem_000345,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mũ bảo hiểm/000345.mp4,mũ bảo hiểm,57,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_mu_bao_hiem_000346,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mũ bảo hiểm/000346.mp4,mũ bảo hiểm,57,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,86,3.44,224,224,True
+vsl2_mu_bao_hiem_001202,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mũ bảo hiểm/001202.mp4,mũ bảo hiểm,57,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_mu_bao_hiem_011880,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mũ bảo hiểm/011880.mp4,mũ bảo hiểm,57,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,78,3.12,224,224,True
+vsl2_mu_bao_hiem_011882,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mũ bảo hiểm/011882.mp4,mũ bảo hiểm,57,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_mu_bao_hiem_016357,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mũ bảo hiểm/016357.mp4,mũ bảo hiểm,57,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,81,3.24,224,224,True
+vsl2_manh_000577,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mạnh/000577.mp4,mạnh,70,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_manh_000578,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mạnh/000578.mp4,mạnh,70,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_manh_001424,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mạnh/001424.mp4,mạnh,70,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
+vsl2_manh_001425,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mạnh/001425.mp4,mạnh,70,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,44,1.76,224,224,True
+vsl2_manh_012144,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mạnh/012144.mp4,mạnh,70,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_manh_016577,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mạnh/016577.mp4,mạnh,70,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_manh_016578,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mạnh/016578.mp4,mạnh,70,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_manh_016579,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mạnh/016579.mp4,mạnh,70,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_me_000716,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mẹ/000716.mp4,mẹ,4,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_me_000717,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mẹ/000717.mp4,mẹ,4,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_me_012344,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mẹ/012344.mp4,mẹ,4,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
+vsl2_me_012345,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mẹ/012345.mp4,mẹ,4,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_me_016719,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mẹ/016719.mp4,mẹ,4,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_met_000840,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mệt/000840.mp4,mệt,62,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_met_000841,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mệt/000841.mp4,mệt,62,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_met_001682,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mệt/001682.mp4,mệt,62,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_met_012482,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mệt/012482.mp4,mệt,62,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_met_012483,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mệt/012483.mp4,mệt,62,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_met_016840,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mệt/016840.mp4,mệt,62,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_met_016841,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mệt/016841.mp4,mệt,62,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_moi_000602,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/000602.mp4,mới,74,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_moi_000603,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/000603.mp4,mới,74,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_moi_000604,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/000604.mp4,mới,74,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_moi_001449,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/001449.mp4,mới,74,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_moi_001450,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/001450.mp4,mới,74,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_moi_016606,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/016606.mp4,mới,74,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_moi_016607,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Mới/016607.mp4,mới,74,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_nghe_000418,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghe/000418.mp4,nghe,50,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_nghe_001270,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghe/001270.mp4,nghe,50,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_nghe_001271,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghe/001271.mp4,nghe,50,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_nghe_011964,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghe/011964.mp4,nghe,50,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_nghe_011965,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghe/011965.mp4,nghe,50,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_nghe_011966,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghe/011966.mp4,nghe,50,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,48,1.92,224,224,True
+vsl2_nghe_011967,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghe/011967.mp4,nghe,50,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,45,1.8,224,224,True
+vsl2_nghe_016426,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghe/016426.mp4,nghe,50,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_nghe_016427,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghe/016427.mp4,nghe,50,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_nghi_ngoi_000516,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghỉ ngơi/000516.mp4,nghỉ ngơi,49,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_nghi_ngoi_001368,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghỉ ngơi/001368.mp4,nghỉ ngơi,49,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_nghi_ngoi_001369,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghỉ ngơi/001369.mp4,nghỉ ngơi,49,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_nghi_ngoi_012082,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghỉ ngơi/012082.mp4,nghỉ ngơi,49,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_nghi_ngoi_012083,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghỉ ngơi/012083.mp4,nghỉ ngơi,49,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_nghi_ngoi_016523,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghỉ ngơi/016523.mp4,nghỉ ngơi,49,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_nghi_ngoi_016524,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nghỉ ngơi/016524.mp4,nghỉ ngơi,49,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_ngay_000172,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/000172.mp4,ngày,14,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_ngay_000173,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/000173.mp4,ngày,14,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_ngay_001033,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/001033.mp4,ngày,14,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_ngay_001035,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/001035.mp4,ngày,14,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_ngay_011697,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/011697.mp4,ngày,14,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_ngay_011698,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/011698.mp4,ngày,14,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_ngay_011699,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/011699.mp4,ngày,14,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_ngay_016186,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/016186.mp4,ngày,14,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_ngay_016188,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/016188.mp4,ngày,14,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_ngay_016189,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ngày/016189.mp4,ngày,14,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_nha_000074,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà/000074.mp4,nhà,19,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_nha_000075,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà/000075.mp4,nhà,19,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_nha_000932,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà/000932.mp4,nhà,19,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_nha_000933,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà/000933.mp4,nhà,19,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_nha_011564,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà/011564.mp4,nhà,19,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_nha_011565,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà/011565.mp4,nhà,19,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_nha_011566,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà/011566.mp4,nhà,19,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_nha_011567,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà/011567.mp4,nhà,19,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_nha_016085,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà/016085.mp4,nhà,19,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,78,3.12,224,224,True
+vsl2_nha_tro_000096,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà trọ/000096.mp4,nhà trọ,20,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_nha_tro_000097,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà trọ/000097.mp4,nhà trọ,20,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_nha_tro_000954,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà trọ/000954.mp4,nhà trọ,20,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_nha_tro_011606,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà trọ/011606.mp4,nhà trọ,20,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_nha_tro_011607,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà trọ/011607.mp4,nhà trọ,20,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_nha_tro_016105,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhà trọ/016105.mp4,nhà trọ,20,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,71,2.84,224,224,True
+vsl2_nham_lan_000768,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhầm lẫn/000768.mp4,nhầm lẫn,59,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_nham_lan_000769,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhầm lẫn/000769.mp4,nhầm lẫn,59,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_nham_lan_001616,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhầm lẫn/001616.mp4,nhầm lẫn,59,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_nham_lan_001617,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhầm lẫn/001617.mp4,nhầm lẫn,59,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_nham_lan_012401,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhầm lẫn/012401.mp4,nhầm lẫn,59,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_nham_lan_012402,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhầm lẫn/012402.mp4,nhầm lẫn,59,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_nham_lan_016770,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhầm lẫn/016770.mp4,nhầm lẫn,59,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_nham_lan_016771,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nhầm lẫn/016771.mp4,nhầm lẫn,59,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_noi_000439,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nói/000439.mp4,nói,45,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_noi_000440,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nói/000440.mp4,nói,45,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,45,1.8,224,224,True
+vsl2_noi_000441,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nói/000441.mp4,nói,45,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_noi_001292,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nói/001292.mp4,nói,45,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_noi_011988,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nói/011988.mp4,nói,45,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_noi_011989,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nói/011989.mp4,nói,45,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_noi_016446,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nói/016446.mp4,nói,45,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_noi_016447,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nói/016447.mp4,nói,45,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_nuoc_001126,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nước/001126.mp4,nước,54,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_nuoc_001127,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nước/001127.mp4,nước,54,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_nuoc_011800,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nước/011800.mp4,nước,54,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_nuoc_016283,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Nước/016283.mp4,nước,54,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,62,2.48,224,224,True
+vsl2_sinh_vien_000379,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sinh viên/000379.mp4,sinh viên,8,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_sinh_vien_000380,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sinh viên/000380.mp4,sinh viên,8,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_sinh_vien_001235,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sinh viên/001235.mp4,sinh viên,8,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_sinh_vien_011923,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sinh viên/011923.mp4,sinh viên,8,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_sinh_vien_016389,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sinh viên/016389.mp4,sinh viên,8,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_sach_000281,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sách/000281.mp4,sách,53,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_sach_000282,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sách/000282.mp4,sách,53,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,78,3.12,224,224,True
+vsl2_sach_000283,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sách/000283.mp4,sách,53,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_sach_001140,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sách/001140.mp4,sách,53,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_sach_011813,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sách/011813.mp4,sách,53,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,67,2.68,224,224,True
+vsl2_sach_016297,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Sách/016297.mp4,sách,53,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,69,2.76,224,224,True
+vsl2_thay_doi_000510,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thay đổi/000510.mp4,thay đổi,48,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_thay_doi_000511,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thay đổi/000511.mp4,thay đổi,48,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_thay_doi_001361,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thay đổi/001361.mp4,thay đổi,48,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_thay_doi_001362,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thay đổi/001362.mp4,thay đổi,48,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_thay_doi_001363,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thay đổi/001363.mp4,thay đổi,48,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_thay_doi_012076,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thay đổi/012076.mp4,thay đổi,48,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_thay_doi_012077,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thay đổi/012077.mp4,thay đổi,48,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_thay_doi_016517,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thay đổi/016517.mp4,thay đổi,48,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_thay_doi_016518,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thay đổi/016518.mp4,thay đổi,48,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_thich_000502,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thích/000502.mp4,thích,52,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_thich_001353,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thích/001353.mp4,thích,52,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_thich_012064,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thích/012064.mp4,thích,52,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_thich_012065,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thích/012065.mp4,thích,52,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_thich_012066,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thích/012066.mp4,thích,52,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_thich_012067,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thích/012067.mp4,thích,52,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
+vsl2_thich_016505,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Thích/016505.mp4,thích,52,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_truong_dai_hoc_000068,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/000068.mp4,trường đại học,21,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
+vsl2_truong_dai_hoc_000069,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/000069.mp4,trường đại học,21,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,85,3.4,224,224,True
+vsl2_truong_dai_hoc_000926,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/000926.mp4,trường đại học,21,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,78,3.12,224,224,True
+vsl2_truong_dai_hoc_000927,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/000927.mp4,trường đại học,21,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
+vsl2_truong_dai_hoc_011550,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/011550.mp4,trường đại học,21,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,77,3.08,224,224,True
+vsl2_truong_dai_hoc_011551,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/011551.mp4,trường đại học,21,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_truong_dai_hoc_011552,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/011552.mp4,trường đại học,21,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,77,3.08,224,224,True
+vsl2_truong_dai_hoc_011553,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/011553.mp4,trường đại học,21,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,80,3.2,224,224,True
+vsl2_truong_dai_hoc_011554,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/011554.mp4,trường đại học,21,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,77,3.08,224,224,True
+vsl2_truong_dai_hoc_016078,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/016078.mp4,trường đại học,21,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,80,3.2,224,224,True
+vsl2_truong_dai_hoc_016079,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trường Đại học/016079.mp4,trường đại học,21,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,78,3.12,224,224,True
+vsl2_tre_000607,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trễ/000607.mp4,trễ,79,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,45,1.8,224,224,True
+vsl2_tre_012179,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trễ/012179.mp4,trễ,79,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_tre_012180,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trễ/012180.mp4,trễ,79,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_tre_012182,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trễ/012182.mp4,trễ,79,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
+vsl2_tre_016610,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trễ/016610.mp4,trễ,79,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_tre_016611,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Trễ/016611.mp4,trễ,79,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_tim_000514,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tìm/000514.mp4,tìm,47,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_tim_000515,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tìm/000515.mp4,tìm,47,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_tim_001366,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tìm/001366.mp4,tìm,47,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_tim_001367,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tìm/001367.mp4,tìm,47,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_tim_012080,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tìm/012080.mp4,tìm,47,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_tim_012081,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tìm/012081.mp4,tìm,47,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_tim_016522,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Tìm/016522.mp4,tìm,47,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_tu_choi_000486,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/000486.mp4,từ chối,29,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_tu_choi_001337,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/001337.mp4,từ chối,29,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_tu_choi_001338,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/001338.mp4,từ chối,29,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_tu_choi_012045,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/012045.mp4,từ chối,29,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_tu_choi_012047,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/012047.mp4,từ chối,29,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_tu_choi_016488,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/016488.mp4,từ chối,29,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_tu_choi_016489,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Từ chối/016489.mp4,từ chối,29,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_uong_000737,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Uống/000737.mp4,uống,39,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_uong_001584,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Uống/001584.mp4,uống,39,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
+vsl2_uong_016738,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Uống/016738.mp4,uống,39,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_uong_016739,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Uống/016739.mp4,uống,39,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_viet_000422,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Viết/000422.mp4,viết,44,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_viet_000423,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Viết/000423.mp4,viết,44,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_viet_001276,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Viết/001276.mp4,viết,44,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_viet_001277,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Viết/001277.mp4,viết,44,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_viet_011970,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Viết/011970.mp4,viết,44,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_viet_011971,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Viết/011971.mp4,viết,44,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_viet_016431,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Viết/016431.mp4,viết,44,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_xin_loi_000463,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xin lỗi/000463.mp4,xin lỗi,26,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_xin_loi_000464,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xin lỗi/000464.mp4,xin lỗi,26,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_xin_loi_000465,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xin lỗi/000465.mp4,xin lỗi,26,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_xin_loi_001315,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xin lỗi/001315.mp4,xin lỗi,26,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_xin_loi_012016,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xin lỗi/012016.mp4,xin lỗi,26,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,83,3.32,224,224,True
+vsl2_xin_loi_012017,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xin lỗi/012017.mp4,xin lỗi,26,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_xin_loi_016466,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xin lỗi/016466.mp4,xin lỗi,26,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,73,2.92,224,224,True
+vsl2_xin_loi_016467,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Xin lỗi/016467.mp4,xin lỗi,26,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_an_000734,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ăn/000734.mp4,ăn,38,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_an_000735,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ăn/000735.mp4,ăn,38,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_an_001580,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ăn/001580.mp4,ăn,38,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_an_001581,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ăn/001581.mp4,ăn,38,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_an_001582,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ăn/001582.mp4,ăn,38,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_an_012363,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ăn/012363.mp4,ăn,38,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,45,1.8,224,224,True
+vsl2_an_016736,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ăn/016736.mp4,ăn,38,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_an_016737,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Ăn/016737.mp4,ăn,38,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_dau_000842,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đau/000842.mp4,đau,63,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_dau_000843,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đau/000843.mp4,đau,63,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_dau_000844,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đau/000844.mp4,đau,63,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_dau_001684,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đau/001684.mp4,đau,63,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_dau_001685,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đau/001685.mp4,đau,63,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,46,1.84,224,224,True
+vsl2_dau_012484,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đau/012484.mp4,đau,63,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_dau_012486,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đau/012486.mp4,đau,63,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_dau_012487,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đau/012487.mp4,đau,63,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_dau_016843,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đau/016843.mp4,đau,63,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,57,2.28,224,224,True
+vsl2_di_000754,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đi/000754.mp4,đi,35,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_di_000755,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đi/000755.mp4,đi,35,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_di_001601,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đi/001601.mp4,đi,35,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_di_001602,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đi/001602.mp4,đi,35,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,52,2.08,224,224,True
+vsl2_di_012386,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đi/012386.mp4,đi,35,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_di_012387,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đi/012387.mp4,đi,35,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_di_016756,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đi/016756.mp4,đi,35,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,75,3.0,224,224,True
+vsl2_di_016757,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đi/016757.mp4,đi,35,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_dat_000562,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đắt/000562.mp4,đắt,76,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_dat_000563,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đắt/000563.mp4,đắt,76,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,51,2.04,224,224,True
+vsl2_dat_001411,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đắt/001411.mp4,đắt,76,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,39,1.56,224,224,True
+vsl2_dat_012130,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đắt/012130.mp4,đắt,76,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,55,2.2,224,224,True
+vsl2_dat_016565,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đắt/016565.mp4,đắt,76,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_dat_016566,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đắt/016566.mp4,đắt,76,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_dep_nguoi_000613,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (người)/000613.mp4,đẹp (người),65,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_dep_nguoi_000614,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (người)/000614.mp4,đẹp (người),65,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dep_nguoi_001462,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (người)/001462.mp4,đẹp (người),65,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_dep_nguoi_012192,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (người)/012192.mp4,đẹp (người),65,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,66,2.64,224,224,True
+vsl2_dep_nguoi_012193,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (người)/012193.mp4,đẹp (người),65,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,74,2.96,224,224,True
+vsl2_dep_nguoi_012194,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (người)/012194.mp4,đẹp (người),65,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,63,2.52,224,224,True
+vsl2_dep_nguoi_012195,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (người)/012195.mp4,đẹp (người),65,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_dep_nguoi_016616,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (người)/016616.mp4,đẹp (người),65,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,79,3.16,224,224,True
+vsl2_dep_nguoi_016617,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (người)/016617.mp4,đẹp (người),65,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,79,3.16,224,224,True
+vsl2_dep_vat_000812,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (vật)/000812.mp4,đẹp (vật),73,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dep_vat_001658,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (vật)/001658.mp4,đẹp (vật),73,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,58,2.32,224,224,True
+vsl2_dep_vat_001659,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (vật)/001659.mp4,đẹp (vật),73,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_dep_vat_012448,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (vật)/012448.mp4,đẹp (vật),73,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_dep_vat_012450,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (vật)/012450.mp4,đẹp (vật),73,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True
+vsl2_dep_vat_012451,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (vật)/012451.mp4,đẹp (vật),73,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,56,2.24,224,224,True
+vsl2_dep_vat_016816,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (vật)/016816.mp4,đẹp (vật),73,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,70,2.8,224,224,True
+vsl2_dep_vat_016817,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đẹp (vật)/016817.mp4,đẹp (vật),73,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,68,2.72,224,224,True
+vsl2_doc_000504,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đọc/000504.mp4,đọc,43,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_doc_000505,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đọc/000505.mp4,đọc,43,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,61,2.44,224,224,True
+vsl2_doc_001355,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đọc/001355.mp4,đọc,43,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_doc_001356,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đọc/001356.mp4,đọc,43,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_doc_012069,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đọc/012069.mp4,đọc,43,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,65,2.6,224,224,True
+vsl2_doc_016507,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đọc/016507.mp4,đọc,43,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,64,2.56,224,224,True
+vsl2_doc_016508,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đọc/016508.mp4,đọc,43,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,72,2.88,224,224,True
+vsl2_dong_y_000466,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đồng ý/000466.mp4,đồng ý,28,vsl2_signer_001,kaggle_vsl_v2,val,False,,,25.0,59,2.36,224,224,True
+vsl2_dong_y_001317,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đồng ý/001317.mp4,đồng ý,28,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,50,2.0,224,224,True
+vsl2_dong_y_001318,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đồng ý/001318.mp4,đồng ý,28,vsl2_signer_002,kaggle_vsl_v2,val,False,,,25.0,49,1.96,224,224,True
+vsl2_dong_y_012019,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đồng ý/012019.mp4,đồng ý,28,vsl2_signer_015,kaggle_vsl_v2,val,False,,,25.0,54,2.16,224,224,True
+vsl2_dong_y_016468,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đồng ý/016468.mp4,đồng ý,28,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,53,2.12,224,224,True
+vsl2_dong_y_016469,data/raw/kaggle_vsl_v2/processed/processed/frame_splited/train/Đồng ý/016469.mp4,đồng ý,28,vsl2_signer_021,kaggle_vsl_v2,val,False,,,25.0,60,2.4,224,224,True

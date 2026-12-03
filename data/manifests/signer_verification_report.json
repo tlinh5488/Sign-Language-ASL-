@@ -1,70 +1,73 @@
 {
-  "schema_version": "1.0",
-  "total_verified_clips": 2020,
-  "total_valid_clips": 2020,
-  "total_classes": 30,
+  "schema_version": "2.0",
+  "total_verified_clips": 5090,
+  "total_valid_clips": 5090,
+  "total_classes": 80,
   "total_verified_unique_signers": 31,
   "unverified_online_clips_included": 0,
   "raw_disk_usage": {
-    "kaggle_vsl_mp4_count": 90,
-    "kaggle_vsl_mp4_mb": 47.13,
-    "kaggle_vsl_v2_mp4_count": 1930,
-    "kaggle_vsl_v2_mp4_mb": 222.79,
-    "total_raw_mp4_count": 2020,
-    "total_raw_mp4_mb": 269.92,
-    "total_data_raw_dir_mb": 278.23
+    "kaggle_vsl_mp4_count": 61,
+    "kaggle_vsl_mp4_mb": 36.64,
+    "kaggle_vsl_v2_mp4_count": 5029,
+    "kaggle_vsl_v2_mp4_mb": 557.97,
+    "total_raw_mp4_count": 5090,
+    "total_raw_mp4_mb": 594.61,
+    "total_data_raw_dir_mb": 602.92
   },
   "per_class_clip_stats": {
-    "combined_min": 58,
+    "combined_min": 54,
     "combined_max": 96,
-    "combined_mean": 67.33,
-    "kaggle_vsl_v2_min": 55,
+    "combined_mean": 63.62,
+    "kaggle_vsl_v2_min": 54,
     "kaggle_vsl_v2_max": 93,
-    "kaggle_vsl_v2_mean": 64.33,
-    "kaggle_vsl_per_class": 3
+    "kaggle_vsl_v2_mean": 62.86,
+    "kaggle_vsl_min": 0,
+    "kaggle_vsl_max": 3,
+    "kaggle_vsl_classes_present": 34
   },
   "sources": {
     "kaggle_vsl": {
       "dataset_slug": "aresusayhi/vsl-vietnamese-sign-languages",
-      "verification_method": "Direct visual face/appearance inspection of mid-frame contact sheets and zoomed face crops across all 90 in-scope 720p QIPEDC videos, plus cross-variant pixel MAD duplicate analysis.",
+      "verification_method": "Direct visual face/appearance inspection of neutral & mid-frame contact sheets and zoomed face crops across all 61 in-scope 720p QIPEDC videos (80-class vocabulary), plus cross-variant pixel MAD duplicate analysis.",
       "signer_map_path": "configs/qipedc_signer_map.json",
-      "num_clips": 90,
+      "num_clips": 61,
+      "num_classes_covered": 34,
       "num_verified_signers": 5,
       "actor_profiles": {
-        "qipedc_signer_01": "Female demonstrator, dark hair side-parted or high top bun (W01743B), no glasses (32 clips across 20 classes: 20 B, 7 T, 5 N)",
-        "qipedc_signer_02": "Male demonstrator, short cropped hair or shaved head (D0103/D0165), no glasses (16 clips across 10 classes: 10 B, 4 T, 2 N)",
-        "qipedc_signer_03": "Young male demonstrator, fuller swept-over dark hair, no glasses (33 clips across 20 classes: 0 B, 13 T, 20 N)",
-        "qipedc_signer_04": "Female demonstrator with bangs and round glasses (5 clips across 4 classes: 0 B, 4 T, 1 N)",
-        "qipedc_signer_05": "Young male demonstrator with rectangular glasses (4 clips across 2 classes: 0 B, 2 T, 2 N)"
+        "qipedc_signer_01": "Female demonstrator, dark hair side-parted or tied back, no glasses (18 clips across 12 classes: 8 B, 4 T, 2 N, 4 common)",
+        "qipedc_signer_02": "Male demonstrator, short cropped hair or shaved head (D0034/D0103), no glasses (15 clips across 13 classes: 5 B, 1 T, 1 N, 8 common)",
+        "qipedc_signer_03": "Young male demonstrator, fuller swept-over dark hair, no glasses (23 clips across 15 classes: 7 T, 11 N, 5 common)",
+        "qipedc_signer_04": "Female demonstrator with bangs and round dark-rimmed glasses (2 clips across 2 classes: 1 T, 1 common)",
+        "qipedc_signer_05": "Young male demonstrator with bangs and rectangular glasses (3 clips across 3 classes: 3 common)"
       },
       "signers": [
         {
           "signer_id": "qipedc_signer_01",
-          "num_clips": 32,
-          "num_classes_covered": 20
+          "num_clips": 18,
+          "num_classes_covered": 12
         },
         {
           "signer_id": "qipedc_signer_02",
-          "num_clips": 16,
-          "num_classes_covered": 10
+          "num_clips": 15,
+          "num_classes_covered": 13
         },
         {
           "signer_id": "qipedc_signer_03",
-          "num_clips": 33,
-          "num_classes_covered": 20
+          "num_clips": 23,
+          "num_classes_covered": 15
         },
         {
           "signer_id": "qipedc_signer_04",
-          "num_clips": 5,
-          "num_classes_covered": 4
+          "num_clips": 2,
+          "num_classes_covered": 2
         },
         {
           "signer_id": "qipedc_signer_05",
-          "num_clips": 4,
-          "num_classes_covered": 2
+          "num_clips": 3,
+          "num_classes_covered": 3
         }
       ],
-      "near_identical_re_watermarked_duplicate_pairs_count": 26,
+      "near_identical_re_watermarked_duplicate_pairs_count": 11,
       "all_duplicates_grouped_under_same_signer": true,
       "near_identical_duplicate_pairs": [
         {
@@ -74,7 +77,7 @@
           "verified_signer_a": "qipedc_signer_03",
           "verified_signer_b": "qipedc_signer_03",
           "same_verified_signer": true,
-          "mid_frame_mad": 0.1893
+          "mid_frame_mad": 0.6174
         },
         {
           "label": "buổi trưa",
@@ -83,7 +86,7 @@
           "verified_signer_a": "qipedc_signer_01",
           "verified_signer_b": "qipedc_signer_01",
           "same_verified_signer": true,
-          "mid_frame_mad": 1.4417
+          "mid_frame_mad": 1.9387
         },
         {
           "label": "buổi tối",
@@ -92,7 +95,7 @@
           "verified_signer_a": "qipedc_signer_03",
           "verified_signer_b": "qipedc_signer_03",
           "same_verified_signer": true,
-          "mid_frame_mad": 0.1554
+          "mid_frame_mad": 0.5501
         },
         {
           "label": "chị",
@@ -101,25 +104,7 @@
           "verified_signer_a": "qipedc_signer_01",
           "verified_signer_b": "qipedc_signer_01",
           "same_verified_signer": true,
-          "mid_frame_mad": 0.147
-        },
-        {
-          "label": "con chó",
-          "video_a": "W00739N.mp4",
-          "video_b": "W00739T.mp4",
-          "verified_signer_a": "qipedc_signer_03",
-          "verified_signer_b": "qipedc_signer_03",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1854
-        },
-        {
-          "label": "con mèo",
-          "video_a": "W00772N.mp4",
-          "video_b": "W00772T.mp4",
-          "verified_signer_a": "qipedc_signer_03",
-          "verified_signer_b": "qipedc_signer_03",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1662
+          "mid_frame_mad": 0.6043
         },
         {
           "label": "công viên",
@@ -128,16 +113,7 @@
           "verified_signer_a": "qipedc_signer_03",
           "verified_signer_b": "qipedc_signer_03",
           "same_verified_signer": true,
-          "mid_frame_mad": 0.1531
-        },
-        {
-          "label": "dỗi",
-          "video_a": "D0271N.mp4",
-          "video_b": "D0271T.mp4",
-          "verified_signer_a": "qipedc_signer_01",
-          "verified_signer_b": "qipedc_signer_01",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1403
+          "mid_frame_mad": 0.5549
         },
         {
           "label": "giúp đỡ",
@@ -146,34 +122,7 @@
           "verified_signer_a": "qipedc_signer_03",
           "verified_signer_b": "qipedc_signer_03",
           "same_verified_signer": true,
-          "mid_frame_mad": 0.1509
-        },
-        {
-          "label": "gạo",
-          "video_a": "W01384N.mp4",
-          "video_b": "W01384T.mp4",
-          "verified_signer_a": "qipedc_signer_03",
-          "verified_signer_b": "qipedc_signer_03",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1546
-        },
-        {
-          "label": "hứa",
-          "video_a": "D0165N.mp4",
-          "video_b": "D0165T.mp4",
-          "verified_signer_a": "qipedc_signer_02",
-          "verified_signer_b": "qipedc_signer_02",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1663
-        },
-        {
-          "label": "không cho",
-          "video_a": "D0033N.mp4",
-          "video_b": "D0033T.mp4",
-          "verified_signer_a": "qipedc_signer_01",
-          "verified_signer_b": "qipedc_signer_01",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1059
+          "mid_frame_mad": 0.5513
         },
         {
           "label": "không quen",
@@ -182,16 +131,7 @@
           "verified_signer_a": "qipedc_signer_01",
           "verified_signer_b": "qipedc_signer_01",
           "same_verified_signer": true,
-          "mid_frame_mad": 0.1494
-        },
-        {
-          "label": "kẹo",
-          "video_a": "W01743N.mp4",
-          "video_b": "W01743T.mp4",
-          "verified_signer_a": "qipedc_signer_03",
-          "verified_signer_b": "qipedc_signer_03",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.0894
+          "mid_frame_mad": 0.6154
         },
         {
           "label": "muốn",
@@ -200,7 +140,16 @@
           "verified_signer_a": "qipedc_signer_03",
           "verified_signer_b": "qipedc_signer_03",
           "same_verified_signer": true,
-          "mid_frame_mad": 0.1761
+          "mid_frame_mad": 0.5754
+        },
+        {
+          "label": "mùa xuân",
+          "video_a": "W02272N.mp4",
+          "video_b": "W02272T.mp4",
+          "verified_signer_a": "qipedc_signer_03",
+          "verified_signer_b": "qipedc_signer_03",
+          "same_verified_signer": true,
+          "mid_frame_mad": 0.5521
         },
         {
           "label": "mới",
@@ -209,61 +158,7 @@
           "verified_signer_a": "qipedc_signer_03",
           "verified_signer_b": "qipedc_signer_03",
           "same_verified_signer": true,
-          "mid_frame_mad": 0.2887
-        },
-        {
-          "label": "phở",
-          "video_a": "W02696N.mp4",
-          "video_b": "W02696T.mp4",
-          "verified_signer_a": "qipedc_signer_03",
-          "verified_signer_b": "qipedc_signer_03",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1484
-        },
-        {
-          "label": "quả dừa",
-          "video_a": "W02732N.mp4",
-          "video_b": "W02732T.mp4",
-          "verified_signer_a": "qipedc_signer_03",
-          "verified_signer_b": "qipedc_signer_03",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.0893
-        },
-        {
-          "label": "sữa",
-          "video_a": "W03042B.mp4",
-          "video_b": "W03042T.mp4",
-          "verified_signer_a": "qipedc_signer_02",
-          "verified_signer_b": "qipedc_signer_02",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1422
-        },
-        {
-          "label": "thông minh",
-          "video_a": "W03288N.mp4",
-          "video_b": "W03288T.mp4",
-          "verified_signer_a": "qipedc_signer_03",
-          "verified_signer_b": "qipedc_signer_03",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1447
-        },
-        {
-          "label": "thơm",
-          "video_a": "W03314N.mp4",
-          "video_b": "W03314T.mp4",
-          "verified_signer_a": "qipedc_signer_05",
-          "verified_signer_b": "qipedc_signer_05",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1041
-        },
-        {
-          "label": "tiếp tục",
-          "video_a": "W03421N.mp4",
-          "video_b": "W03421T.mp4",
-          "verified_signer_a": "qipedc_signer_05",
-          "verified_signer_b": "qipedc_signer_05",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.0869
+          "mid_frame_mad": 0.6979
         },
         {
           "label": "từ chối",
@@ -272,37 +167,10 @@
           "verified_signer_a": "qipedc_signer_02",
           "verified_signer_b": "qipedc_signer_02",
           "same_verified_signer": true,
-          "mid_frame_mad": 0.1649
-        },
-        {
-          "label": "xem",
-          "video_a": "D0192N.mp4",
-          "video_b": "D0192T.mp4",
-          "verified_signer_a": "qipedc_signer_01",
-          "verified_signer_b": "qipedc_signer_01",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1421
-        },
-        {
-          "label": "yếu",
-          "video_a": "W04059N.mp4",
-          "video_b": "W04059T.mp4",
-          "verified_signer_a": "qipedc_signer_04",
-          "verified_signer_b": "qipedc_signer_04",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1264
-        },
-        {
-          "label": "ông ngoại",
-          "video_a": "W02575B.mp4",
-          "video_b": "W02575T.mp4",
-          "verified_signer_a": "qipedc_signer_02",
-          "verified_signer_b": "qipedc_signer_02",
-          "same_verified_signer": true,
-          "mid_frame_mad": 0.1938
+          "mid_frame_mad": 0.5729
         }
       ],
-      "split_recommendation": "Assign all 5 QIPEDC actors to train split because individual QIPEDC actors only cover subsets of classes (2-21/30) and include 26 re-watermarked duplicate pairs; keeping val and test 100% on multi-signer VSL-v2 guarantees identical val/test domain distribution and zero duplicate/actor leakage."
+      "split_recommendation": "Assign all 5 QIPEDC actors to train split because individual QIPEDC actors only cover subsets of classes (2-15/80 across 34 classes total) and include 11 re-watermarked duplicate pairs; keeping val and test 100% on multi-signer VSL-v2 guarantees identical val/test domain distribution, 80/80 class coverage, and zero duplicate/actor leakage."
     },
     "kaggle_vsl_v2": {
       "dataset_slug": "nguyenanfms/vsl-vietnamese-sign-language-v2",
@@ -317,142 +185,145 @@
         "raw/raw/VSL400/Part_7/split_7/front_view.json"
       ],
       "total_vsl400_catalog_entries": 24753,
-      "num_clips": 1930,
+      "num_clips": 5029,
       "num_verified_signers": 26,
-      "all_signers_cover_all_30_classes": true,
+      "min_signers_per_class": 25,
+      "max_signers_per_class": 26,
+      "min_classes_covered_per_signer": 79,
+      "all_signers_cover_all_80_classes": false,
       "signers": [
         {
           "signer_id": "vsl2_signer_001",
-          "num_clips": 67,
-          "num_classes_covered": 30
+          "num_clips": 173,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_002",
-          "num_clips": 63,
-          "num_classes_covered": 30
+          "num_clips": 169,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_003",
-          "num_clips": 61,
-          "num_classes_covered": 30
+          "num_clips": 166,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_004",
-          "num_clips": 68,
-          "num_classes_covered": 30
+          "num_clips": 170,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_006",
-          "num_clips": 68,
-          "num_classes_covered": 30
+          "num_clips": 168,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_007",
-          "num_clips": 61,
-          "num_classes_covered": 30
+          "num_clips": 163,
+          "num_classes_covered": 79
         },
         {
           "signer_id": "vsl2_signer_008",
-          "num_clips": 60,
-          "num_classes_covered": 30
+          "num_clips": 165,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_009",
-          "num_clips": 81,
-          "num_classes_covered": 30
+          "num_clips": 212,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_010",
-          "num_clips": 73,
-          "num_classes_covered": 30
+          "num_clips": 187,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_011",
-          "num_clips": 73,
-          "num_classes_covered": 30
+          "num_clips": 199,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_012",
-          "num_clips": 71,
-          "num_classes_covered": 30
+          "num_clips": 174,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_013",
-          "num_clips": 62,
-          "num_classes_covered": 30
+          "num_clips": 165,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_014",
-          "num_clips": 75,
-          "num_classes_covered": 30
+          "num_clips": 199,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_015",
-          "num_clips": 87,
-          "num_classes_covered": 30
+          "num_clips": 244,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_016",
-          "num_clips": 66,
-          "num_classes_covered": 30
+          "num_clips": 175,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_018",
-          "num_clips": 63,
-          "num_classes_covered": 30
+          "num_clips": 163,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_019",
-          "num_clips": 62,
-          "num_classes_covered": 30
+          "num_clips": 162,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_020",
-          "num_clips": 84,
-          "num_classes_covered": 30
+          "num_clips": 211,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_021",
-          "num_clips": 63,
-          "num_classes_covered": 30
+          "num_clips": 165,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_022",
-          "num_clips": 66,
-          "num_classes_covered": 30
+          "num_clips": 172,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_023",
-          "num_clips": 67,
-          "num_classes_covered": 30
+          "num_clips": 174,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_024",
-          "num_clips": 138,
-          "num_classes_covered": 30
+          "num_clips": 354,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_025",
-          "num_clips": 80,
-          "num_classes_covered": 30
+          "num_clips": 208,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_026",
-          "num_clips": 156,
-          "num_classes_covered": 30
+          "num_clips": 380,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_027",
-          "num_clips": 60,
-          "num_classes_covered": 30
+          "num_clips": 160,
+          "num_classes_covered": 80
         },
         {
           "signer_id": "vsl2_signer_028",
-          "num_clips": 55,
-          "num_classes_covered": 30
+          "num_clips": 151,
+          "num_classes_covered": 80
         }
       ],
-      "split_recommendation": "Split all 26 verified VSL-v2 studio signers disjointly across train (~18 signers), val (~4 signers), and test (~4 signers) for ~100% class coverage (30/30 classes), ~9-12 clips/class in both val and test, identical val/test domain distribution, and 0% signer leakage."
+      "split_recommendation": "Split all 26 verified VSL-v2 studio signers disjointly across train (~18 signers), val (~4 signers), and test (~4 signers) for 100% class coverage (80/80 classes), ~8-12 clips/class in both val and test, identical val/test domain distribution, and 0% signer leakage."
     }
   }
 }
