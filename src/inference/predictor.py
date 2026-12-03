@@ -64,6 +64,7 @@ class VSLRealtimePredictor:
         end_gap: int = 8,
         max_segment: int = 120,
         preview_stride: int = 1,
+        correct_aspect_ratio: bool = False,
     ) -> None:
         if mode not in ("segment", "sliding"):
             raise ValueError("mode phải là 'segment' hoặc 'sliding'")
@@ -77,6 +78,10 @@ class VSLRealtimePredictor:
             seq_cfg["smooth_window"] = int(smooth_window)
             self.cfg["sequence"] = seq_cfg
 
+        if correct_aspect_ratio:  # Bước 13: khung webcam không vuông (frame_dict cần width/height)
+            from src.inference.classifier import with_aspect_correction
+
+            self.cfg = with_aspect_correction(self.cfg)
         self.expected_dim = int(meta.get("D", feature_dim(self.cfg)))
         self.target_len = int(meta.get("L", 48))
         self.class_names: list[str] = self._resolve_class_names(class_names, meta)

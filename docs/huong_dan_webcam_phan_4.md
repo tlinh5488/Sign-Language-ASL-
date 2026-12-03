@@ -28,6 +28,7 @@ Tham số chỉnh khi chạy (trong config dùng dấu gạch dưới, vd. `end_
 | `--min-active` | 10 | Số frame thấy tay tối thiểu; đoạn ngắn hơn bị bỏ qua |
 | `--cooldown` | 18 | Chỉ dùng cho `--mode sliding` |
 | `--camera` | 0 | Laptop có nhiều camera thì thử 1, 2 |
+| `--frame-fix` | aspect | Xử lý khung webcam không vuông so với video huấn luyện 224×224: `aspect` (mặc định, tốt nhất khi đo), `crop` (cắt vuông quanh người), `none`. Xem [khung_hinh_webcam.md](khung_hinh_webcam.md) |
 | `--preview-stride` | 1 | Máy yếu, FPS thấp → 2–3 (chỉ ảnh hưởng dự đoán tạm, không ảnh hưởng từ được chốt) |
 | `--clear-after-idle-sec` | 0 | Đặt ví dụ 4 để tự bắt đầu câu mới sau 4 giây không thấy tay |
 
@@ -62,7 +63,7 @@ Mở `outputs/webcam_eval/report.md`:
   | Chênh lệch | Ý nghĩa | Việc cần làm |
   |---|---|---|
   | ≤ 10 điểm % | Lệch miền nhỏ | Dùng được ngay |
-  | 10–20 điểm % | Lệch miền vừa | Bỏ các từ yếu khỏi câu trình bày; cân nhắc Bước 13 (cắt khung quanh người) |
+  | 10–20 điểm % | Lệch miền vừa | Bỏ các từ yếu khỏi câu trình bày; so sánh `frame_fix` trên video thật bằng `scripts/crop_experiment.py --video-dir ...` |
   | > 20 điểm % | Lệch miền lớn | Làm Bước 13 và/hoặc Bước 14 (fine-tune với video tự quay) |
 
 - **Theo người ký**: nếu chỉ một người thấp, thường do cách ký hoặc khung hình của người đó; xem lại video của họ.
