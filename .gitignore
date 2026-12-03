@@ -18,9 +18,18 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Video .mp4 KHÔNG đưa vào git (quá nặng: raw ~603 MiB, augmented ~890 MiB).
+# Tải lại video gốc:      python -m src.data.download_kaggle --dataset all --sync-videos --config configs/data_config.yaml
+# Sinh lại video tăng cường: python -m src.data.augment --config configs/data_config.yaml --kaggle-only
+# Metadata nhẹ trong data/raw (label.csv, split_manifest.tsv, *.json) VẪN được track.
+# LƯU Ý: video tự quay (data/raw/self_recorded/*.mp4) cũng bị ignore và KHÔNG tải lại được
+# từ Kaggle -> nếu có, phải sao lưu riêng (Google Drive/LFS) trước khi xóa máy.
+data/raw/**/*.mp4
+data/augmented/
+
 # Stage 2 per-sample intermediate caches & legacy demo directory
-# (Real Stage 1 raw & train-augmented .mp4 videos, all manifests/splits/reports,
-#  landmark index CSVs, feature JSONs, and packed data/features/{train,val,test}.npz ARE tracked)
+# (All manifests/splits/reports, landmark index CSVs, feature JSONs,
+#  and packed data/features/{train,val,test}.npz ARE tracked)
 data/landmarks/*/**/*.npz
 data/landmarks/*/**/*.npy
 data/features/*/*.npy
