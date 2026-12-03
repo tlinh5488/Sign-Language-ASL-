@@ -222,24 +222,50 @@ final_text = buf.flush()
 # -> "Xin giới thiệu em là sinh viên chăm chỉ."
 ```
 
+### 7.3. Hạn chế đã biết của bộ đặc trưng
+
+- **Tăng cường 2x ở Giai đoạn 1 gần như bị chuẩn hóa triệt tiêu**: chỉ còn xoay ±8° và cắt đầu/cuối tạo khác biệt (tịnh tiến, co giãn, tốc độ, ánh sáng, nhiễu đều mất sau chuẩn hóa và resample), nên Phần 3 bổ sung tăng cường online trên landmark.
+- **`mask` luôn là `True`** sau resample, không dùng để đánh dấu khung thiếu tay.
+- **6 mẫu train không có tay** (`vsl2_noi_018193`, `vsl2_cau_022495` và bản `_aug1`/`_aug2`), ảnh hưởng không đáng kể.
+- **QIPEDC chỉ có trong train** (1280×720, 34/80 lớp); `val`/`test` là 100% VSL-v2.
+- **Lệch miền khi dùng webcam**: dữ liệu huấn luyện là video studio 224×224 cắt sát người, nên cần đo lại trên video tự quay (xem mục 7c).
+
+Chi tiết: [docs/preprocess_guide.md](docs/preprocess_guide.md) mục 8.
+
 ---
 
 ## 7b. Giai đoạn 3 — Mô hình LSTM/BiLSTM & xuất ONNX (Hiếu)
 
-> Phiếu tìm hiểu: [docs/phieu_tim_hieu_phan_3_hieu.md](docs/phieu_tim_hieu_phan_3_hieu.md) · Bảng đủ 21 lần chạy: [docs/hieu_experiment_results.md](docs/hieu_experiment_results.md)
+> Phiếu tìm hiểu: [docs/phieu_tim_hieu_phan_3_hieu.md](docs/phieu_tim_hieu_phan_3_hieu.md) · Bảng đủ các lần chạy (80 lớp và bản 30 lớp cũ): [docs/hieu_experiment_results.md](docs/hieu_experiment_results.md)
 
-| Mô hình (3 seed, TB ± std) | Tham số | val macro-F1 | test macro-F1 |
+Huấn luyện lại trên bộ **80 lớp** (train 10.737 mẫu gồm tăng cường / val 751 / test 760, tách biệt người ký hiệu). Chọn mô hình theo **val macro-F1**, test chỉ để báo cáo.
+
+| Mô hình | Tham số | val macro-F1 | test macro-F1 |
 | :--- | ---: | :---: | :---: |
-| Baseline LSTM 1 tầng | 176K | 0.897 ± 0.014 | 0.848 ± 0.005 |
-| BiLSTM 2 tầng, dropout 0.3 | 695K | 0.917 ± 0.001 | 0.865 ± 0.021 |
-| **BiLSTM 3 tầng, dropout 0.5 (bàn giao)** | 1.09M | **0.929 ± 0.010** | 0.854 ± 0.002 |
+| Baseline LSTM 1 tầng | 183K | 0.926 | 0.813 |
+| BiLSTM 3 tầng | 1.10M | 0.968 | 0.878 |
+| BiLSTM 2 tầng + attention | 790K | 0.975 | 0.878 |
+| BiLSTM 2 tầng, dropout 0.5 | 707K | 0.961 | 0.853 |
+| BiLSTM 2 tầng, tắt tăng cường | 707K | 0.968 | 0.875 |
+| **BiLSTM 2 tầng, dropout 0.3 — 3 seed (TB ± std)** | 707K | **0.972 ± 0.004** | **0.878 ± 0.005** |
 
-Mô hình bàn giao cho Linh nằm ở `artifacts/final/` (`model.onnx` cùng `model_card.json`). Giao kèo: `features (B,48,207) float32` + `mask (B,48) bool` → `logits (B,30)`. Bản ONNX đã được kiểm tra khớp PyTorch trên 309 mẫu test (sai khác tối đa 3.3e-6, argmax trùng 100%). Khoảng cách val → test chủ yếu do 2 người trong tập test có video mà MediaPipe gần như không bắt được khuôn mặt (accuracy 54–78%, so với 94–97% ở 3 người còn lại). Chi tiết xem mục IV của phiếu.
+Mô hình bàn giao (`artifacts/final/`, seed 2024): **test accuracy 0.880, macro-F1 0.884, top-3 0.945**. Giao kèo: `features (B,48,207) float32` + `mask (B,48) bool` → `logits (B,80)`; tên lớp lấy từ `model_card.json`. Bản ONNX khớp PyTorch trên toàn bộ 760 mẫu test (sai khác tối đa 5.2e-6, argmax trùng 100% ở batch 1 và 64). Khoảng cách val → test chủ yếu do một người ký hiệu trong tập test (`vsl2_signer_025`, accuracy 0.70; ba người còn lại 0.93–0.97).
 
 ```powershell
-python scripts/run_hieu_experiments.py --config configs/train_experiments.yaml   # chạy lại toàn bộ thí nghiệm
-python -m src.train.train --arch bilstm --num-layers 3 --dropout 0.5 --output-dir artifacts/experiments/my_run
+python scripts/run_hieu_experiments.py --config configs/train_experiments_80.yaml   # chạy lại thí nghiệm 80 lớp (~1 giờ trên CPU 8 nhân)
+python -m src.train.train --arch bilstm --num-layers 2 --dropout 0.3 --output-dir artifacts/experiments_80/my_run
 ```
+
+---
+
+## 7c. Giai đoạn 4 — Nhận diện trực tiếp qua webcam (Linh)
+
+Hướng dẫn đầy đủ (lệnh chạy, quay video tự kiểm tra, danh sách câu gợi ý, phương án dự phòng): [docs/huong_dan_webcam_phan_4.md](docs/huong_dan_webcam_phan_4.md).
+
+- `src/inference/predictor.py` (`VSLRealtimePredictor`): dùng chung chuẩn hóa và xử lý cửa sổ với Phần 2, lấy tên lớp từ `model_card.json` và báo lỗi nếu số lớp của mô hình không khớp nhãn.
+- Chốt từ theo từng ký hiệu trọn vẹn (hạ tay xuống thì chốt), giống cách tạo mẫu huấn luyện. Kiểm tra trên video ghép câu của 4 người ở tập test: 61/64 từ đúng.
+- Chạy trực tiếp bằng webcam, hoặc chạy cùng pipeline trên video quay sẵn làm phương án dự phòng (có thể ghi lại video kết quả): xem lệnh trong hướng dẫn trên.
+- Đo độ chính xác trên video tự quay: `python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded`.
 
 ---
 

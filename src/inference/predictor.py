@@ -4,7 +4,13 @@ Tích hợp trọn vẹn:
 1. Chuẩn hóa từng frame dùng chung ``normalize_frame`` + ``make_state()``
 2. Xử lý cửa sổ trượt bằng ``process_realtime_window`` (nội suy + cắt nghỉ + resample + smooth)
 3. Suy luận ONNX Runtime (hoặc PyTorch fallback)
-4. Activity Gate + EMA smoothing + Cooldown + Sentence Builder + Optional TTS
+4. Chốt từ theo một trong hai chế độ:
+   - ``segment`` (mặc định): gom các frame từ lúc thấy tay đến khi tay hạ xuống
+     ``end_gap`` frame, rồi phân loại CẢ đoạn một lần — giống cách tạo mẫu huấn luyện
+     (cắt khung nghỉ không có tay, resample cả ký hiệu về L=48). Trong lúc đang ký chỉ
+     hiển thị dự đoán tạm, không chốt, nên không chốt nhầm ký hiệu mới làm được một nửa.
+   - ``sliding``: cửa sổ trượt + EMA + cooldown (chốt khi đang ký, nhanh nhưng dễ chốt nhầm).
+5. Sentence Builder + Optional TTS
 """
 
 from __future__ import annotations
@@ -52,27 +58,39 @@ class VSLRealtimePredictor:
         conf_threshold: float = 0.65,
         ema_alpha: float = 0.45,
         cooldown_frames: int = 18,
-        smooth_window: int = 3,
+        smooth_window: int = 0,
+        class_names: list[str] | None = None,
+        mode: str = "segment",
+        end_gap: int = 8,
+        max_segment: int = 120,
     ) -> None:
+        if mode not in ("segment", "sliding"):
+            raise ValueError("mode phải là 'segment' hoặc 'sliding'")
         self.model_path = Path(model_path)
         meta = json.loads(Path(feature_meta_path).read_text(encoding="utf-8"))
         self.cfg: dict[str, Any] = dict(meta.get("config_snapshot") or meta.get("config") or {})
+        # Mặc định KHÔNG làm mượt: đặc trưng huấn luyện (data/features) được tạo với
+        # smooth_window=0, làm mượt chỉ ở lúc suy luận sẽ gây lệch train/inference.
         if smooth_window >= 3:
             seq_cfg = dict(self.cfg.get("sequence", {}) or {})
-            seq_cfg.setdefault("smooth_window", smooth_window)
+            seq_cfg["smooth_window"] = int(smooth_window)
             self.cfg["sequence"] = seq_cfg
 
         self.expected_dim = int(meta.get("D", feature_dim(self.cfg)))
         self.target_len = int(meta.get("L", 48))
-        self.class_names: list[str] = [
-            str(c["label"]) for c in meta.get("class_list", [])
-        ] or [str(i) for i in range(int(meta.get("num_classes", 30)))]
+        self.class_names: list[str] = self._resolve_class_names(class_names, meta)
 
         self.window_size = int(window_size)
         self.min_active_frames = int(min_active_frames)
         self.conf_threshold = float(conf_threshold)
         self.ema_alpha = float(ema_alpha)
         self.cooldown_frames = int(cooldown_frames)
+        self.mode = mode
+        self.end_gap = int(end_gap)
+        self.max_segment = int(max_segment)
+        self._seg_feats: list[np.ndarray] = []
+        self._seg_hands: list[bool] = []
+        self._seg_gap = 0
 
         self._norm_state = make_state()
         self._feat_buf: deque[np.ndarray] = deque(maxlen=self.window_size)
@@ -84,7 +102,54 @@ class VSLRealtimePredictor:
 
         self._ort_session = None
         self._torch_model = None
+        self._ckpt_class_names: list[str] | None = None
         self._load_model()
+        if self._ckpt_class_names and class_names is None and not self._card_class_names():
+            self.class_names = list(self._ckpt_class_names)
+        self._check_num_classes()
+
+    # ------------------------------------------------------------------
+    # Tên lớp: ưu tiên nguồn đi kèm MÔ HÌNH, không lấy mù quáng từ feature_meta
+    # (mô hình 30 lớp + feature_meta 80 lớp => hiển thị sai nhãn).
+    # ------------------------------------------------------------------
+    def _card_class_names(self) -> list[str] | None:
+        card = self.model_path.parent / "model_card.json"
+        if card.exists():
+            try:
+                names = json.loads(card.read_text(encoding="utf-8")).get("class_names")
+                if names:
+                    return [str(n) for n in names]
+            except (OSError, ValueError):
+                return None
+        return None
+
+    def _resolve_class_names(self, explicit: list[str] | None, meta: Mapping[str, Any]) -> list[str]:
+        if explicit:
+            return [str(n) for n in explicit]
+        card_names = self._card_class_names()
+        if card_names:
+            return card_names
+        return [str(c["label"]) for c in meta.get("class_list", [])] or [
+            str(i) for i in range(int(meta.get("num_classes", 0) or 0))
+        ]
+
+    def _model_num_classes(self) -> int | None:
+        if self._ort_session is not None:
+            dim = self._ort_session.get_outputs()[0].shape[-1]
+            return int(dim) if isinstance(dim, int) else None
+        if self._torch_model is not None:
+            n = getattr(self._torch_model, "num_classes", None)
+            return int(n) if n is not None else None
+        return None
+
+    def _check_num_classes(self) -> None:
+        n_model = self._model_num_classes()
+        if n_model is not None and self.class_names and n_model != len(self.class_names):
+            raise ValueError(
+                f"Mô hình {self.model_path} có {n_model} đầu ra nhưng danh sách nhãn có "
+                f"{len(self.class_names)} lớp. Hãy dùng model_card.json/checkpoint đi kèm mô hình "
+                f"hoặc huấn luyện lại mô hình cho đúng số lớp."
+            )
 
     def _load_model(self) -> None:
         if self.model_path.suffix.lower() == ".onnx":
@@ -101,6 +166,10 @@ class VSLRealtimePredictor:
             # Checkpoint có chứa class_names (list[str]) nên không dùng weights_only=True.
             ckpt = torch.load(self.model_path, map_location="cpu", weights_only=False)
             self._torch_model = build_model_from_checkpoint(ckpt)
+            if ckpt.get("class_names"):
+                self._ckpt_class_names = [str(n) for n in ckpt["class_names"]]
+            if getattr(self._torch_model, "num_classes", None) is None and ckpt.get("num_classes"):
+                self._torch_model.num_classes = int(ckpt["num_classes"])
 
     def _predict_logits(self, X: np.ndarray, mask: np.ndarray) -> np.ndarray:
         x_in = X[None, ...].astype(np.float32)
@@ -119,6 +188,9 @@ class VSLRealtimePredictor:
         self._hand_buf.clear()
         self._ema_probs = None
         self._cooldown = 0
+        self._seg_feats.clear()
+        self._seg_hands.clear()
+        self._seg_gap = 0
 
     def clear_sentence(self) -> None:
         self.sentence.clear()
@@ -130,6 +202,8 @@ class VSLRealtimePredictor:
         lh_m = bool(frame_dict.get("left_hand_mask", False))
         rh_m = bool(frame_dict.get("right_hand_mask", False))
         has_hand = lh_m or rh_m
+        if self.mode == "segment":
+            return self._step_segment(vec, has_hand)
 
         self._feat_buf.append(vec)
         self._hand_buf.append(has_hand)
@@ -182,11 +256,72 @@ class VSLRealtimePredictor:
             probs=self._ema_probs.copy(),
         )
 
+    def _classify(self, feats: list[np.ndarray], hands: list[bool]) -> np.ndarray:
+        X_in, mask_in = process_realtime_window(
+            np.stack(feats, axis=0), self.cfg, hand_mask=np.asarray(hands, dtype=bool)
+        )
+        return _softmax(self._predict_logits(X_in, mask_in))
+
+    def _idle_result(self) -> PredictionResult:
+        return PredictionResult(False, None, None, 0.0, None, list(self.sentence))
+
+    def _step_segment(self, vec: np.ndarray, has_hand: bool) -> PredictionResult:
+        """Chế độ ``segment``: phân loại trọn một ký hiệu khi tay hạ xuống."""
+        if has_hand:
+            self._seg_feats.append(vec)
+            self._seg_hands.append(True)
+            self._seg_gap = 0
+        elif self._seg_feats:
+            self._seg_feats.append(vec)  # khoảng mất tay ngắn bên trong ký hiệu: giữ để nội suy
+            self._seg_hands.append(False)
+            self._seg_gap += 1
+        else:
+            return self._idle_result()
+
+        n_hand = int(sum(self._seg_hands))
+        finished = self._seg_gap >= self.end_gap or len(self._seg_feats) >= self.max_segment
+        if not finished:
+            if n_hand < self.min_active_frames:
+                return self._idle_result()
+            probs = self._classify(self._seg_feats, self._seg_hands)  # dự đoán tạm, chưa chốt
+            pid = int(np.argmax(probs))
+            return PredictionResult(True, self.class_names[pid], pid, float(probs[pid]), None,
+                                    list(self.sentence), probs)
+
+        # Kết thúc đoạn: bỏ các frame không tay ở cuối rồi phân loại cả đoạn
+        end = len(self._seg_hands)
+        while end > 0 and not self._seg_hands[end - 1]:
+            end -= 1
+        feats, hands = self._seg_feats[:end], self._seg_hands[:end]
+        self._seg_feats, self._seg_hands, self._seg_gap = [], [], 0
+        if n_hand < self.min_active_frames:
+            return self._idle_result()
+        probs = self._classify(feats, hands)
+        pid = int(np.argmax(probs))
+        conf = float(probs[pid])
+        label = self.class_names[pid]
+        committed = None
+        if conf >= self.conf_threshold:
+            self.sentence.append(label)
+            committed = label
+        return PredictionResult(True, label, pid, conf, committed, list(self.sentence), probs)
+
+    def sentence_text(self) -> str:
+        """Câu tiếng Việt tự nhiên ghép từ các từ đã chốt (dùng ``sentence_builder``)."""
+        if not self.sentence:
+            return ""
+        try:
+            from src.preprocess.sentence_builder import reconstruct_vietnamese_sentence
+
+            return reconstruct_vietnamese_sentence(self.sentence)
+        except Exception:
+            return " ".join(self.sentence)
+
     def speak_sentence_async(self) -> None:
         """Đọc câu hiện tại thành tiếng trên luồng riêng (không chặn webcam)."""
         if not self.sentence:
             return
-        text = " ".join(self.sentence)
+        text = self.sentence_text()
 
         def _run() -> None:
             try:
