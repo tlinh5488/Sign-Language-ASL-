@@ -55,3 +55,27 @@ def test_eval_video_dir_reports_domain_gap(tmp_path: Path) -> None:
     pc = pd.read_csv(out / "per_class.csv", encoding="utf-8-sig")
     assert {"test_accuracy", "gap"} <= set(pc.columns)
     assert "Lệch miền" in (out / "report.md").read_text(encoding="utf-8")
+
+
+def test_finetune_cv_and_train_all_with_cached_features(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Bước 14: fine-tune leave-one-signer-out + train-all chạy trọn, không đụng artifacts/final."""
+    import numpy as np
+
+    import scripts.finetune_webcam as ft
+    from src.train.dataset import load_npz_split
+
+    v = load_npz_split(REPO_ROOT / "data/features/val.npz")
+    n = 24
+    fake = {"X": v["X"][:n], "mask": v["mask"][:n], "y": v["y"][:n],
+            "signer": np.array(["signer_a", "signer_b", "signer_c"] * (n // 3)), "paths": np.array([f"v{i}" for i in range(n)])}
+    monkeypatch.setattr(ft, "self_features", lambda *a, **k: fake)
+    before = (REPO_ROOT / "artifacts/final/model.onnx").stat().st_mtime
+    out = tmp_path / "ft"
+    common = ["--epochs", "1", "--self-repeat", "2", "--orig-ratio", "1", "--out", str(out)]
+    assert ft.main(["--cv", *common]) == 0
+    rep = json.loads((out / "report_cv.json").read_text(encoding="utf-8"))
+    assert [f["holdout"] for f in rep["folds"]] == [["signer_a"], ["signer_b"], ["signer_c"]]
+    assert 0 <= rep["after_mean"] <= 1 and "verdict" in rep
+    assert ft.main(["--train-all", *common]) == 0
+    assert (out / "final" / "model.onnx").exists() and (out / "final" / "model_card.json").exists()
+    assert (REPO_ROOT / "artifacts/final/model.onnx").stat().st_mtime == before
