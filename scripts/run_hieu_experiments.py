@@ -152,15 +152,17 @@ def make_figures(rows: list[dict[str, Any]], final: dict[str, Any], root: Path, 
     cm = np.asarray(final["test"]["confusion_matrix"], dtype=float)
     cmn = cm / cm.sum(axis=1, keepdims=True).clip(min=1)
     names = final.get("class_names") or [str(i) for i in range(len(cm))]
-    fig, ax = plt.subplots(figsize=(11, 10))
+    many = len(names) > 40  # 80 lớp: bỏ số trong ô, thu nhỏ nhãn cho dễ đọc
+    fig, ax = plt.subplots(figsize=(18, 16) if many else (11, 10))
     im = ax.imshow(cmn, cmap="Blues", vmin=0, vmax=1)
-    ax.set_xticks(range(len(names)), names, rotation=75, fontsize=8)
-    ax.set_yticks(range(len(names)), names, fontsize=8)
-    for i in range(len(names)):
-        for j in range(len(names)):
-            if cm[i, j] > 0:
-                ax.text(j, i, int(cm[i, j]), ha="center", va="center", fontsize=6,
-                        color="white" if cmn[i, j] > 0.5 else "black")
+    ax.set_xticks(range(len(names)), names, rotation=90, fontsize=6 if many else 8)
+    ax.set_yticks(range(len(names)), names, fontsize=6 if many else 8)
+    if not many:
+        for i in range(len(names)):
+            for j in range(len(names)):
+                if cm[i, j] > 0:
+                    ax.text(j, i, int(cm[i, j]), ha="center", va="center", fontsize=6,
+                            color="white" if cmn[i, j] > 0.5 else "black")
     ax.set(xlabel="Dự đoán", ylabel="Thực tế",
            title=f"Confusion matrix test — {final['run_name']} (macro-F1={final['test']['macro_f1']:.3f})")
     fig.colorbar(im, fraction=0.046)
@@ -180,7 +182,8 @@ def export_final(final: dict[str, Any], root: Path, final_dir: Path, features_di
         shutil.copy2(src / f, final_dir / f)
     meta = json.loads((features_dir / "feature_meta.json").read_text(encoding="utf-8"))
     card = {
-        "model_name": "VSL-30 sign classifier",
+        "model_name": f"VSL-{final['num_classes']} sign classifier",
+        "num_classes": final["num_classes"],
         "source_run": final["run_name"],
         "hparams": final["_hp"],
         "num_params": final["num_params"],

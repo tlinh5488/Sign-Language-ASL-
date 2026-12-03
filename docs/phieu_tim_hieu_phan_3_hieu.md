@@ -1,5 +1,7 @@
 # PHIẾU TÌM HIỂU VÀ PHÂN CÔNG NHÓM — PHẦN 3: MÔ HÌNH (HIẾU)
 
+> **Cập nhật:** phiếu này mô tả lần chạy trên bộ dữ liệu **30 lớp cũ**. Bộ dữ liệu hiện hành là **80 lớp** (train 10.737 / val 751 / test 760); mô hình đã được huấn luyện lại bằng `configs/train_experiments_80.yaml`. Mô hình bàn giao mới là BiLSTM 2 tầng, dropout 0.3, đầu ra `logits (B,80)`: val macro-F1 0.978, test macro-F1 0.884, test accuracy 0.880, ONNX khớp PyTorch trên 760 mẫu. Số liệu đầy đủ xem [hieu_experiment_results.md](hieu_experiment_results.md). Các số liệu bên dưới cần được Hiếu cập nhật lại theo bản 80 lớp.
+
 - **Đề tài:** Mô hình nhận diện ngôn ngữ ký hiệu (Ngôn ngữ ký hiệu tay tiếng Việt — VSL), 30 lớp
 - **Giai đoạn phụ trách:** Phần 3 — Huấn luyện (Baseline LSTM → BiLSTM nhiều tầng → Tinh chỉnh siêu tham số → Xuất ONNX)
 - **Người phụ trách:** Hiếu (phần đánh giá chuyên sâu F1/confusion matrix/phân tích lỗi: Thiên)

@@ -1,0 +1,43 @@
+# Giai đoạn 3 (Hiếu) — Kế hoạch thí nghiệm RÚT GỌN cho bản 80 lớp (5.090 video, 12.248 mẫu)
+# Chạy: python scripts/run_hieu_experiments.py --config configs/train_experiments_80.yaml
+# Quy tắc: CHỌN mô hình chỉ theo val macro-F1. Test chỉ dùng để báo cáo, không dùng để chọn.
+#
+# Vì sao rút gọn so với configs/train_experiments.yaml (bản 30 lớp, 21 run):
+#   - Trên CPU 8 nhân, 1 epoch BiLSTM 3 tầng ~52 s với 10.737 mẫu train (gấp ~4 lần bản 30 lớp);
+#     chạy đủ 21 run (có hidden 256 / batch 32 rất chậm) mất ~8–10 giờ.
+#   - Giữ các so sánh chính: baseline LSTM, BiLSTM 2/3 tầng, BiLSTM+attention,
+#     dropout 0.5 (thắng ở bản 30 lớp), ablation tắt augment, và 3 seed cho cấu hình cuối.
+#   - Bỏ: lstm 2 tầng, bilstm 1 tầng, lr, batch, hidden 256 (bản 30 lớp không cải thiện val).
+
+features_dir: "data/features"          # (N, 48, 207) bản 80 lớp từ Phần 2 (Thiên)
+output_root: "artifacts/experiments_80"
+final_dir: "artifacts/final"           # Bàn giao cho Linh (Phần 4)
+
+defaults:
+  epochs: 30
+  patience: 7            # early stopping theo val macro-F1
+  batch_size: 64
+  lr: 0.001
+  hidden_dim: 128
+  num_layers: 2
+  dropout: 0.3
+  weight_decay: 0.0001
+  label_smoothing: 0.05
+  augment: true
+  seed: 42
+
+# Stage A — So sánh kiến trúc
+stage_a:
+  - {name: A1_lstm_l1,        arch: lstm,        num_layers: 1}
+  - {name: A4_bilstm_l2,      arch: bilstm,      num_layers: 2}
+  - {name: A5_bilstm_l3,      arch: bilstm,      num_layers: 3}
+  - {name: A6_bilstm_attn_l2, arch: bilstm_attn, num_layers: 2}
+
+# Stage B — Tinh chỉnh từng yếu tố trên BiLSTM tốt nhất của Stage A
+stage_b:
+  dropout: [0.5]
+  augment: [false]
+
+# Stage C — Gộp giá trị tốt nhất, rồi chạy lại cấu hình cuối với nhiều seed
+stage_c:
+  seeds: [42, 7, 2024]

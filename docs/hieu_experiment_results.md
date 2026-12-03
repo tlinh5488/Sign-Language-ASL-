@@ -1,5 +1,73 @@
 # Kết quả thí nghiệm Giai đoạn 3 (Hiếu)
 
+## Bản 80 lớp — hiện hành (mô hình bàn giao ở `artifacts/final/`)
+
+Dữ liệu: `data/features/` 80 lớp, train 10.737 (gồm tăng cường) / val 751 / test 760, tách biệt người ký hiệu.
+Sinh bởi `python scripts/run_hieu_experiments.py --config configs/train_experiments_80.yaml` (kế hoạch rút gọn 8 lần chạy, CPU). Hình: `docs/figures/hieu_*.png`.
+Cấu hình gộp ở Stage C trùng với A4_bilstm_l2 (Stage B không cải thiện) nên seed 42 của cấu hình cuối chính là A4.
+
+Chọn mô hình theo **val macro-F1**; cột test chỉ để báo cáo.
+
+| stage | run | arch | layers | hidden | dropout | lr | batch | augment | seed | params | best_epoch | sec_per_epoch | train_acc | val_acc | val_macro_f1 | test_acc | test_macro_f1 | train_val_gap |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | A1_lstm_l1 | lstm | 1 | 128 | 0.3 | 0.001 | 64 | True | 42 | 182,864 | 23 | 9.83 | 0.9857 | 0.9241 | 0.9257 | 0.8118 | 0.8126 | 0.0616 |
+| A | A4_bilstm_l2 | bilstm | 2 | 128 | 0.3 | 0.001 | 64 | True | 42 | 707,408 | 23 | 25.87 | 1.0 | 0.9654 | 0.97 | 0.8724 | 0.8748 | 0.0346 |
+| A | A5_bilstm_l3 | bilstm | 3 | 128 | 0.3 | 0.001 | 64 | True | 42 | 1,102,672 | 25 | 38.24 | 0.9999 | 0.9654 | 0.9682 | 0.8776 | 0.8778 | 0.0345 |
+| A | A6_bilstm_attn_l2 | bilstm_attn | 2 | 128 | 0.3 | 0.001 | 64 | True | 42 | 789,713 | 18 | 28.74 | 0.9981 | 0.972 | 0.9752 | 0.8711 | 0.8781 | 0.0261 |
+| B | B_dropout_0.5 | bilstm | 2 | 128 | 0.5 | 0.001 | 64 | True | 42 | 707,408 | 10 | 23.05 | 0.9661 | 0.9574 | 0.9605 | 0.8434 | 0.8532 | 0.0087 |
+| B | B_augment_false | bilstm | 2 | 128 | 0.3 | 0.001 | 64 | False | 42 | 707,408 | 24 | 22.1 | 1.0 | 0.964 | 0.9676 | 0.8724 | 0.8753 | 0.036 |
+| C | C_final_seed7 | bilstm | 2 | 128 | 0.3 | 0.001 | 64 | True | 7 | 707,408 | 19 | 24.38 | 0.9991 | 0.964 | 0.9677 | 0.8711 | 0.8737 | 0.0351 |
+| C | C_final_seed2024 | bilstm | 2 | 128 | 0.3 | 0.001 | 64 | True | 2024 | 707,408 | 21 | 25.4 | 0.9997 | 0.9747 | 0.9775 | 0.8803 | 0.8844 | 0.025 |
+
+### Quyết định từng bước
+
+- Stage A: baseline LSTM tốt nhất = A1_lstm_l1 (val F1 0.9257); BiLSTM tốt nhất = A4_bilstm_l2 (val F1 0.97) -> làm gốc cho Stage B.
+- Stage B [dropout]: thử [0.3, 0.5] -> val F1 [0.97, 0.9605] -> chọn 0.3.
+- Stage B [augment]: thử [True, False] -> val F1 [0.97, 0.9676] -> chọn True.
+- Cấu hình cuối (val F1 cao nhất) = A4_bilstm_l2: {'arch': 'bilstm', 'num_layers': 2, 'hidden_dim': 128, 'dropout': 0.3, 'lr': 0.001, 'batch_size': 64, 'augment': True}.
+- Mô hình bàn giao = C_final_seed2024 (seed 2024, val F1 cao nhất trong các seed).
+
+### Độ ổn định theo seed (cấu hình cuối)
+
+```json
+{
+  "seeds": [
+    42,
+    7,
+    2024
+  ],
+  "val_macro_f1": {
+    "mean": 0.9717,
+    "std": 0.0042
+  },
+  "test_macro_f1": {
+    "mean": 0.8776,
+    "std": 0.0048
+  },
+  "test_accuracy": {
+    "mean": 0.8746,
+    "std": 0.0041
+  }
+}
+```
+
+### Kết quả theo người ký hiệu trên tập test (mô hình bàn giao)
+
+| Người ký hiệu | Số mẫu | Accuracy |
+|---|---:|---:|
+| vsl2_signer_003 | 166 | 0.928 |
+| vsl2_signer_010 | 187 | 0.973 |
+| vsl2_signer_011 | 199 | 0.945 |
+| vsl2_signer_025 | 208 | 0.697 |
+
+Khoảng cách val → test chủ yếu do một người (`vsl2_signer_025`). Các lớp yếu nhất (test F1): chị 0.50, anh 0.61, muốn 0.67, giỏi 0.67, bố 0.70, cô 0.72, nghe 0.72, nói 0.74 (nhóm đại từ/người thân ký hiệu gần giống nhau ở vùng mặt).
+
+---
+
+## Bản 30 lớp — cũ, lưu để tham khảo (không còn dùng)
+
+Dữ liệu cũ: train 4.251 / val 294 / test 309. Chạy bằng `configs/train_experiments.yaml` (21 lần chạy + 4 seed bổ sung).
+
 Sinh bởi `scripts/run_hieu_experiments.py` (Stage A–C) + 4 lần chạy seed bổ sung (Stage D). Hình: `docs/figures/hieu_*.png`.
 
 Chọn mô hình theo **val macro-F1**; cột test chỉ để báo cáo.
@@ -28,7 +96,7 @@ Chọn mô hình theo **val macro-F1**; cột test chỉ để báo cáo.
 | D | D_bilstm_l2_seed7 | bilstm | 2 | 128 | 0.3 | 0.001 | 64 | True | 7 | 694,558 | 20 | 9.81 | 1.0 | 0.915 | 0.9153 | 0.8576 | 0.8576 | 0.085 |
 | D | D_bilstm_l2_seed2024 | bilstm | 2 | 128 | 0.3 | 0.001 | 64 | True | 2024 | 694,558 | 14 | 9.58 | 1.0 | 0.915 | 0.9166 | 0.8414 | 0.8433 | 0.085 |
 
-## Stage D — So sánh 3 ứng viên qua 3 seed (42 / 7 / 2024)
+### Stage D — So sánh 3 ứng viên qua 3 seed (42 / 7 / 2024)
 
 | Cấu hình | val macro-F1 từng seed | val TB ± std | test macro-F1 từng seed | test TB ± std |
 |---|---|---|---|---|
@@ -38,7 +106,7 @@ Chọn mô hình theo **val macro-F1**; cột test chỉ để báo cáo.
 
 Stage D chỉ dùng để kiểm tra lại quyết định: chọn theo **trung bình val** vẫn là BiLSTM 3 tầng dropout 0.5 → giữ nguyên mô hình bàn giao.
 
-## Quyết định từng bước
+### Quyết định từng bước
 
 - Stage A: baseline LSTM tốt nhất = A1_lstm_l1 (val F1 0.9083); BiLSTM tốt nhất = A5_bilstm_l3 (val F1 0.9247) -> làm gốc cho Stage B.
 - Stage B [lr]: thử [0.001, 0.0005, 0.003] -> val F1 [0.9247, 0.9192, 0.9157] -> chọn 0.001.
@@ -50,7 +118,7 @@ Stage D chỉ dùng để kiểm tra lại quyết định: chọn theo **trung 
 - Cấu hình cuối (val F1 cao nhất) = B_dropout_0.5: {'arch': 'bilstm', 'num_layers': 3, 'hidden_dim': 128, 'dropout': 0.5, 'lr': 0.001, 'batch_size': 64, 'augment': True}.
 - Mô hình bàn giao = B_dropout_0.5 (seed 42, val F1 cao nhất trong các seed).
 
-## Độ ổn định theo seed (cấu hình cuối)
+### Độ ổn định theo seed (cấu hình cuối)
 
 ```json
 {
