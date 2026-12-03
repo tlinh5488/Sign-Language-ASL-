@@ -28,7 +28,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from src.inference.predictor import VSLRealtimePredictor
-from src.preprocess.extract_landmarks import results_to_arrays
+from src.preprocess.crop import HolisticRunner
 
 
 def _load_vn_font(size: int = 24):
@@ -112,6 +112,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--preview-stride", type=int, default=1, help="(segment) Chạy dự đoán tạm mỗi N frame (máy yếu: 2–3)")
     p.add_argument("--clear-after-idle-sec", type=float, default=0.0,
                    help="Tự bắt đầu câu mới sau N giây không thấy tay (0 = tắt)")
+    p.add_argument("--frame-fix", choices=["none", "aspect", "crop"], default="aspect",
+                   help="Xử lý khung webcam không vuông (Bước 13): aspect = hiệu chỉnh tỉ lệ, crop = cắt vuông quanh người")
+    p.add_argument("--crop-scale", type=float, default=1.0, help="(crop) >1 nới rộng khung cắt so với bố cục huấn luyện")
+    p.add_argument("--crop-size", type=int, default=0, help="(crop) resize ảnh cắt về N×N (0 = giữ độ phân giải)")
     p.set_defaults(holistic=dict(HOLISTIC_DEFAULTS))
     return p
 
@@ -144,6 +148,7 @@ def run(args: argparse.Namespace) -> dict:
         mode=args.mode,
         end_gap=args.end_gap,
         preview_stride=args.preview_stride,
+        correct_aspect_ratio=args.frame_fix == "aspect",
     )
     hcfg = {**HOLISTIC_DEFAULTS, **(getattr(args, "holistic", None) or {})}
     max_side = int(hcfg["max_side"])
@@ -160,15 +165,15 @@ def run(args: argparse.Namespace) -> dict:
     fps = 0.0
 
     idle_since: float | None = None
+    crop = {"scale": args.crop_scale, "out_size": args.crop_size} if args.frame_fix == "crop" else None
     # Tham số Holistic nên giữ giống lúc trích landmark huấn luyện (configs/preprocess_config.yaml)
-    with mp_holistic.Holistic(
-        static_image_mode=False,
+    with HolisticRunner(
+        crop=crop,
         model_complexity=int(hcfg["model_complexity"]),
-        smooth_landmarks=True,
-        refine_face_landmarks=False,
         min_detection_confidence=float(hcfg["min_detection_confidence"]),
         min_tracking_confidence=float(hcfg["min_tracking_confidence"]),
-    ) as holistic:
+        max_side=max_side,
+    ) as runner:
         while True:
             if paused:
                 key = cv2.waitKey(30) & 0xFF
@@ -183,14 +188,8 @@ def run(args: argparse.Namespace) -> dict:
                 print("Mất tín hiệu webcam.", flush=True)
                 break
             n_frames += 1
-            h, w = frame.shape[:2]
-            if max_side and max(h, w) > max_side:  # giống max_side lúc trích landmark
-                s = float(max_side) / max(h, w)
-                frame = cv2.resize(frame, (int(round(w * s)), int(round(h * s))), interpolation=cv2.INTER_AREA)
-
-            rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-            results = holistic.process(rgb)
-            frame_dict = results_to_arrays(results)
+            # Ảnh đưa vào Holistic: khung đã thu nhỏ về max_side, hoặc ảnh cắt vuông quanh người
+            frame_dict, results, frame = runner.process(frame)
             res = predictor.step(frame_dict)
             if res.committed_word:
                 committed_words.append(res.committed_word)
@@ -207,12 +206,15 @@ def run(args: argparse.Namespace) -> dict:
             t_prev = now
 
             vis = frame.copy()
-            if results.pose_landmarks:
-                mp_draw.draw_landmarks(vis, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS)
-            if results.left_hand_landmarks:
-                mp_draw.draw_landmarks(vis, results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS)
-            if results.right_hand_landmarks:
-                mp_draw.draw_landmarks(vis, results.right_hand_landmarks, mp_holistic.HAND_CONNECTIONS)
+            if crop is not None and max(vis.shape[:2]) < 480:  # ảnh cắt nhỏ: phóng to để dễ nhìn
+                k0 = 480.0 / max(vis.shape[:2])
+                vis = cv2.resize(vis, (int(vis.shape[1] * k0), int(vis.shape[0] * k0)))
+            if results is not None:  # None = chế độ crop chưa tìm thấy người
+                for lm, conn in ((results.pose_landmarks, mp_holistic.POSE_CONNECTIONS),
+                                 (results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS),
+                                 (results.right_hand_landmarks, mp_holistic.HAND_CONNECTIONS)):
+                    if lm:
+                        mp_draw.draw_landmarks(vis, lm, conn)
             if args.mirror_display:
                 vis = cv2.flip(vis, 1)
 
@@ -222,7 +224,7 @@ def run(args: argparse.Namespace) -> dict:
                     f"{predictor.class_names[i]} {res.probs[i]:.0%}" for i in top if i < len(predictor.class_names)
                 )
             else:
-                status = "Đang chờ tay..."
+                status = "Đang tìm người..." if results is None else "Đang chờ tay..."
             k = vis.shape[1] / 640.0  # co giãn chữ theo độ rộng khung webcam
 
             def fs(base: int) -> int:

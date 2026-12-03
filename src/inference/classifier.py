@@ -25,6 +25,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_META = REPO_ROOT / "data" / "features" / "feature_meta.json"
+FRAME_FIXES = ("none", "aspect", "crop")
 DEFAULT_HOLISTIC = {"model_complexity": 1, "min_detection_confidence": 0.4,
                     "min_tracking_confidence": 0.4, "min_side": 0, "max_side": 640}
 
@@ -33,6 +34,30 @@ def softmax(z: np.ndarray) -> np.ndarray:
     z = z - z.max(axis=-1, keepdims=True)
     e = np.exp(z)
     return e / e.sum(axis=-1, keepdims=True)
+
+
+def with_aspect_correction(cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """Bật ``correct_aspect_ratio`` (tọa độ đẳng hướng). Với video VUÔNG như dữ liệu huấn luyện
+    thì không đổi gì; với khung webcam 4:3/16:9 thì bỏ được độ giãn dọc so với lúc huấn luyện."""
+    out = dict(cfg)
+    out["normalization"] = {**(cfg.get("normalization") or {}), "correct_aspect_ratio": True}
+    return out
+
+
+def _iter_frames(video_path: str | Path):
+    import cv2
+
+    cap = cv2.VideoCapture(str(video_path))
+    if not cap.isOpened():
+        raise IOError(f"cannot open video: {video_path}")
+    try:
+        while True:
+            ok, f = cap.read()
+            if not ok:
+                break
+            yield f
+    finally:
+        cap.release()
 
 
 class SignClassifier:
@@ -45,7 +70,16 @@ class SignClassifier:
         *,
         backend: str | None = None,
         class_names: Sequence[str] | None = None,
+        frame_fix: str = "none",
+        crop: Mapping[str, Any] | None = None,
     ) -> None:
+        """``frame_fix`` xử lý khung hình KHÔNG vuông (webcam) khi đọc video (Bước 13):
+        ``none`` | ``aspect`` (hiệu chỉnh tỉ lệ khung lúc chuẩn hóa) | ``crop`` (cắt vuông quanh người,
+        tham số ``crop`` cho ``SignerCropper``). Không ảnh hưởng ``predict`` trên đặc trưng có sẵn."""
+        if frame_fix not in FRAME_FIXES:
+            raise ValueError(f"frame_fix phải là một trong {FRAME_FIXES}")
+        self.frame_fix = frame_fix
+        self.crop_cfg = dict(crop or {})
         path = Path(model_path)
         backend = backend or ("onnx" if path.suffix.lower() == ".onnx" else "torch")
         if backend not in ("onnx", "torch"):
@@ -90,6 +124,8 @@ class SignClassifier:
             ckpt_cfg = ckpt.get("feature_config")
 
         self.cfg: dict[str, Any] = dict(self.meta.get("config_snapshot") or self.meta.get("config") or ckpt_cfg or {})
+        if frame_fix == "aspect":
+            self.cfg = with_aspect_correction(self.cfg)
         self.class_names = self._resolve_names(class_names, ckpt_names)
         if n_out is not None and len(self.class_names) != n_out:
             raise ValueError(f"Mô hình {path} có {n_out} đầu ra nhưng danh sách nhãn có {len(self.class_names)} lớp.")
@@ -168,6 +204,14 @@ class SignClassifier:
         from src.preprocess.extract_landmarks import extract_video_landmarks
 
         h = self.holistic_config()
+        if self.frame_fix == "crop":
+            from src.preprocess.crop import landmarks_from_frames
+
+            return landmarks_from_frames(_iter_frames(video_path), crop=self.crop_cfg,
+                                         model_complexity=int(h["model_complexity"]),
+                                         min_detection_confidence=float(h["min_detection_confidence"]),
+                                         min_tracking_confidence=float(h["min_tracking_confidence"]),
+                                         max_side=h["max_side"])
         return extract_video_landmarks(video_path, model_complexity=int(h["model_complexity"]),
                                        min_detection_confidence=float(h["min_detection_confidence"]),
                                        min_tracking_confidence=float(h["min_tracking_confidence"]),

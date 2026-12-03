@@ -39,7 +39,7 @@ def test_webcam_config_defaults_and_cli_override() -> None:
 
     args = app.parse_args([])
     assert args.mode == "segment" and args.end_gap == 8 and args.conf == 0.65
-    assert args.holistic["max_side"] == 640 and args.clear_after_idle_sec == 0
+    assert args.holistic["max_side"] == 640 and args.clear_after_idle_sec == 0 and args.frame_fix == "aspect"
     args = app.parse_args(["--conf", "0.8", "--camera", "1"])
     assert args.conf == 0.8 and args.camera == 1 and args.end_gap == 8
 
