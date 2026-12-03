@@ -260,11 +260,11 @@ python -m src.train.train --arch bilstm --num-layers 2 --dropout 0.3 --output-di
 
 ## 7c. Giai đoạn 4 — Nhận diện trực tiếp qua webcam (Linh)
 
-Hướng dẫn đầy đủ (lệnh chạy, quay video tự kiểm tra, danh sách câu gợi ý, phương án dự phòng): [docs/huong_dan_webcam_phan_4.md](docs/huong_dan_webcam_phan_4.md).
+Hướng dẫn đầy đủ (lệnh chạy, quay video tự kiểm tra, danh sách câu gợi ý, chuẩn bị môi trường): [docs/huong_dan_webcam_phan_4.md](docs/huong_dan_webcam_phan_4.md).
 
 - `src/inference/predictor.py` (`VSLRealtimePredictor`): dùng chung chuẩn hóa và xử lý cửa sổ với Phần 2, lấy tên lớp từ `model_card.json` và báo lỗi nếu số lớp của mô hình không khớp nhãn.
 - Chốt từ theo từng ký hiệu trọn vẹn (hạ tay xuống thì chốt), giống cách tạo mẫu huấn luyện. Kiểm tra trên video ghép câu của 4 người ở tập test: 61/64 từ đúng.
-- Chạy trực tiếp bằng webcam, hoặc chạy cùng pipeline trên video quay sẵn làm phương án dự phòng (có thể ghi lại video kết quả): xem lệnh trong hướng dẫn trên.
+- Chỉ chạy trực tiếp bằng webcam: xem lệnh trong hướng dẫn trên.
 - Đo độ chính xác trên video tự quay: `python scripts/eval_webcam_set.py --video-dir data/raw/self_recorded`.
 
 ---
