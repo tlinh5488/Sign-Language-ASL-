@@ -104,3 +104,33 @@ def test_train_end_to_end_tiny(tmp_path: Path) -> None:
     assert rep["class_names"] == ["c0", "c1", "c2"]
     with np.load(out / "predictions_test.npz") as z:
         assert z["logits"].shape == (9, n_cls) and list(z["sample_ids"][:2]) == ["test_0", "test_1"]
+
+
+def test_train_limit_no_test_history_csv_and_checkpoint(tmp_path: Path) -> None:
+    """Bước 8: --limit, --no-test (không nạp test), history.csv có val top-5, checkpoint kèm cấu hình đặc trưng."""
+    import csv
+
+    rng = np.random.default_rng(5)
+    fdir = tmp_path / "features"
+    fdir.mkdir()
+    n_cls = 6
+    for split, n in (("train", 40), ("val", 18)):  # cố ý KHÔNG có test.npz
+        y = np.arange(n) % n_cls
+        X = rng.normal(size=(n, 8, 12)).astype(np.float32) + y[:, None, None].astype(np.float32)
+        np.savez(fdir / f"{split}.npz", X=X, y=y.astype(np.int64), mask=np.ones((n, 8), bool))
+    cfg = {"normalization": {"feature_set": "pose_upper+hands"}, "sequence": {"target_len": 8}}
+    (fdir / "feature_meta.json").write_text(json.dumps(
+        {"num_classes": n_cls, "class_list": [{"label": f"c{i}"} for i in range(n_cls)], "config_snapshot": cfg}),
+        encoding="utf-8")
+
+    out = tmp_path / "run"
+    rep = train_and_evaluate(fdir, out, arch="transformer", epochs=2, hidden_dim=16, num_layers=1, batch_size=8,
+                             limit=12, evaluate_test=False, grad_clip=0.5, verbose=False)
+    assert rep["test"] is None and rep["val"]["n"] == 12 and rep["onnx_parity"]["passed"]
+    assert not (out / "predictions_test.npz").exists()
+    rows = list(csv.DictReader(open(out / "history.csv", encoding="utf-8")))
+    assert len(rows) == 2 and "val_top5" in rows[0] and "val_macro_f1" in rows[0]
+    ckpt = torch.load(out / "best_model.pt", map_location="cpu", weights_only=False)
+    assert ckpt["feature_set"] == "pose_upper+hands" and ckpt["feature_config"] == cfg
+    assert ckpt["seq_len"] == 8 and ckpt["input_dim"] == 12 and ckpt["class_names"][0] == "c0"
+    assert ckpt["grad_clip"] == 0.5 and ckpt["limit"] == 12

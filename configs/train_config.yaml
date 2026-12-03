@@ -1,6 +1,7 @@
 # Giai đoạn 3 (Hiếu) — Cấu hình huấn luyện MỘT mô hình (cấu hình bàn giao hiện tại).
 # Chạy:  python -m src.train.train --config configs/train_config.yaml
 # Ghi đè từng tham số bằng dòng lệnh, vd: --config configs/train_config.yaml --epochs 5 --output-dir artifacts/experiments/thu
+# Chạy thử nhanh: --epochs 2 --limit 500 --no-onnx    |  Không đụng tới test: --no-test
 # So sánh nhiều cấu hình: scripts/run_hieu_experiments.py --config configs/train_experiments_80.yaml
 
 features_dir: "data/features"               # train/val/test.npz + feature_meta.json (Phần 2 — Thiên)
@@ -25,6 +26,7 @@ train:
   lr: 0.001                  # AdamW
   weight_decay: 0.0001
   label_smoothing: 0.05
+  grad_clip: 1.0             # cắt chuẩn gradient (0 = tắt)
   patience: 7                # early stopping theo val macro-F1 (KHÔNG dùng test để chọn)
   seed: 2024                 # seed của mô hình bàn giao
   num_threads: null          # null = dùng mọi nhân CPU
