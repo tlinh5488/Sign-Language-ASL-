@@ -253,7 +253,9 @@ Mô hình bàn giao (`artifacts/final/`, seed 2024): **test accuracy 0.880, macr
 
 ```powershell
 python scripts/run_hieu_experiments.py --config configs/train_experiments_80.yaml   # chạy lại thí nghiệm 80 lớp (~1 giờ trên CPU 8 nhân)
-python -m src.train.train --arch bilstm --num-layers 2 --dropout 0.3 --output-dir artifacts/experiments_80/my_run
+python -m src.train.train --config configs/train_config.yaml                       # huấn luyện lại đúng cấu hình bàn giao (seed 2024)
+python -m src.train.train --config configs/train_config.yaml --arch transformer --num-layers 3 --output-dir artifacts/experiments/tf   # kiến trúc: lstm | bilstm | bilstm_attn | bigru | transformer
+python -m src.train.train --config configs/train_config.yaml --epochs 5 --output-dir artifacts/experiments/thu   # dòng lệnh ghi đè config
 ```
 
 ---
