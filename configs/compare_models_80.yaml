@@ -1,0 +1,48 @@
+# Bước 9 — So sánh kiến trúc và ablation tăng cường trên bộ 80 lớp (seed 42).
+# Chạy: python scripts/compare_models.py --config configs/compare_models_80.yaml
+# CHỈ dùng tập val (không nạp test). Test đánh giá một lần duy nhất ở Bước 10.
+# Lần chạy đã có eval_report.json thì dùng lại, không train lại.
+
+features_dir: "data/features"
+output_root: "artifacts/compare_80"
+
+defaults:          # giống Stage A của configs/train_experiments_80.yaml để so sánh công bằng
+  epochs: 30
+  patience: 7
+  batch_size: 64
+  lr: 0.001
+  hidden_dim: 128
+  num_layers: 2
+  dropout: 0.3
+  weight_decay: 0.0001
+  label_smoothing: 0.05
+  augment: true
+  seed: 42
+
+# Phép tăng cường bổ sung ở Bước 6 (dùng cho các run có aug_plus: true)
+aug_plus:
+  rotate_deg: 10.0
+  time_warp: 0.3
+  frame_drop_prob: 0.1
+  hand_drop_prob: 0.3
+
+runs:
+  # Dùng lại kết quả đã có (cùng seed 42, cùng tham số)
+  - {name: lstm_l1,            arch: lstm,        num_layers: 1, reuse: "artifacts/experiments_80/A1_lstm_l1"}
+  - {name: bilstm_l2,          arch: bilstm,                     reuse: "artifacts/experiments_80/A4_bilstm_l2"}
+  - {name: bilstm_attn_l2,     arch: bilstm_attn,                reuse: "artifacts/experiments_80/A6_bilstm_attn_l2"}
+  - {name: bilstm_l2_no_aug,   arch: bilstm,      augment: false, reuse: "artifacts/experiments_80/B_augment_false"}
+  # Mới ở Bước 7 / Bước 6
+  - {name: bigru_l2,           arch: bigru}
+  - {name: transformer_l3,     arch: transformer, num_layers: 3}
+  - {name: bilstm_l2_aug_plus, arch: bilstm,      aug_plus: true}
+  - {name: transformer_l3_aug_plus, arch: transformer, num_layers: 3, aug_plus: true}
+  # Kiểm tra độ ổn định: BiGRU (val cao nhất ở seed 42) so với BiLSTM bàn giao, cùng 3 seed
+  - {name: bilstm_l2_seed7,    arch: bilstm, seed: 7,    reuse: "artifacts/experiments_80/C_final_seed7"}
+  - {name: bilstm_l2_seed2024, arch: bilstm, seed: 2024, reuse: "artifacts/experiments_80/C_final_seed2024"}
+  - {name: bigru_l2_seed7,     arch: bigru,  seed: 7}
+  - {name: bigru_l2_seed2024,  arch: bigru,  seed: 2024}
+  # Ablation công bằng: run aug_plus ở trên bị early stopping dừng ở epoch 16 sau một đỉnh val
+  # sớm (epoch 9) khi lr còn cao; chạy đủ 30 epoch cho cả hai phía để so sánh đúng.
+  - {name: bilstm_l2_full30,          arch: bilstm, patience: 30, reuse: "artifacts/experiments_80/A4_bilstm_l2"}  # A4 đã chạy đủ 30 epoch
+  - {name: bilstm_l2_aug_plus_full30, arch: bilstm, patience: 30, aug_plus: true}
