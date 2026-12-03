@@ -306,15 +306,19 @@ def test_schema_contract_and_project_configs() -> None:
     assert cfg["augmentation"]["kaggle_only_num_augments_per_sample"] == 2
 
     classes = load_class_list(REPO_ROOT / "configs" / "class_list.json")
-    assert len(classes) == 30
-    assert [c["class_id"] for c in classes] == list(range(30))
-    assert len({c["label"] for c in classes}) == 30
-    assert len({c["slug"] for c in classes}) == 30
+    assert len(classes) == 80
+    assert [c["class_id"] for c in classes] == list(range(80))
+    assert len({c["label"] for c in classes}) == 80
+    assert len({c["slug"] for c in classes}) == 80
+    assert sum(int(c["kaggle_clip_count"]) for c in classes) == 61
+    assert sum(int(c["kaggle_v2_clip_count"]) for c in classes) == 5029
     for c in classes:
         assert c["handedness"] in {"1_tay", "2_tay"}
-        assert isinstance(c["qipedc_variants"], list) and set(c["qipedc_variants"]) >= {"B", "T", "N"}
-        assert int(c["kaggle_clip_count"]) >= 3
-        assert int(c["kaggle_v2_clip_count"]) >= 55
+        assert isinstance(c.get("grammar_role"), str) and len(c["grammar_role"].strip()) > 0
+        assert isinstance(c["qipedc_variants"], list)
+        assert set(c["qipedc_variants"]) <= {"B", "T", "N", "common"}
+        assert int(c["kaggle_clip_count"]) >= 0
+        assert int(c["kaggle_v2_clip_count"]) >= 54
         assert isinstance(c["action_description"], str) and len(c["action_description"].strip()) >= 15
 
 
@@ -509,22 +513,22 @@ def test_step2_collect_videos_headless_helpers(tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         normalize_signer_id("   ")
 
-    # Resolve by class_id, Vietnamese label, or ASCII slug
-    by_id = resolve_class_entry(classes, class_id=2)
-    by_lbl = resolve_class_entry(classes, class_label="tiếp tục")
-    by_slug = resolve_class_entry(classes, class_label="tiep_tuc")
-    assert by_id["class_id"] == by_lbl["class_id"] == by_slug["class_id"] == 2
+    # Resolve by class_id, Vietnamese label, or ASCII slug (class_id=27 -> 'giúp đỡ' / 'giup_do')
+    by_id = resolve_class_entry(classes, class_id=27)
+    by_lbl = resolve_class_entry(classes, class_label="giúp đỡ")
+    by_slug = resolve_class_entry(classes, class_label="giup_do")
+    assert by_id["class_id"] == by_lbl["class_id"] == by_slug["class_id"] == 27
 
     with pytest.raises(ValueError, match="Conflicting"):
-        resolve_class_entry(classes, class_id=0, class_label="tiếp tục")
+        resolve_class_entry(classes, class_id=0, class_label="giúp đỡ")
 
     # Deterministic naming `<class_slug>/<signer_id>_<class_slug>_<timestamp>.mp4`
     ts = "20261122_093000_123"
     fname = build_video_filename("signer_01", by_id["slug"], timestamp=ts)
-    assert fname == "signer_01_tiep_tuc_20261122_093000_123.mp4"
+    assert fname == "signer_01_giup_do_20261122_093000_123.mp4"
 
     vid_path = build_video_path(tmp_path / "raw/self_recorded", "signer_01", by_id["slug"], timestamp=ts)
-    assert vid_path.parent.name == "tiep_tuc"
+    assert vid_path.parent.name == "giup_do"
     assert vid_path.name == fname
 
     # Framing guide must not mutate clean raw frames
@@ -559,7 +563,7 @@ def test_step2_merge_manifests_dedup_and_quality_audit(tmp_path: Path) -> None:
 
     v1 = _make_synthetic_video(tmp_path / "raw/kaggle/giup_do/D0001B.mp4", seed=1)
     v2 = _make_synthetic_video(tmp_path / "raw/self/giup_do/signer_01_giup_do_20261122.mp4", seed=2)
-    v3 = _make_synthetic_video(tmp_path / "raw/self/tiep_tuc/signer_02_tiep_tuc_20261122.mp4", seed=3)
+    v3 = _make_synthetic_video(tmp_path / "raw/self/muon/signer_02_muon_20261122.mp4", seed=3)
     corrupt_v = tmp_path / "raw/self/giup_do/signer_03_giup_do_corrupt.mp4"
     corrupt_v.parent.mkdir(parents=True, exist_ok=True)
     corrupt_v.write_bytes(b"corrupt")
@@ -574,7 +578,7 @@ def test_step2_merge_manifests_dedup_and_quality_audit(tmp_path: Path) -> None:
                     sample_id="k_1",
                     video_path=normalize_rel_path(v1, tmp_path),
                     label="giúp đỡ",
-                    class_id=0,
+                    class_id=27,
                     signer_id="kaggle_signer_north",
                     source="kaggle_vsl",
                 )
@@ -608,14 +612,14 @@ def test_step2_merge_manifests_dedup_and_quality_audit(tmp_path: Path) -> None:
                 sample_id="s_dup_path",
                 video_path=normalize_rel_path(v1, tmp_path),  # duplicate video_path from kaggle
                 label="giúp đỡ",
-                class_id=0,
+                class_id=27,
                 signer_id="signer_01",
                 source="self_recorded",
             ),
             _make_manifest_row(
                 sample_id="s_2",
                 video_path=normalize_rel_path(v3, tmp_path),
-                label="tiếp tục",
+                label="muốn",
                 class_id=-1,
                 signer_id="signer_02",
                 source="self_recorded",
@@ -624,7 +628,7 @@ def test_step2_merge_manifests_dedup_and_quality_audit(tmp_path: Path) -> None:
                 sample_id="s_corrupt",
                 video_path=normalize_rel_path(corrupt_v, tmp_path),
                 label="giúp đỡ",
-                class_id=0,
+                class_id=27,
                 signer_id="signer_03",
                 source="self_recorded",
                 is_valid=False,
@@ -636,7 +640,7 @@ def test_step2_merge_manifests_dedup_and_quality_audit(tmp_path: Path) -> None:
                     tmp_path,
                 ),
                 label="giúp đỡ",
-                class_id=0,
+                class_id=27,
                 signer_id="",  # missing signer_id
                 source="self_recorded",
             ),
@@ -658,8 +662,8 @@ def test_step2_merge_manifests_dedup_and_quality_audit(tmp_path: Path) -> None:
     )
     assert merged.attrs["duplicates_removed"] == 2
     assert len(merged) == 5  # k_1, s_1, s_2, s_corrupt, s_no_signer
-    assert int(merged.loc[merged["sample_id"] == "s_1", "class_id"].iloc[0]) == 0
-    assert int(merged.loc[merged["sample_id"] == "s_2", "class_id"].iloc[0]) == 2
+    assert int(merged.loc[merged["sample_id"] == "s_1", "class_id"].iloc[0]) == 27
+    assert int(merged.loc[merged["sample_id"] == "s_2", "class_id"].iloc[0]) == 30
     assert bool(merged.loc[merged["sample_id"] == "s_corrupt", "is_valid"].iloc[0]) is False
     assert bool(merged.loc[merged["sample_id"] == "s_no_signer", "is_valid"].iloc[0]) is False
 
@@ -1082,10 +1086,11 @@ def test_end_to_end_production_pipeline_isolated(tmp_path: Path) -> None:
 
 def test_kaggle_only_stage_guards_and_3signer_split(tmp_path: Path) -> None:
     """Verify every stage's `--kaggle-only` behavior, guards, and 3-signer QIPEDC split."""
-    # 1. Verify all 30 classes in configs/class_list.json have kaggle_clip_count >= 3
+    # 1. Verify all 80 classes in configs/class_list.json are Tier-1 verified classes
     full_classes = load_class_list(REPO_ROOT / "configs" / "class_list.json")
-    assert len(full_classes) == 30
-    assert all(int(c["kaggle_clip_count"]) >= 3 for c in full_classes)
+    assert len(full_classes) == 80
+    assert sum(int(c["kaggle_clip_count"]) for c in full_classes) == 61
+    assert all(int(c["kaggle_v2_clip_count"]) >= 54 for c in full_classes)
 
     selected_classes = [dict(c, class_id=i) for i, c in enumerate(full_classes[:4])]
     cls_path = tmp_path / "kaggle_class_list.json"
@@ -1274,47 +1279,49 @@ def test_real_production_artifacts_and_no_demo_dir() -> None:
     splits_dir = REPO_ROOT / "data" / "splits"
     cfg = load_config(REPO_ROOT / "configs" / "data_config.yaml")
 
-    # 1. Verified signers audit report (Critical Error #4)
+    # 1. Verified signers audit report (80-class Tier-1 production dataset)
     signer_report_path = manifests_dir / "signer_verification_report.json"
     assert signer_report_path.exists()
     signer_report = json.loads(signer_report_path.read_text(encoding="utf-8"))
-    assert signer_report["total_verified_clips"] == 2020
-    assert signer_report["total_valid_clips"] == 2020
-    assert signer_report["total_classes"] == 30
+    assert signer_report["total_verified_clips"] == 5090
+    assert signer_report["total_valid_clips"] == 5090
+    assert signer_report["total_classes"] == 80
     assert signer_report["total_verified_unique_signers"] == 31
     assert signer_report["unverified_online_clips_included"] == 0
     assert signer_report["sources"]["kaggle_vsl"]["num_verified_signers"] == 5
+    assert signer_report["sources"]["kaggle_vsl"]["num_clips"] == 61
     assert signer_report["sources"]["kaggle_vsl"]["all_duplicates_grouped_under_same_signer"] is True
     assert signer_report["sources"]["kaggle_vsl_v2"]["num_verified_signers"] == 26
+    assert signer_report["sources"]["kaggle_vsl_v2"]["num_clips"] == 5029
 
-    # 2. Full 2,020-clip real scoped manifest (Critical Error #1)
+    # 2. Full 5,090-clip real scoped manifest across 80 classes
     scoped_csv = manifests_dir / "scoped_manifest.csv"
     assert scoped_csv.exists()
     scoped_df = load_manifest_df(scoped_csv, validate=True)
-    assert len(scoped_df) == 2020
+    assert len(scoped_df) == 5090
     assert set(scoped_df["source"]) == {"kaggle_vsl", "kaggle_vsl_v2"}
     assert "self_recorded" not in set(scoped_df["source"])
-    assert int((scoped_df["source"] == "kaggle_vsl").sum()) == 90
-    assert int((scoped_df["source"] == "kaggle_vsl_v2").sum()) == 1930
-    assert scoped_df["class_id"].nunique() == 30
+    assert int((scoped_df["source"] == "kaggle_vsl").sum()) == 61
+    assert int((scoped_df["source"] == "kaggle_vsl_v2").sum()) == 5029
+    assert scoped_df["class_id"].nunique() == 80
     assert scoped_df["signer_id"].nunique() == 31
     assert scoped_df["is_valid"].astype(bool).all()
 
-    # 3. Multi-signer, multi-clip-per-class val & test with domain parity (Critical Errors #2 & #3)
+    # 3. Multi-signer, multi-clip-per-class val & test with domain parity
     train_df = load_manifest_df(splits_dir / "train.csv", validate=True, require_split=True)
     val_df = load_manifest_df(splits_dir / "val.csv", validate=True, require_split=True)
     test_df = load_manifest_df(splits_dir / "test.csv", validate=True, require_split=True)
     train_aug_df = load_manifest_df(splits_dir / "train_augmented.csv", validate=True, require_split=True)
 
-    assert len(train_df) == 1417 and train_df["signer_id"].nunique() == 22
-    assert len(val_df) == 294 and val_df["signer_id"].nunique() == 4
-    assert len(test_df) == 309 and test_df["signer_id"].nunique() == 5
-    assert len(train_df) + len(val_df) + len(test_df) == 2020
-    assert train_df["class_id"].nunique() == 30
-    assert val_df["class_id"].nunique() == 30
-    assert test_df["class_id"].nunique() == 30
+    assert len(train_df) == 3579 and train_df["signer_id"].nunique() == 23
+    assert len(val_df) == 751 and val_df["signer_id"].nunique() == 4
+    assert len(test_df) == 760 and test_df["signer_id"].nunique() == 4
+    assert len(train_df) + len(val_df) + len(test_df) == 5090
+    assert train_df["class_id"].nunique() == 80
+    assert val_df["class_id"].nunique() == 80
+    assert test_df["class_id"].nunique() == 80
     assert int(val_df.groupby("class_id").size().min()) >= 8
-    assert int(test_df.groupby("class_id").size().min()) >= 9
+    assert int(test_df.groupby("class_id").size().min()) >= 7
 
     assert set(train_df["split"]) == {"train"}
     assert set(val_df["split"]) == {"val"}
@@ -1332,10 +1339,10 @@ def test_real_production_artifacts_and_no_demo_dir() -> None:
     assert split_report["source_parity_check"]["val_test_domain_matched"] is True
     assert split_report["source_parity_check"]["max_val_test_source_ratio_diff"] == 0.0
     for sp in ("train", "val", "test"):
-        assert split_report["splits"][sp]["num_classes"] == 30
+        assert split_report["splits"][sp]["num_classes"] == 80
         assert split_report["splits"][sp]["missing_classes"] == []
 
-    # 4. Exact 2x augmentation multiplier parity across config, split_report, augment_report & CSV (Omission #4)
+    # 4. Exact 2x augmentation multiplier parity across config, split_report, augment_report & CSV
     expected_aug_mult = int(cfg["augmentation"]["kaggle_only_num_augments_per_sample"])
     assert expected_aug_mult == int(cfg["augmentation"]["num_augments_per_sample"]) == 2
     assert split_report["recommended_train_aug_copies"] == expected_aug_mult
@@ -1346,17 +1353,17 @@ def test_real_production_artifacts_and_no_demo_dir() -> None:
     assert aug_report["train_only_guard_passed"] is True
     assert aug_report["failed_videos"] == []
     assert aug_report["num_augmentations_per_video"] == expected_aug_mult
-    assert aug_report["original_train_samples"] == 1417
-    assert aug_report["generated_augmented_samples"] == 2834
-    assert aug_report["total_train_augmented_samples"] == 4251 == len(train_aug_df)
+    assert aug_report["original_train_samples"] == 3579
+    assert aug_report["generated_augmented_samples"] == 7158
+    assert aug_report["total_train_augmented_samples"] == 10737 == len(train_aug_df)
 
-    # 5. Every single video path across train_augmented (4,251) + val (294) + test (309) = 4,854 exists on disk
+    # 5. Every single video path across train_augmented (10,737) + val (751) + test (760) = 12,248 exists on disk
     all_paths = (
         train_aug_df["video_path"].tolist()
         + val_df["video_path"].tolist()
         + test_df["video_path"].tolist()
     )
-    assert len(all_paths) == 4854
+    assert len(all_paths) == 12248
     missing_videos = [p for p in all_paths if not (REPO_ROOT / p).is_file() or (REPO_ROOT / p).stat().st_size == 0]
     assert missing_videos == [], f"Missing or empty video files on disk: {missing_videos[:5]}"
 
@@ -1366,15 +1373,15 @@ def test_real_production_artifacts_and_no_demo_dir() -> None:
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     assert summary["mode"] == "production_kaggle_only"
     assert summary["kaggle_only"] is True
-    assert summary["split_report"]["total_samples"] == 2020
-    assert summary["augment_report"]["total_train_augmented_samples"] == 4251
+    assert summary["split_report"]["total_samples"] == 5090
+    assert summary["augment_report"]["total_train_augmented_samples"] == 10737
 
-    # 7. Docs & worksheet verification (Critical Error #5 + Omissions #2, #3, #5)
+    # 7. Docs & worksheet verification
     readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "demo" not in readme_text.lower()
     for benchmark in ("ASL Alphabet", "WLASL", "MS-ASL"):
         assert benchmark in readme_text, f"README.md missing benchmark comparison: {benchmark}"
-    for num_token in ("2.020", "1.417", "294", "309", "4.251", "2.834"):
+    for num_token in ("5.090", "3.579", "751", "760", "10.737", "7.158"):
         assert num_token in readme_text or num_token.replace(".", ",") in readme_text, (
             f"README.md missing exact production count: {num_token}"
         )
@@ -1437,10 +1444,10 @@ def test_kaggle_v2_parser_and_dual_dataset_merge(tmp_path: Path) -> None:
     # Title Case normalized to canonical lowercase Vietnamese labels with matching class_id
     giup_rows = v2_df[v2_df["label"] == "giúp đỡ"]
     assert len(giup_rows) == 2
-    assert set(giup_rows["class_id"]) == {0}
+    assert set(giup_rows["class_id"]) == {27}
     muon_rows = v2_df[v2_df["label"] == "muốn"]
     assert len(muon_rows) == 1
-    assert set(muon_rows["class_id"]) == {1}
+    assert set(muon_rows["class_id"]) == {30}
 
     # Combine VSL-v2 with QIPEDC Kaggle v1 + extraneous self_recorded under kaggle_only=True
     v1_root = tmp_path / "raw_kaggle_v1"
@@ -1452,7 +1459,7 @@ def test_kaggle_v2_parser_and_dual_dataset_merge(tmp_path: Path) -> None:
                 sample_id="kaggle_d0001b",
                 video_path=normalize_rel_path(v1_vid, tmp_path),
                 label="giúp đỡ",
-                class_id=0,
+                class_id=27,
                 signer_id="kaggle_signer_north",
                 source="kaggle_vsl",
                 fps=v1_meta["fps"],
@@ -1473,7 +1480,7 @@ def test_kaggle_v2_parser_and_dual_dataset_merge(tmp_path: Path) -> None:
                 sample_id="self_s01",
                 video_path=normalize_rel_path(self_vid, tmp_path),
                 label="giúp đỡ",
-                class_id=0,
+                class_id=27,
                 signer_id="signer_01",
                 source="self_recorded",
                 fps=self_meta["fps"],

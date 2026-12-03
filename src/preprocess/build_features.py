@@ -147,8 +147,11 @@ def _load_class_list(cfg: Mapping[str, Any], root_dir: Path) -> list[dict[str, A
     data_cfg = _load_yaml(data_cfg_path)
     cl_rel = (
         cfg.get("class_list")
+        or cfg.get("class_list_path")
         or (cfg.get("paths", {}) or {}).get("class_list")
+        or (cfg.get("paths", {}) or {}).get("class_list_path")
         or (data_cfg.get("paths", {}) or {}).get("class_list")
+        or (data_cfg.get("paths", {}) or {}).get("class_list_path")
         or "configs/class_list.json"
     )
     cl_path = _resolve(cl_rel, root_dir)
@@ -315,6 +318,7 @@ def build_split_features(
     sample_out_dir = fdir / split
     if save_per_sample:
         sample_out_dir.mkdir(parents=True, exist_ok=True)
+    expected_npy_names: set[str] = set()
 
     for rec in df.to_dict("records"):
         sid = str(rec.get("sample_id", "")).strip()
@@ -344,7 +348,9 @@ def build_split_features(
 
         if save_per_sample:
             safe_id = "".join(c if (c.isalnum() or c in "-_.") else "_" for c in sid)
-            np.save(sample_out_dir / f"{safe_id}.npy", X_i)
+            npy_name = f"{safe_id}.npy"
+            expected_npy_names.add(npy_name)
+            np.save(sample_out_dir / npy_name, X_i)
 
         X_list.append(X_i)
         mask_list.append(mask_i)
@@ -361,6 +367,11 @@ def build_split_features(
         face_ratios.append(info["raw_face_ratio"])
         raw_lengths.append(info["num_frames_raw"])
         trimmed_lengths.append(info["num_frames_trimmed"])
+
+    if save_per_sample and sample_out_dir.exists():
+        for old_npy in sample_out_dir.glob("*.npy"):
+            if old_npy.name not in expected_npy_names:
+                old_npy.unlink(missing_ok=True)
 
     N = len(X_list)
     if N > 0:
@@ -541,7 +552,7 @@ def build_all_features(
         "feature_blocks": blocks,
         "config": cfg_snapshot,
         "config_snapshot": cfg_snapshot,
-        "num_classes": len(classes) if classes else 30,
+        "num_classes": len(classes) if classes else 80,
         "class_list": classes,
         "classes": classes,
         "total_samples": total_samples,

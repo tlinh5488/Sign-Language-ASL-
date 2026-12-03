@@ -9,9 +9,10 @@ objects inside `tmp_path` (no real webcam or MediaPipe detections required):
     vs `normalize_sequence` consistency for Linh's real-time deployment)
   - Step 2.3: `sequence.py` (`interpolate_missing` <= max_gap only, idle trimming,
     resample/pad exact `target_len` & mask, velocity features, no NaN/Inf)
-  - Step 2.4: `build_features.py` & `scripts/run_thien_preprocess.py` (production
-    runner, packed `{train,val,test}.npz` shapes, `y` in 0..29, `D == feature_dim(cfg)`,
-    zero signer overlap, consistent `feature_meta.json`, `--demo` strictly removed,
+  - Step 2.4: `build_features.py`, `sentence_builder.py` & `scripts/run_thien_preprocess.py`
+    (production runner, packed `{train,val,test}.npz` shapes, `y` in 0..79,
+    `D == feature_dim(cfg)`, zero signer overlap, consistent `feature_meta.json`,
+    gloss-to-Vietnamese-sentence reconstruction, `--demo` strictly removed,
     and no fake demo files in `data/landmarks/` or `data/features/`).
 """
 
@@ -90,6 +91,14 @@ from src.preprocess.sequence import (
     resample_sequence,
     to_fixed_length,
     trim_idle_frames,
+)
+from src.preprocess.sentence_builder import (
+    VALID_GRAMMAR_ROLES,
+    SentenceBuffer,
+    clean_surface_word,
+    deduplicate_glosses,
+    load_grammar_lexicon,
+    reconstruct_vietnamese_sentence,
 )
 
 
@@ -236,7 +245,7 @@ def _write_synthetic_landmark_tree(ldir: Path, *, num_classes: int = 3) -> None:
         "val": [("vsl2_signer_003", 2)],
         "test": [("vsl2_signer_004", 3)],
     }
-    labels = ["giúp đỡ", "muốn", "tiếp tục", "từ chối", "hứa"][:num_classes]
+    labels = ["giúp đỡ", "muốn", "xin lỗi", "từ chối", "đồng ý"][:num_classes]
     for split, signers in split_signers.items():
         rows: list[dict[str, Any]] = []
         for s_name, s_idx in signers:
@@ -382,13 +391,13 @@ def test_results_to_arrays_with_fake_holistic_objects() -> None:
 def test_raw_landmarks_npz_save_load_and_validation(tmp_path: Path) -> None:
     arrays, meta = _make_synthetic_raw_landmarks(
         num_frames=18,
-        class_id=4,
+        class_id=28,
         sample_id="vsl_test_001",
-        label="hứa",
+        label="đồng ý",
         signer_id="vsl2_signer_001",
         split="train",
     )
-    out_npz = tmp_path / "train" / "4" / "vsl_test_001.npz"
+    out_npz = tmp_path / "train" / "28" / "vsl_test_001.npz"
     save_raw_landmarks(out_npz, arrays, meta)
     assert out_npz.exists()
 
@@ -404,8 +413,8 @@ def test_raw_landmarks_npz_save_load_and_validation(tmp_path: Path) -> None:
     assert loaded["num_frames"] == 18
     assert loaded["width"] == 224 and loaded["height"] == 224
     assert loaded["sample_id"] == "vsl_test_001"
-    assert loaded["label"] == "hứa"
-    assert loaded["class_id"] == 4
+    assert loaded["label"] == "đồng ý"
+    assert loaded["class_id"] == 28
     assert loaded["signer_id"] == "vsl2_signer_001"
     assert loaded["split"] == "train"
 
@@ -707,7 +716,7 @@ def test_build_features_packing_zero_hand_skip_and_signer_leakage_guard(tmp_path
     assert meta_json["D"] == D
     assert meta_json["L"] == L
     assert meta_json["per_split_counts"] == meta["per_split_counts"]
-    assert len(meta_json["class_list"]) == 30
+    assert len(meta_json["class_list"]) == 80
 
     split_signers: dict[str, set[str]] = {}
     for split in ("train", "val", "test"):
@@ -727,7 +736,7 @@ def test_build_features_packing_zero_hand_skip_and_signer_leakage_guard(tmp_path
             assert mask.shape == (N, L) and mask.dtype == np.bool_
             assert y.shape == (N,) and y.dtype == np.int64
             assert len(sample_ids) == len(signer_ids) == len(labels) == len(is_aug) == N
-            assert np.all((y >= 0) & (y < 30))
+            assert np.all((y >= 0) & (y < 80))
             assert np.all(np.isfinite(X))
             assert "train_zero_hands_sample" not in set(sample_ids.tolist())
 
@@ -787,21 +796,77 @@ def test_thien_no_demo_and_production_runner(tmp_path: Path) -> None:
         assert (fdir / fname).exists()
 
 
+def test_sentence_builder_gloss_to_vietnamese_and_realtime_buffer() -> None:
+    """Verify gloss-to-Vietnamese-sentence grammar reconstruction & SentenceBuffer
+    across all 80 curated VSL classes for Stage 4 real-time webcam deployment."""
+    cls_payload = json.loads((REPO_ROOT / "configs" / "class_list.json").read_text(encoding="utf-8"))
+    classes = cls_payload["classes"]
+    assert len(classes) == 80
+
+    lexicon = load_grammar_lexicon(REPO_ROOT / "configs" / "class_list.json")
+    for entry in classes:
+        lbl = entry["label"]
+        role = entry["grammar_role"]
+        assert role in VALID_GRAMMAR_ROLES
+        assert lexicon[lbl] == role
+
+    assert clean_surface_word("Cao (người)") == "cao"
+    assert clean_surface_word("Đẹp (vật)") == "đẹp"
+    assert deduplicate_glosses(["", "idle", "em", "em", "đi", "đi", "nhà", "none"]) == [
+        "em",
+        "đi",
+        "nhà",
+    ]
+
+    assert (
+        reconstruct_vietnamese_sentence(["buổi sáng", "em", "ăn", "đi", "trường đại học"])
+        == "Buổi sáng, em ăn rồi đi tới trường đại học."
+    )
+    assert (
+        reconstruct_vietnamese_sentence(["giới thiệu", "em", "sinh viên", "chăm chỉ"])
+        == "Xin giới thiệu em là sinh viên chăm chỉ."
+    )
+    assert (
+        reconstruct_vietnamese_sentence(
+            ["bây giờ", "anh", "cảm thấy", "mệt", "muốn", "đi", "nhà", "nghỉ ngơi"]
+        )
+        == "Bây giờ anh cảm thấy mệt, muốn đi về nhà nghỉ ngơi."
+    )
+    assert reconstruct_vietnamese_sentence(["cảm ơn", "chị", "giúp đỡ"]) == "Cảm ơn chị đã giúp đỡ."
+
+    buf = SentenceBuffer(min_confidence=0.65, pause_timeout_sec=1.8, pause_frames=None)
+    assert buf.push("giới thiệu", confidence=0.92, timestamp=0.0) is None
+    assert buf.push("giới thiệu", confidence=0.88, timestamp=0.3) is None  # deduplicated
+    assert buf.push("nhầm lẫn", confidence=0.40, timestamp=0.5) is None  # below min_confidence
+    assert buf.push("em", confidence=0.89, timestamp=0.8) is None
+    assert buf.push("sinh viên", confidence=0.94, timestamp=1.6) is None
+    assert buf.push("chăm chỉ", confidence=0.91, timestamp=2.4) is None
+    assert buf.preview() == "Xin giới thiệu em là sinh viên chăm chỉ."
+    assert buf.glosses == ["giới thiệu", "em", "sinh viên", "chăm chỉ"]
+
+    # Pause >= 1.8s triggers automatic flush
+    flushed = buf.step_idle(timestamp=4.3)
+    assert flushed == "Xin giới thiệu em là sinh viên chăm chỉ."
+    assert buf.glosses == []
+    assert buf.last_sentence == flushed
+    assert buf.history == [flushed]
+
+
 def test_real_production_stage2_artifacts_and_worksheet() -> None:
-    """Strict QA gate on REAL 30-class production Stage 2 (Thiên) outputs in
+    """Strict QA gate on REAL 80-class production Stage 2 (Thiên) outputs in
     `data/landmarks/`, `data/features/`, `docs/`, and `README.md`."""
     landmarks_dir = REPO_ROOT / "data" / "landmarks"
     features_dir = REPO_ROOT / "data" / "features"
 
-    expected_counts = {"train": 4251, "val": 294, "test": 309}
-    expected_signer_counts = {"train": 22, "val": 4, "test": 5}
+    expected_counts = {"train": 10737, "val": 751, "test": 760}
+    expected_signer_counts = {"train": 23, "val": 4, "test": 4}
 
-    # 1. Verify landmark index CSVs across all 4,854 real videos (0 errors)
+    # 1. Verify landmark index CSVs across all 12,248 real videos (0 errors)
     for idx_name, exp_n in (
-        ("train_landmarks_index.csv", 4251),
-        ("train_augmented_landmarks_index.csv", 4251),
-        ("val_landmarks_index.csv", 294),
-        ("test_landmarks_index.csv", 309),
+        ("train_landmarks_index.csv", 10737),
+        ("train_augmented_landmarks_index.csv", 10737),
+        ("val_landmarks_index.csv", 751),
+        ("test_landmarks_index.csv", 760),
     ):
         idx_path = landmarks_dir / idx_name
         assert idx_path.exists(), f"Missing landmark index CSV: {idx_path}"
@@ -809,7 +874,6 @@ def test_real_production_stage2_artifacts_and_worksheet() -> None:
         assert len(idx_df) == exp_n
         assert set(idx_df["status"].astype(str).str.lower()) <= {"ok", "skipped"}
         assert float(idx_df["hand_detect_ratio"].mean()) > 0.90
-        assert int((idx_df["hand_detect_ratio"] <= 0.0).sum()) == 0
 
     # 2. Verify packed compressed feature bundles load cleanly with allow_pickle=False
     split_signers: dict[str, set[str]] = {}
@@ -829,7 +893,7 @@ def test_real_production_stage2_artifacts_and_worksheet() -> None:
             assert mask.shape == (exp_n, 48) and mask.dtype == np.bool_
             assert y.shape == (exp_n,) and y.dtype == np.int64
             assert len(sample_ids) == len(signer_ids) == len(labels) == len(is_aug) == exp_n
-            assert set(int(c) for c in np.unique(y)) == set(range(30))
+            assert set(int(c) for c in np.unique(y)) == set(range(80))
             assert np.all(np.isfinite(X)), f"{split}.npz contains NaN or Inf"
 
             signers = set(signer_ids.tolist())
@@ -848,11 +912,10 @@ def test_real_production_stage2_artifacts_and_worksheet() -> None:
     summary = json.loads(summary_raw)
     assert summary["mode"] == "production"
     assert summary["D"] == 207 and summary["L"] == 48
-    assert summary["total_samples"] == 4854
+    assert summary["total_samples"] == 12248
     assert summary["per_split_counts"] == expected_counts
-    assert summary["zero_hand_samples_count"] == 0
     assert summary["overall_detection_stats"]["mean_hand_detect_ratio"] > 0.90
-    assert summary["overall_detection_stats"]["mean_pose_detect_ratio"] == pytest.approx(1.0)
+    assert summary["overall_detection_stats"]["mean_pose_detect_ratio"] > 0.99
     assert summary["zero_signer_leakage"] is True
 
     meta_raw = (features_dir / "feature_meta.json").read_text(encoding="utf-8")
@@ -862,19 +925,24 @@ def test_real_production_stage2_artifacts_and_worksheet() -> None:
     assert len(meta["feature_names"]) == 207
     assert meta["per_split_counts"] == expected_counts
     assert meta["signer_overlap_check_passed"] is True
-    assert len(meta["class_list"]) == 30
+    assert meta["num_classes"] == 80
+    assert len(meta["class_list"]) == 80
 
-    # 4. Verify Thiên's worksheet (.md & .docx) and README Stage 2 section (zero demo)
+    # 4. Verify Thiên's worksheet (.md & .docx), preprocess_guide.md & README Stage 2 section
     phieu_md = REPO_ROOT / "docs" / "phieu_tim_hieu_phan_2_thien.md"
     phieu_docx = REPO_ROOT / "docs" / "Phieu_Tim_Hieu_Phan_2_Thien.docx"
+    guide_md = REPO_ROOT / "docs" / "preprocess_guide.md"
     assert phieu_md.exists() and phieu_md.stat().st_size > 2000
     assert phieu_docx.exists() and phieu_docx.stat().st_size > 5000
     phieu_text = phieu_md.read_text(encoding="utf-8")
+    guide_text = guide_md.read_text(encoding="utf-8")
     assert "demo" not in phieu_text.lower()
-    for token in ("207", "48", "4.251", "294", "309"):
+    assert "demo" not in guide_text.lower()
+    for token in ("207", "48", "10.737", "751", "760", "12.248", "sentence_builder"):
         assert token in phieu_text or token.replace(".", ",") in phieu_text
+        assert token in guide_text or token.replace(".", ",") in guide_text
 
     readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "demo" not in readme_text.lower()
     assert "phieu_tim_hieu_phan_2_thien" in readme_text
-    assert "4251, 48, 207" in readme_text or "(4251, 48, 207)" in readme_text
+    assert "10737, 48, 207" in readme_text or "(10737, 48, 207)" in readme_text

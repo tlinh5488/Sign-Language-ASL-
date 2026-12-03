@@ -65,12 +65,23 @@ _EXTRACT_EXPORTS = {
     "results_to_arrays",
 }
 
+_SENTENCE_EXPORTS = {
+    "SentenceBuffer",
+    "deduplicate_glosses",
+    "load_grammar_lexicon",
+    "reconstruct_vietnamese_sentence",
+}
+
 
 def __getattr__(name: str) -> Any:
     if name in _EXTRACT_EXPORTS:
         from src.preprocess import extract_landmarks as _ext
 
         return getattr(_ext, name)
+    if name in _SENTENCE_EXPORTS:
+        from src.preprocess import sentence_builder as _sb
+
+        return getattr(_sb, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
@@ -87,4 +98,5 @@ __all__ = [
     "detection_ratios",
     "DEFAULT_HOLISTIC", "INDEX_COLUMNS", "results_to_arrays", "create_holistic",
     "extract_video_landmarks", "extract_manifest", "landmark_rel_path",
+    "SentenceBuffer", "reconstruct_vietnamese_sentence", "load_grammar_lexicon", "deduplicate_glosses",
 ]

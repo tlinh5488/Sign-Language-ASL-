@@ -32,6 +32,7 @@ if str(REPO_ROOT) not in sys.path:
 import numpy as np
 
 from src.preprocess.build_features import (
+    _load_class_list,
     _load_yaml,
     _rel_posix,
     _resolve,
@@ -56,10 +57,14 @@ def verify_packed_features(
     features_dir: Path,
     *,
     splits: Iterable[str] = ("train", "val", "test"),
+    root_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Kiểm định định dạng, tính hữu hạn (không NaN/Inf) và 0 rò rỉ signer của các file .npz."""
     D = feature_dim(cfg)
     L = int((cfg.get("sequence", {}) or {}).get("target_len", 48))
+    root = (root_dir or REPO_ROOT).resolve()
+    classes = _load_class_list(cfg, root)
+    num_classes = len(classes) if classes else 80
     packed_summary: dict[str, Any] = {}
     split_signers: dict[str, list[str]] = {}
     for split in splits:
@@ -76,7 +81,9 @@ def verify_packed_features(
             assert X.dtype == np.float32
             assert mask.shape == X.shape[:2] and mask.dtype == np.bool_
             assert y.shape == (X.shape[0],) and y.dtype == np.int64
-            assert np.all((y >= 0) & (y < 30)), f"Class IDs out of 0..29: {y}"
+            assert np.all((y >= 0) & (y < num_classes)), (
+                f"Class IDs out of 0..{num_classes - 1}: {y}"
+            )
             assert np.all(np.isfinite(X)), "X contains NaN or Inf"
             split_signers[split] = sorted(set(signers.tolist()))
             packed_summary[split] = {
@@ -137,6 +144,7 @@ def run_real_preprocess(
         workers = num_workers if num_workers is not None else int(ext.get("num_workers", 1) or 1)
         ovw = overwrite or bool(ext.get("overwrite", False))
         lim = limit if limit is not None else ext.get("limit")
+        derive_aug = bool(ext.get("derive_augmented", True))
         for m in manifest_paths:
             if not m.exists():
                 raise FileNotFoundError(f"Không tìm thấy manifest Giai đoạn 1: {m}")
@@ -148,6 +156,7 @@ def run_real_preprocess(
                 num_workers=workers,
                 limit=lim,
                 holistic_kwargs=hol,
+                derive_augmented=derive_aug,
                 show_progress=show_progress,
             )
 
@@ -160,7 +169,7 @@ def run_real_preprocess(
         min_hand_ratio=min_hand_ratio,
         save_per_sample=True,
     )
-    verification = verify_packed_features(cfg_dict, fdir, splits=split_list)
+    verification = verify_packed_features(cfg_dict, fdir, splits=split_list, root_dir=root)
     summary = {
         "mode": "production",
         "landmarks_dir": _rel_posix(ldir, root),
