@@ -1,6 +1,6 @@
-# Hướng Dẫn Giai Đoạn 2 — Tiền Xử Lý Landmark MediaPipe Holistic (Thiên)
+# Hướng Dẫn Giai Đoạn 2 — Tiền Xử Lý Landmark MediaPipe Holistic & Bộ Ghép Câu (Thiên)
 
-Tài liệu kỹ thuật chuẩn cho **Giai đoạn 2: Tiền xử lý (Thiên)** trong hệ thống **Nhận diện Ngôn ngữ Ký hiệu Tay Tiếng Việt (VSL)**, nối tiếp trực tiếp từ **Giai đoạn 1: Dữ liệu (Quý)** và bàn giao đặc trưng cố định độ dài cho **Giai đoạn 3: Huấn luyện mô hình (Hiếu)** cùng hàm chuẩn hóa dùng chung cho **Giai đoạn 4: Suy luận thời gian thực (Linh)**.
+Tài liệu kỹ thuật chuẩn cho **Giai đoạn 2: Tiền xử lý & Ghép câu (Thiên)** trong hệ thống **Nhận diện 80 Từ vựng & Ghép câu Ngôn ngữ Ký hiệu Tay Tiếng Việt (VSL)**, nối tiếp trực tiếp từ **Giai đoạn 1: Dữ liệu (Quý — 12.248 video)** và bàn giao đặc trưng cố định độ dài cho **Giai đoạn 3: Huấn luyện mô hình (Hiếu)** cùng hàm chuẩn hóa và bộ ghép câu dùng chung cho **Giai đoạn 4: Suy luận thời gian thực (Linh)**.
 
 ---
 
@@ -8,10 +8,10 @@ Tài liệu kỹ thuật chuẩn cho **Giai đoạn 2: Tiền xử lý (Thiên)*
 
 ```mermaid
 flowchart LR
-    subgraph S1["Giai đoạn 1 (Quý)"]
-        M1["data/splits/train_augmented.csv"]
-        M2["data/splits/val.csv"]
-        M3["data/splits/test.csv"]
+    subgraph S1["Giai đoạn 1 (Quý — 80 lớp)"]
+        M1["data/splits/train_augmented.csv (10.737)"]
+        M2["data/splits/val.csv (751)"]
+        M3["data/splits/test.csv (760)"]
     end
 
     subgraph S21["Bước 2.1: Trích landmark (extract_landmarks.py)"]
@@ -32,10 +32,10 @@ flowchart LR
         Q3["Resample tuyến tính / Pad về L = 48 frame (+ vận tốc Δ tùy chọn)"]
     end
 
-    subgraph S24["Bước 2.4: Lưu đặc trưng (build_features.py)"]
-        O1["data/features/<split>/<sample_id>.npy (L, D)"]
+    subgraph S24["Bước 2.4: Lưu đặc trưng & Ghép câu (build_features.py, sentence_builder.py)"]
+        O1["data/features/<split>/<sample_id>.npy (48, 207)"]
         O2["data/features/{train,val,test}.npz (X, mask, y, sample_ids, signer_ids)"]
-        O3["data/features/feature_meta.json"]
+        O3["SentenceBuffer & reconstruct_vietnamese_sentence (80 lớp)"]
     end
 
     S1 --> S21 --> S22 --> S23 --> S24
@@ -43,10 +43,10 @@ flowchart LR
 
 | Bước | Module | Nhiệm vụ chính | Đầu ra |
 | :--- | :--- | :--- | :--- |
-| **Bước 2.1** | `src/preprocess/landmark_schema.py`, `src/preprocess/extract_landmarks.py` | Giải mã video `.mp4`, trích xuất landmark thô bằng MediaPipe Holistic (`mediapipe==0.10.14`, không lật ngang khung hình) | `data/landmarks/<split>/<class_id>/<sample_id>.npz`, `data/landmarks/<split>_landmarks_index.csv` |
+| **Bước 2.1** | `src/preprocess/landmark_schema.py`, `src/preprocess/extract_landmarks.py` | Giải mã video `.mp4`, trích xuất landmark thô bằng MediaPipe Holistic (`mediapipe==0.10.14`, không lật ngang khung hình) và suy dẫn chính xác bản tăng cường tập train | `data/landmarks/<split>/<class_id>/<sample_id>.npz`, `data/landmarks/<split>_landmarks_index.csv` |
 | **Bước 2.2** | `src/preprocess/normalize.py` | Chuẩn hóa tọa độ thuần NumPy (bất biến vị trí đứng & kích thước người/tay), dùng chung cho cả offline lẫn real-time | Vector đặc trưng `(T, D)` (`D = 207` mặc định) + `frame_mask (T,)` |
 | **Bước 2.3** | `src/preprocess/sequence.py` | Lấp lỗ mất tay ngắn hạn (`<= 8` frame), cắt frame nghỉ đầu/cuối, đưa về độ dài cố định `L = 48` | Tensor `(L, D)` `float32` + `mask (L,)` `bool` |
-| **Bước 2.4** | `src/preprocess/build_features.py` | Đóng gói `.npy` từng mẫu, `{train,val,test}.npz`, `feature_meta.json` và tái kiểm định **0 rò rỉ người ký hiệu** | `data/features/{train,val,test}.npz`, `data/features/feature_meta.json` |
+| **Bước 2.4** | `src/preprocess/build_features.py`, `src/preprocess/sentence_builder.py` | Đóng gói `.npy` từng mẫu, `{train,val,test}.npz`, `feature_meta.json`, kiểm định **0 rò rỉ người ký hiệu**, và ghép chuỗi từ vựng VSL thành câu tiếng Việt tự nhiên | `data/features/{train,val,test}.npz`, `data/features/feature_meta.json`, `SentenceBuffer` |
 
 ---
 
@@ -145,26 +145,26 @@ Sau khi chạy Bước 2.4 (`src.preprocess.build_features`), thư mục `data/f
 ```text
 data/features/
 ├── train/
-│   └── <sample_id>.npy           # 4.251 file (48, 207) float32 cho từng mẫu train
+│   └── <sample_id>.npy           # 10.737 file (48, 207) float32 cho từng mẫu train
 ├── val/
-│   └── <sample_id>.npy           # 294 file (48, 207) float32 cho từng mẫu val
+│   └── <sample_id>.npy           # 751 file (48, 207) float32 cho từng mẫu val
 ├── test/
-│   └── <sample_id>.npy           # 309 file (48, 207) float32 cho từng mẫu test
-├── train.npz                     # Tập train đóng gói (4251, 48, 207) — 140.44 MiB
-├── val.npz                       # Tập val đóng gói (294, 48, 207) — 9.82 MiB
-├── test.npz                      # Tập test đóng gói (309, 48, 207) — 9.94 MiB
-├── feature_meta.json             # Thông số D=207, L=48, feature_names, class_list, signer_lists
-└── preprocess_summary.json       # Báo cáo tổng kết sản xuất (mode="production", 4.854 mẫu)
+│   └── <sample_id>.npy           # 760 file (48, 207) float32 cho từng mẫu test
+├── train.npz                     # Tập train đóng gói (10737, 48, 207) — 355.33 MiB
+├── val.npz                       # Tập val đóng gói (751, 48, 207) — 25.08 MiB
+├── test.npz                      # Tập test đóng gói (760, 48, 207) — 25.37 MiB
+├── feature_meta.json             # Thông số D=207, L=48, feature_names, class_list (80 lớp), signer_lists
+└── preprocess_summary.json       # Báo cáo tổng kết sản xuất (mode="production", 12.248 mẫu)
 ```
 
-### Thống kê Thực tế Bộ Đặc trưng Sản xuất (4.854 video VSL thật — 30 lớp, 31 người ký hiệu)
+### Thống kê Thực tế Bộ Đặc trưng Sản xuất (12.248 video VSL thật — 80 lớp, 31 người ký hiệu)
 
 | Tập dữ liệu | File đóng gói | Số mẫu ($N$) | Shape `X` `(N, L, D)` | Số người ký hiệu | Số lớp | Tỷ lệ phát hiện tay (`hand_detect_ratio`) | Tỷ lệ phát hiện thân trên (`pose`) | Tỷ lệ phát hiện mặt (`face`) | Mẫu mất tay (`zero_hand`) | Dung lượng nén (`.npz`) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Train** (`train_augmented`) | `data/features/train.npz` | **4.251** (1.417 gốc + 2.834 tăng cường 2×) | **`(4251, 48, 207)`** | **22** (5 QIPEDC + 17 VSL-v2) | **30/30** | **93.67%** (`0.9367`) | **100.00%** (`1.0000`) | **83.34%** (`0.8334`) | **0** | **140.44 MiB** |
-| **Validation** (`val`) | `data/features/val.npz` | **294** | **`(294, 48, 207)`** | **4** (VSL-v2 độc lập) | **30/30** | **94.55%** (`0.9455`) | **100.00%** (`1.0000`) | **76.40%** (`0.7640`) | **0** | **9.82 MiB** |
-| **Test** (`test`) | `data/features/test.npz` | **309** | **`(309, 48, 207)`** | **5** (VSL-v2 độc lập) | **30/30** | **90.13%** (`0.9013`) | **100.00%** (`1.0000`) | **62.93%** (`0.6293`) | **0** | **9.94 MiB** |
-| **Tổng / Trung bình** | **3 file `.npz`** | **4.854** | **`(4854, 48, 207)`** | **31 (0 trùng lặp)** | **30/30** | **93.50%** (`0.9350`) | **100.00%** (`1.0000`) | **81.62%** (`0.8162`) | **0** | **160.20 MiB** |
+| **Train** (`train_augmented`) | `data/features/train.npz` | **10.737** (3.579 gốc + 7.158 tăng cường 2×) | **`(10737, 48, 207)`** | **23** (5 QIPEDC + 18 VSL-v2) | **80/80** | **93.21%** (`0.9321`) | **100.00%** (`1.0000`) | **75.96%** (`0.7596`) | **6** | **355.33 MiB** |
+| **Validation** (`val`) | `data/features/val.npz` | **751** | **`(751, 48, 207)`** | **4** (`vsl2_signer_001, 002, 015, 021`) | **80/80** | **95.10%** (`0.9510`) | **100.00%** (`1.0000`) | **98.94%** (`0.9894`) | **0** | **25.08 MiB** |
+| **Test** (`test`) | `data/features/test.npz` | **760** | **`(760, 48, 207)`** | **4** (`vsl2_signer_003, 010, 011, 025`) | **80/80** | **94.16%** (`0.9416`) | **100.00%** (`1.0000`) | **76.63%** (`0.7663`) | **0** | **25.37 MiB** |
+| **Tổng / Trung bình** | **3 file `.npz`** | **12.248** | **`(12248, 48, 207)`** | **31 (0 trùng lặp)** | **80/80** | **93.38%** (`0.9338`) | **100.00%** (`1.0000`) | **77.41%** (`0.7741`) | **6** | **405.78 MiB** |
 
 ### Bảng các khóa trong `data/features/{train,val,test}.npz`
 
@@ -172,45 +172,45 @@ data/features/
 | :--- | :---: | :---: | :--- |
 | `X` | `(N, L, D)` = `(N, 48, 207)` | `float32` | Tensor đặc trưng chuỗi khung hình đã chuẩn hóa (không có `NaN`/`Inf`) |
 | `mask` | `(N, L)` = `(N, 48)` | `bool` | `True` tại khung hình hợp lệ, `False` tại khung hình đệm (padding) |
-| `y` | `(N,)` | `int64` | Nhãn số nguyên `class_id` $\in \{0, 1, \dots, 29\}$ |
+| `y` | `(N,)` | `int64` | Nhãn số nguyên `class_id` $\in \{0, 1, \dots, 79\}$ |
 | `sample_ids` | `(N,)` | `<U...` (str) | Định danh mẫu (khớp với manifest Giai đoạn 1) |
 | `signer_ids` | `(N,)` | `<U...` (str) | Định danh người ký hiệu (đã kiểm định 0 trùng lặp giữa train/val/test) |
-| `labels` | `(N,)` | `<U...` (str) | Nhãn tiếng Việt có dấu (ví dụ `"giúp đỡ"`, `"muốn"`) |
+| `labels` | `(N,)` | `<U...` (str) | Nhãn tiếng Việt có dấu (ví dụ `"giúp đỡ"`, `"trường đại học"`) |
 | `is_augmented` | `(N,)` | `bool` | `True` nếu là mẫu tăng cường trong tập `train`, luôn `False` ở `val`/`test` |
 
-### Code mẫu cho Hiếu (Giai đoạn 3 — Huấn luyện LSTM / GRU / Transformer)
+### Code mẫu cho Hiếu (Giai đoạn 3 — Huấn luyện LSTM / BiLSTM 80 lớp)
 
 ```python
 import json
 import numpy as np
 
 # 1. Đọc trực tiếp file .npz (KHÔNG cần allow_pickle=True)
-train_data = np.load("data/features/train.npz")
-val_data   = np.load("data/features/val.npz")
-test_data  = np.load("data/features/test.npz")
+train_data = np.load("data/features/train.npz", allow_pickle=False)
+val_data   = np.load("data/features/val.npz", allow_pickle=False)
+test_data  = np.load("data/features/test.npz", allow_pickle=False)
 
 X_train, mask_train, y_train = train_data["X"], train_data["mask"], train_data["y"]
 X_val,   mask_val,   y_val   = val_data["X"],   val_data["mask"],   val_data["y"]
 X_test,  mask_test,  y_test  = test_data["X"],  test_data["mask"],  test_data["y"]
 
-print("X_train:", X_train.shape, X_train.dtype)  # (N_train, 48, 207) float32
-print("y_train:", y_train.shape, y_train.dtype)  # (N_train,) int64 (0..29)
+print("X_train:", X_train.shape, X_train.dtype)  # (10737, 48, 207) float32
+print("y_train:", y_train.shape, y_train.dtype)  # (10737,) int64 (0..79)
 
-# 2. Đọc metadata để lấy số chiều D, độ dài chuỗi L và danh sách 30 lớp
+# 2. Đọc metadata để lấy số chiều D, độ dài chuỗi L và danh sách 80 lớp
 with open("data/features/feature_meta.json", "r", encoding="utf-8") as f:
     meta = json.load(f)
 
 D = meta["D"]                      # 207
 L = meta["L"]                      # 48
-num_classes = meta["num_classes"]  # 30
+num_classes = meta["num_classes"]  # 80
 feature_names = meta["feature_names"]
 ```
 
 ---
 
-## 6. Cách Linh (Giai đoạn 4) Tái Sử Dụng `normalize_frame` Trong Thời Gian Thực
+## 6. Cách Linh (Giai đoạn 4) Tái Sử Dụng `normalize_frame` & Bộ Ghép Câu `SentenceBuffer`
 
-Để đảm bảo **nhất quán tuyệt đối giữa huấn luyện và suy luận webcam** (*"Landmark — cùng hàm chuẩn hóa"*), ứng dụng thời gian thực của Linh gọi trực tiếp `results_to_arrays`, `normalize_frame`, và `to_fixed_length` từ `src.preprocess`:
+Để đảm bảo **nhất quán tuyệt đối giữa huấn luyện và suy luận webcam** đồng thời khôi phục chuỗi từ rời rạc thành câu tiếng Việt tự nhiên, ứng dụng thời gian thực của Linh gọi trực tiếp `results_to_arrays`, `normalize_frame`, `to_fixed_length` và `SentenceBuffer` từ `src.preprocess`:
 
 ```python
 from collections import deque
@@ -220,21 +220,30 @@ import yaml
 from src.preprocess.extract_landmarks import results_to_arrays
 from src.preprocess.normalize import make_state, normalize_frame
 from src.preprocess.sequence import to_fixed_length
+from src.preprocess.sentence_builder import SentenceBuffer
 
 with open("configs/preprocess_config.yaml", "r", encoding="utf-8") as f:
     cfg = yaml.safe_load(f)
 
-state = make_state()               # Nhớ tâm vai & độ rộng vai giữa các frame webcam
-buffer = deque(maxlen=48)          # Cửa sổ trượt 48 frame gần nhất
+state = make_state()                                        # Nhớ tâm vai & độ rộng vai giữa các frame webcam
+buffer = deque(maxlen=48)                                   # Cửa sổ trượt 48 frame gần nhất
+sentence_buf = SentenceBuffer(min_confidence=0.65, pause_timeout_sec=1.8)
 
 # Trong vòng lặp webcam cho mỗi frame đã chạy holistic.process(rgb_frame):
 frame_dict = results_to_arrays(results)
-feat_t = normalize_frame(frame_dict, cfg, state=state)   # (207,) float32 — khớp 100% với normalize_sequence
+feat_t = normalize_frame(frame_dict, cfg, state=state)      # (207,) float32 — khớp 100% với normalize_sequence
 buffer.append(feat_t)
 
-if len(buffer) >= 16:
-    seq = np.stack(list(buffer), axis=0)                 # (T_cur, 207)
-    X_input, mask_input = to_fixed_length(seq, None, cfg)  # (48, 207) float32 sẵn sàng đưa vào model.predict(X_input[None])
+hand_present = bool(frame_dict["left_hand_mask"] or frame_dict["right_hand_mask"])
+if len(buffer) >= 16 and hand_present:
+    seq = np.stack(list(buffer), axis=0)                    # (T_cur, 207)
+    X_input, mask_input = to_fixed_length(seq, None, cfg)   # (48, 207) float32 sẵn sàng đưa vào ONNX/BiLSTM
+    # Sau khi nhận pred_label, pred_conf từ mô hình:
+    # finalized = sentence_buf.push(pred_label, confidence=pred_conf, timestamp=now_sec, hand_present=True)
+else:
+    # Khi hạ tay nghỉ >= 1.8s, tự động chốt thành câu tiếng Việt hoàn chỉnh:
+    # finalized = sentence_buf.step_idle(timestamp=now_sec)
+    pass
 ```
 
 ---
@@ -242,12 +251,12 @@ if len(buffer) >= 16:
 ## 7. Lệnh Chạy CLI (Sản Xuất Thực Tế)
 
 ```powershell
-# 1. Chạy từng bước trên các manifest thực tế từ Giai đoạn 1 (Quý)
-python -m src.preprocess.extract_landmarks --config configs/preprocess_config.yaml
+# 1. Chạy từng bước trên các manifest thực tế 80 lớp từ Giai đoạn 1 (Quý)
+python -m src.preprocess.extract_landmarks --config configs/preprocess_config.yaml --workers 10
 python -m src.preprocess.build_features --config configs/preprocess_config.yaml --splits train val test --min-hand-ratio 0.0
 
 # 2. Hoặc chạy trọn gói Bước 2.1 -> 2.4 bằng một lệnh duy nhất
-python scripts/run_thien_preprocess.py --config configs/preprocess_config.yaml
+python scripts/run_thien_preprocess.py --config configs/preprocess_config.yaml --workers 10
 
 # 3. Chạy lại Bước 2.2 -> 2.4 khi đã trích xuất xong raw landmarks (.npz)
 python scripts/run_thien_preprocess.py --config configs/preprocess_config.yaml --skip-extract
