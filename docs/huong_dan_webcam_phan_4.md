@@ -7,9 +7,11 @@ Mô hình dùng: `artifacts/final/model.onnx` (BiLSTM 2 tầng, **80 lớp**, te
 Chương trình chỉ chạy trực tiếp từ webcam (không nhận file video).
 
 ```powershell
-# Thêm --mirror-display nếu muốn hình như gương; mô hình KHÔNG bị lật
-python scripts/run_webcam_demo.py --camera 0
+python scripts/run_webcam_demo.py                         # đọc configs/demo_config.yaml
+python scripts/run_webcam_demo.py --camera 1 --conf 0.8   # tham số dòng lệnh ghi đè config
 ```
+
+Mọi tham số nằm trong `configs/demo_config.yaml` (có chú thích từng dòng): mô hình, camera, ngưỡng chốt từ, số frame hạ tay, tham số MediaPipe. Nên chỉnh trong file này để lần nào chạy cũng giống nhau. Khóa sai tên sẽ bị báo lỗi ngay.
 
 Phím tắt: `c` xóa câu, `s` đọc câu (cần `pyttsx3`), `space` tạm dừng, `q`/`ESC` thoát.
 
@@ -17,7 +19,7 @@ Phím tắt: `c` xóa câu, `s` đọc câu (cần `pyttsx3`), `space` tạm d�
 
 Chế độ cũ `--mode sliding` chốt ngay khi đang ký. Khi thử trên video ghép câu, chế độ này chốt nhầm thêm từ ở đầu mỗi ký hiệu (ví dụ "trễ" khi ký mới được nửa động tác), nên không khuyên dùng.
 
-Tham số chỉnh khi chạy:
+Tham số chỉnh khi chạy (trong config dùng dấu gạch dưới, vd. `end_gap`):
 
 | Tham số | Mặc định | Khi nào chỉnh |
 |---|---|---|
@@ -26,6 +28,8 @@ Tham số chỉnh khi chạy:
 | `--min-active` | 10 | Số frame thấy tay tối thiểu; đoạn ngắn hơn bị bỏ qua |
 | `--cooldown` | 18 | Chỉ dùng cho `--mode sliding` |
 | `--camera` | 0 | Laptop có nhiều camera thì thử 1, 2 |
+| `--preview-stride` | 1 | Máy yếu, FPS thấp → 2–3 (chỉ ảnh hưởng dự đoán tạm, không ảnh hưởng từ được chốt) |
+| `--clear-after-idle-sec` | 0 | Đặt ví dụ 4 để tự bắt đầu câu mới sau 4 giây không thấy tay |
 
 Tham khảo ngưỡng (đo trên 760 mẫu test, chưa qua EMA): mẫu đúng có xác suất trung vị 0.96, mẫu sai 0.66. Giữ dự đoán ≥ 0.65 thì giữ lại 90% mẫu với độ chính xác 93%; ≥ 0.8 giữ 86% mẫu với độ chính xác 95%.
 
