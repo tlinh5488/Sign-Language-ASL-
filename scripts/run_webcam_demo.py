@@ -1,7 +1,8 @@
 """Demo nhận diện VSL thời gian thực qua Webcam cho Giai đoạn 4 (Linh).
 
 Chỉ chạy trực tiếp từ webcam (sau khi đã huấn luyện & export ONNX ở Giai đoạn 3):
-    python scripts/run_webcam_demo.py --camera 0
+    python scripts/run_webcam_demo.py                       # đọc configs/demo_config.yaml
+    python scripts/run_webcam_demo.py --camera 1 --conf 0.8 # tham số dòng lệnh ghi đè config
 
 Phím tắt trên cửa sổ:
     - c: Xóa câu đang ghép
@@ -76,8 +77,26 @@ def draw_utf8_text(
         return frame_bgr
 
 
+DEFAULT_CONFIG = REPO_ROOT / "configs" / "demo_config.yaml"
+HOLISTIC_DEFAULTS = {"model_complexity": 1, "min_detection_confidence": 0.4,
+                     "min_tracking_confidence": 0.4, "max_side": 640}
+
+
+def load_config(path: str | Path | None) -> dict:
+    """Đọc YAML cấu hình webcam; trả về dict theo tên tham số của ``build_arg_parser``."""
+    import yaml
+
+    if not path or not Path(path).exists():
+        return {}
+    cfg = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    out = {k: v for k, v in cfg.items() if k != "holistic" and v is not None}
+    out["holistic"] = {**HOLISTIC_DEFAULTS, **(cfg.get("holistic") or {})}
+    return out
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Real-time VSL Webcam Demo (Stage 4)")
+    p.add_argument("--config", default=str(DEFAULT_CONFIG), help="YAML cấu hình (mặc định configs/demo_config.yaml)")
     p.add_argument("--model", default="artifacts/final/model.onnx")
     p.add_argument("--meta", default="data/features/feature_meta.json")
     p.add_argument("--camera", type=int, default=0, help="Chỉ số webcam (mặc định 0)")
@@ -90,7 +109,23 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--end-gap", type=int, default=8,
                    help="(segment) Số frame liên tiếp không thấy tay để coi là hết một ký hiệu (= max_gap lúc huấn luyện)")
     p.add_argument("--mirror-display", action="store_true", help="Lật ảnh HIỂN THỊ như gương (không ảnh hưởng mô hình)")
+    p.add_argument("--preview-stride", type=int, default=1, help="(segment) Chạy dự đoán tạm mỗi N frame (máy yếu: 2–3)")
+    p.add_argument("--clear-after-idle-sec", type=float, default=0.0,
+                   help="Tự bắt đầu câu mới sau N giây không thấy tay (0 = tắt)")
+    p.set_defaults(holistic=dict(HOLISTIC_DEFAULTS))
     return p
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Đọc config trước, rồi cho tham số dòng lệnh ghi đè."""
+    parser = build_arg_parser()
+    pre, _ = parser.parse_known_args(argv)
+    cfg = load_config(pre.config)
+    unknown = set(cfg) - {a.dest for a in parser._actions} - {"holistic"}
+    if unknown:
+        raise SystemExit(f"Khóa không hợp lệ trong {pre.config}: {sorted(unknown)}")
+    parser.set_defaults(**cfg)
+    return parser.parse_args(argv)
 
 
 def run(args: argparse.Namespace) -> dict:
@@ -108,7 +143,10 @@ def run(args: argparse.Namespace) -> dict:
         cooldown_frames=args.cooldown,
         mode=args.mode,
         end_gap=args.end_gap,
+        preview_stride=args.preview_stride,
     )
+    hcfg = {**HOLISTIC_DEFAULTS, **(getattr(args, "holistic", None) or {})}
+    max_side = int(hcfg["max_side"])
     cap = cv2.VideoCapture(args.camera)
     if not cap.isOpened():
         raise RuntimeError(f"Không mở được webcam số {args.camera}. Thử --camera 1 hoặc kiểm tra quyền camera.")
@@ -121,14 +159,15 @@ def run(args: argparse.Namespace) -> dict:
     t_prev = time.perf_counter()
     fps = 0.0
 
-    # Cùng tham số Holistic với lúc trích landmark huấn luyện (configs/preprocess_config.yaml)
+    idle_since: float | None = None
+    # Tham số Holistic nên giữ giống lúc trích landmark huấn luyện (configs/preprocess_config.yaml)
     with mp_holistic.Holistic(
         static_image_mode=False,
-        model_complexity=1,
+        model_complexity=int(hcfg["model_complexity"]),
         smooth_landmarks=True,
         refine_face_landmarks=False,
-        min_detection_confidence=0.4,
-        min_tracking_confidence=0.4,
+        min_detection_confidence=float(hcfg["min_detection_confidence"]),
+        min_tracking_confidence=float(hcfg["min_tracking_confidence"]),
     ) as holistic:
         while True:
             if paused:
@@ -145,15 +184,23 @@ def run(args: argparse.Namespace) -> dict:
                 break
             n_frames += 1
             h, w = frame.shape[:2]
-            if max(h, w) > 640:  # giống max_side=640 lúc trích landmark
-                s = 640.0 / max(h, w)
+            if max_side and max(h, w) > max_side:  # giống max_side lúc trích landmark
+                s = float(max_side) / max(h, w)
                 frame = cv2.resize(frame, (int(round(w * s)), int(round(h * s))), interpolation=cv2.INTER_AREA)
 
             rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             results = holistic.process(rgb)
-            res = predictor.step(results_to_arrays(results))
+            frame_dict = results_to_arrays(results)
+            res = predictor.step(frame_dict)
             if res.committed_word:
                 committed_words.append(res.committed_word)
+            if args.clear_after_idle_sec > 0:
+                if frame_dict.get("left_hand_mask") or frame_dict.get("right_hand_mask"):
+                    idle_since = None
+                elif idle_since is None:
+                    idle_since = time.perf_counter()
+                elif predictor.sentence and time.perf_counter() - idle_since >= args.clear_after_idle_sec:
+                    predictor.clear_sentence()
 
             now = time.perf_counter()
             fps = 0.9 * fps + 0.1 * (1.0 / max(1e-6, now - t_prev)) if n_frames > 1 else 0.0
@@ -217,7 +264,7 @@ def run(args: argparse.Namespace) -> dict:
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    run(build_arg_parser().parse_args(argv))
+    run(parse_args(argv))
     return 0
 
 
