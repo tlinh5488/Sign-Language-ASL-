@@ -4,15 +4,11 @@ Mô hình dùng: `artifacts/final/model.onnx` (BiLSTM 2 tầng, **80 lớp**, te
 
 ## 1. Lệnh chạy
 
+Chương trình chỉ chạy trực tiếp từ webcam (không nhận file video).
+
 ```powershell
-# Chính: webcam trực tiếp (thêm --mirror-display nếu muốn hình như gương; mô hình KHÔNG bị lật)
+# Thêm --mirror-display nếu muốn hình như gương; mô hình KHÔNG bị lật
 python scripts/run_webcam_demo.py --camera 0
-
-# Dự phòng: cùng pipeline trên video quay sẵn, ghi lại video có chữ kết quả
-python scripts/run_webcam_demo.py --video clips/cau_1.mp4 --save-output outputs/cau_1_ketqua.mp4
-
-# Kiểm tra nhanh không mở cửa sổ (in từ và câu ra console)
-python scripts/run_webcam_demo.py --video clips/cau_1.mp4 --headless
 ```
 
 Phím tắt: `c` xóa câu, `s` đọc câu (cần `pyttsx3`), `space` tạm dừng, `q`/`ESC` thoát.
@@ -67,7 +63,7 @@ Chọn từ có F1 cao trên tập test, câu đã kiểm tra bằng `reconstruc
 | sinh viên (8) → đọc (43) → sách (53) | Sinh viên đọc sách. |
 | em (2) → cảm thấy (51) → khỏe (61) | Em cảm thấy khỏe. |
 
-Kết quả kiểm tra: ghép video gốc tập test (4 người chưa từng có trong dữ liệu huấn luyện, giữa các từ chèn 15 frame trống) rồi chạy bằng đúng script trên. Kết quả: **17/20 câu đúng hoàn toàn, 61/64 từ đúng (95%)**. Ba lỗi gồm: "buổi tối" thành "dừng lại" (1 người); với người khó nhất (`vsl2_signer_025`), "trường đại học" thành "nhà trọ" và mất từ "đọc". Đây là video studio, nên trên webcam cần đo lại theo mục 2.
+Kết quả kiểm tra (trước khi bỏ chế độ chạy trên file video): ghép video gốc tập test (4 người chưa từng có trong dữ liệu huấn luyện, giữa các từ chèn 15 frame trống) rồi chạy qua cùng bộ suy luận. Kết quả: **17/20 câu đúng hoàn toàn, 61/64 từ đúng (95%)**. Ba lỗi gồm: "buổi tối" thành "dừng lại" (1 người); với người khó nhất (`vsl2_signer_025`), "trường đại học" thành "nhà trọ" và mất từ "đọc". Đây là video studio, nên trên webcam cần đo lại theo mục 2.
 
 Tránh các từ yếu (test F1 < 0.75): chị, anh, muốn, giỏi, bố, cô, nghe, nói — các ký hiệu này gần giống nhau ở vùng mặt.
 
@@ -81,9 +77,8 @@ Giữa hai từ, hạ tay xuống khỏi khung hình khoảng nửa giây để 
 - Đóng ứng dụng nặng; FPS hiển thị nên ≥ 15.
 - Chạy thử trên đúng laptop và phòng trình bày ít nhất một lần.
 
-## 5. Phương án dự phòng
+## 5. Nếu nhận diện trên webcam kém
 
-1. Quay sẵn mỗi câu ở mục 3 bằng webcam (người ký thật), lưu trong `clips/`.
-2. Chạy trước `--video ... --save-output ...` để có video kết quả; mở sẵn để chiếu nếu webcam lỗi.
-3. Nếu webcam chạy được nhưng nhận sai: chạy `--video` trực tiếp trên clip quay sẵn để vẫn cho thấy pipeline chạy thật.
-4. Nếu độ chính xác trên video tự quay quá thấp: thêm video tự quay vào dữ liệu và huấn luyện lại (xem `--hybrid` trong `src/data/` và Phần 3).
+1. Kiểm tra lại mục 4 (ánh sáng, khung hình thấy đủ hai tay), tăng `--conf` nếu chốt nhầm.
+2. Chọn câu chỉ gồm các từ đạt kết quả tốt khi đo ở mục 2.
+3. Nếu độ chính xác trên video tự quay vẫn quá thấp: thêm video tự quay vào dữ liệu và huấn luyện lại (xem `--hybrid` trong `src/data/` và Phần 3).
