@@ -37,11 +37,16 @@ def test_train_config_mismatch_stops_early(tmp_path: Path) -> None:
 def test_webcam_config_defaults_and_cli_override() -> None:
     import scripts.run_webcam_demo as app
 
+    import yaml
+
+    cfg = yaml.safe_load((REPO_ROOT / "configs/demo_config.yaml").read_text(encoding="utf-8"))
     args = app.parse_args([])
-    assert args.mode == "segment" and args.end_gap == 8 and args.conf == 0.65
-    assert args.holistic["max_side"] == 640 and args.clear_after_idle_sec == 0 and args.frame_fix == "aspect"
+    # giá trị lấy đúng từ file config (Linh có thể tinh chỉnh)
+    assert args.mode == cfg["mode"] and args.end_gap == cfg["end_gap"] and args.conf == cfg["conf"]
+    assert args.llm.get("mode") == cfg["llm"]["mode"]
+    assert args.holistic["max_side"] == cfg["holistic"]["max_side"] and args.clear_after_idle_sec == 0 and args.frame_fix == "aspect"
     args = app.parse_args(["--conf", "0.8", "--camera", "1"])
-    assert args.conf == 0.8 and args.camera == 1 and args.end_gap == 8
+    assert args.conf == 0.8 and args.camera == 1 and args.end_gap == cfg["end_gap"]
 
 
 def test_webcam_config_rejects_unknown_key(tmp_path: Path) -> None:

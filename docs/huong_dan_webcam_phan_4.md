@@ -34,6 +34,29 @@ Tham số chỉnh khi chạy (trong config dùng dấu gạch dưới, vd. `end_
 
 Tham khảo ngưỡng (đo trên 760 mẫu test, chưa qua EMA): mẫu đúng có xác suất trung vị 0.96, mẫu sai 0.66. Giữ dự đoán ≥ 0.65 thì giữ lại 90% mẫu với độ chính xác 93%; ≥ 0.8 giữ 86% mẫu với độ chính xác 95%.
 
+### Ghép câu và tốc độ
+
+**Ghép câu gồm 3 tầng; tầng sau dự phòng cho tầng trước.** Dòng "Câu:" luôn hiện ngay câu theo luật; câu LLM thay vào khi có, kèm nhãn `[claude]` hoặc `[ollama]`.
+
+1. **Luật** (`build_sentence` trong `src/preprocess/sentence_builder.py`). Luôn chạy, tức thì, không cần mạng.
+   - Sắp lại trật tự **thời gian → chủ ngữ → động từ → tân ngữ**, vì người ký thường đặt động từ cuối. Ví dụ: `sách, đọc, em` → "Em đọc sách."; `khỏe, em, cảm thấy` → "Em cảm thấy khỏe."; `trường đại học, đi, buổi sáng` → "Buổi sáng, tôi đi tới trường đại học."
+   - **Tự thêm chủ ngữ "tôi"** khi không ký chủ ngữ. Ví dụ: `đọc, sách` → "Tôi đọc sách."
+2. **Claude** (cần mạng và biến môi trường `ANTHROPIC_API_KEY`).
+3. **LLM nhỏ chạy offline** qua Ollama (`qwen2.5:3b`). Cài [Ollama](https://ollama.com), chạy `ollama pull qwen2.5:3b`, rồi để Ollama chạy nền.
+
+Quy tắc dùng LLM:
+- LLM **chỉ được gọi khi luật phải đoán** (đã đảo trật tự, tự thêm chủ ngữ, có từ lạ, hoặc có từ 2 cụm động từ), và chạy nền nên không làm chậm camera.
+- **Câu LLM bị loại** nếu thiếu bất kỳ từ nào đã nhận diện, hoặc thêm từ khác ngoài hư từ (là, đã, đang, rồi, tới, về, ở, nên, rất…). Ví dụ "Tôi cần em giúp đỡ" bị loại vì đổi nghĩa. Nhờ vậy LLM không bịa nội dung; khi bị loại thì giữ câu theo luật.
+- Không có mạng/khóa và không có Ollama thì chỉ dùng luật.
+- Cấu hình ở mục `llm:` trong `configs/demo_config.yaml`. Tắt hẳn LLM: `--llm-mode off`.
+
+Đo trên máy phát triển (CPU 8 luồng), LLM nhỏ `qwen2.5:3b` mất khoảng 3–5 s mỗi câu và hay đổi chủ ngữ hoặc đổi nghĩa (đã bị bộ kiểm tra loại). Bộ luật đã cho câu đúng ở hầu hết các trường hợp, nên LLM chỉ là lớp bổ sung.
+
+**Tốc độ** (máy phát triển, khung 640×480):
+- Từ được chốt sau khi hạ tay khoảng **0,2–0,4 s** (thanh trạng thái hiện thời gian này sau mỗi từ).
+- Mô hình và bộ suy luận mất khoảng 6 ms/frame.
+- Phần nặng nhất là MediaPipe. Với `holistic.max_side: 480` (mặc định mới) nó mất khoảng 37 ms/frame (~27 FPS), so với 73 ms (~14 FPS) ở 640, mà độ chính xác không đổi (36/40 video test mô phỏng webcam).
+
 ## 2. Chạy thử trực tiếp trước buổi trình bày
 
 Dữ liệu huấn luyện là video studio 224×224 cắt sát người, nên webcam laptop có thể nhận kém hơn số liệu trên tập test. Không cần quay video riêng; hãy chạy thử trực tiếp **trên đúng laptop/webcam và trong phòng giống lúc trình bày**:
