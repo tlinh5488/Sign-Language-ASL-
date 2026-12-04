@@ -10,7 +10,9 @@ camera: 0                                   # laptop nhiều camera: thử 1, 2
 mode: "segment"          # segment: chốt khi hạ tay (khuyên dùng) | sliding: chốt ngay khi đang ký
 conf: 0.65               # ngưỡng tin cậy để chốt từ; chốt nhầm nhiều -> 0.75–0.8
 min_margin: 0.10         # chênh lệch tối thiểu giữa Top-1 và Top-2 để tránh chốt nhầm khi phân vân
-end_gap: 4               # (segment) số frame liên tiếp không thấy tay = hết một từ (~0,13 giây ở 30 FPS)
+end_gap: 8               # (segment) số frame liên tiếp không thấy tay = hết một từ (~0,3 giây ở 27 FPS).
+                         # Đo trên 20 câu ghép từ video test: 8 -> 17/20 câu đúng; 4 -> 12/20 (ký hiệu bị tách đôi,
+                         # sinh từ rác như "trễ", "gần" làm câu vô nghĩa). Không nên đặt dưới 6.
 min_active: 8            # số frame thấy tay tối thiểu; đoạn ngắn hơn bị bỏ qua
 preview_stride: 1        # (segment) dự đoán tạm mỗi N frame; máy yếu đặt 2–3
 window: 48               # (sliding) số frame trong cửa sổ trượt
@@ -46,3 +48,12 @@ llm:
   ollama_model: "qwen2.5:3b"   # cần cài Ollama + `ollama pull qwen2.5:3b`
   ollama_url: "http://localhost:11434"
   timeout_sec: 8
+
+# Đọc câu thành tiếng (phím s, hoặc tự đọc khi dừng tay). Chỉ dùng giọng TIẾNG VIỆT.
+tts:
+  enabled: true
+  auto_speak_after_idle_sec: 1.5   # tự đọc câu (có nghĩa) khi không thấy tay N giây; 0 = chỉ đọc khi bấm s
+  backends: ["edge", "windows"]    # edge: giọng neural, cần mạng | windows: giọng Tiếng Việt cài trong Windows (offline)
+  voice: "vi-VN-HoaiMyNeural"      # giọng nữ; giọng nam: vi-VN-NamMinhNeural
+  rate: "+0%"                      # tốc độ đọc, vd "-10%" chậm hơn
+  timeout_sec: 10

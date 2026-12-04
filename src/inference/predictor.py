@@ -19,7 +19,6 @@ from collections import deque
 from dataclasses import dataclass
 import json
 from pathlib import Path
-import threading
 from typing import Any, Mapping
 
 import numpy as np
@@ -45,6 +44,21 @@ def _softmax(logits: np.ndarray) -> np.ndarray:
     return e / np.sum(e, axis=-1, keepdims=True)
 
 
+def signer_visible(frame_dict: Mapping[str, Any], min_visibility: float = 0.5) -> bool:
+    """Có thấy rõ người ký không: pose có, hai vai đủ tin cậy và nằm trong khung hình."""
+    if not bool(frame_dict.get("pose_mask", False)):
+        return False
+    pose = np.asarray(frame_dict.get("pose"))
+    if pose.ndim != 2 or pose.shape[0] <= 12:
+        return False
+    for idx in (11, 12):
+        x, y = float(pose[idx, 0]), float(pose[idx, 1])
+        vis = float(pose[idx, 3]) if pose.shape[1] > 3 else 1.0
+        if vis < min_visibility or not (0.0 <= x <= 1.0 and 0.0 <= y <= 1.0):
+            return False
+    return True
+
+
 class VSLRealtimePredictor:
     """Bộ suy luận real-time Zero-Skew dùng chung cấu hình với Phần 2 và ONNX từ Phần 3."""
 
@@ -66,6 +80,8 @@ class VSLRealtimePredictor:
         preview_stride: int = 1,
         correct_aspect_ratio: bool = False,
         min_margin: float = 0.0,
+        require_signer: bool = True,
+        allow_repeat: bool = False,
         multi_crop_voting: bool = True,
     ) -> None:
         if mode not in ("segment", "sliding"):
@@ -98,6 +114,11 @@ class VSLRealtimePredictor:
         self.max_segment = int(max_segment)
         self.preview_stride = max(1, int(preview_stride))
         self.min_margin = float(min_margin)
+        # Chỉ nhận tay khi thấy rõ người ký (hai vai trong khung) như mọi video huấn luyện:
+        # bỏ "tay" nhiễu khi người ra khỏi khung / chỉ thấy một phần cơ thể.
+        self.require_signer = bool(require_signer)
+        # Không chốt cùng một từ hai lần liên tiếp ("mùa hè · mùa hè" do một ký hiệu bị tách đôi)
+        self.allow_repeat = bool(allow_repeat)
         self.multi_crop_voting = bool(multi_crop_voting)
         self.correct_aspect_ratio = bool(correct_aspect_ratio)
         self._base_cfg = dict(meta.get("config_snapshot") or meta.get("config") or {})
@@ -117,6 +138,8 @@ class VSLRealtimePredictor:
         self._cooldown = 0
         self._last_committed: str | None = None
         self.sentence: list[str] = []
+        # Top-3 (nhãn, xác suất) của từng từ đã chốt, song song với ``sentence`` -> chọn tổ hợp có nghĩa
+        self.candidates: list[list[tuple[str, float]]] = []
 
         self._ort_session = None
         self._torch_model = None
@@ -212,6 +235,7 @@ class VSLRealtimePredictor:
 
     def clear_sentence(self) -> None:
         self.sentence.clear()
+        self.candidates.clear()
         self._last_committed = None
 
     def pop_last_word(self) -> str | None:
@@ -219,6 +243,8 @@ class VSLRealtimePredictor:
         if not self.sentence:
             return None
         removed = self.sentence.pop()
+        if self.candidates:
+            self.candidates.pop()
         self._last_committed = self.sentence[-1] if self.sentence else None
         return removed
 
@@ -237,7 +263,7 @@ class VSLRealtimePredictor:
         vec = normalize_frame(frame_dict, self.cfg, state=self._norm_state)
         lh_m = bool(frame_dict.get("left_hand_mask", False))
         rh_m = bool(frame_dict.get("right_hand_mask", False))
-        has_hand = lh_m or rh_m
+        has_hand = (lh_m or rh_m) and (not self.require_signer or signer_visible(frame_dict))
         if self.mode == "segment":
             return self._step_segment(vec, has_hand)
 
@@ -341,8 +367,11 @@ class VSLRealtimePredictor:
         conf = float(probs[pid])
         label = self.class_names[pid]
         committed = None
-        if self._passes_threshold(probs, pid):
+        repeat = bool(self.sentence) and self.sentence[-1] == label and not self.allow_repeat
+        if self._passes_threshold(probs, pid) and not repeat:
             self.sentence.append(label)
+            top = np.argsort(probs)[::-1][:3]
+            self.candidates.append([(self.class_names[int(i)], float(probs[int(i)])) for i in top])
             committed = label
         return PredictionResult(True, label, pid, conf, committed, list(self.sentence), probs)
 
@@ -380,6 +409,23 @@ class VSLRealtimePredictor:
         # Kết thúc đoạn: bỏ các frame không tay ở cuối rồi phân loại cả đoạn
         return self._finalize_segment()
 
+    def meaning(self):
+        """Tổ hợp có nghĩa nhất trong top-3 của từng ký hiệu (``MeaningResult``, có cache)."""
+        from src.preprocess.sentence_meaning import MeaningResult, choose_meaningful
+
+        if not self.sentence:
+            return MeaningResult([], 0.0)
+        cands = self.candidates if len(self.candidates) == len(self.sentence) else [[(w, 1.0)] for w in self.sentence]
+        key = tuple(tuple(c) for c in cands)
+        cached = getattr(self, "_meaning_cache", None)
+        if cached is None or cached[0] != key:
+            self._meaning_cache = (key, choose_meaningful(cands))
+        return self._meaning_cache[1]
+
+    def meaningful_words(self) -> list[str]:
+        """Các từ sau khi chọn tổ hợp có nghĩa nhất trong top-3 của từng ký hiệu."""
+        return list(self.meaning().words)
+
     def sentence_text(self) -> str:
         """Câu tiếng Việt tự nhiên ghép từ các từ đã chốt (dùng ``sentence_builder``)."""
         if not self.sentence:
@@ -387,8 +433,8 @@ class VSLRealtimePredictor:
         try:
             from src.preprocess.sentence_builder import build_sentence
 
-            # Sắp trật tự thời gian → chủ ngữ → động từ → tân ngữ, thêm chủ ngữ "tôi" khi thiếu
-            return build_sentence(self.sentence)[0]
+            # Chọn tổ hợp có nghĩa, sắp trật tự thời gian → chủ ngữ → động từ → tân ngữ, thêm chủ ngữ khi thiếu
+            return build_sentence(self.meaningful_words())[0]
         except Exception:
             return " ".join(self.sentence)
 
@@ -398,15 +444,10 @@ class VSLRealtimePredictor:
             return
         text = text or self.sentence_text()
 
-        def _run() -> None:
-            try:
-                import pyttsx3  # type: ignore
+        # Giọng tiếng Việt: neural (cần mạng) -> giọng Tiếng Việt của Windows; không đọc bằng giọng tiếng Anh
+        from src.inference.tts import Speaker
 
-                eng = pyttsx3.init()
-                eng.say(text)
-                eng.runAndWait()
-            except Exception:
-                pass
-
-        threading.Thread(target=_run, daemon=True).start()
+        if getattr(self, "_speaker", None) is None:
+            self._speaker = Speaker.from_config({})
+        self._speaker.speak_async(text)
 
