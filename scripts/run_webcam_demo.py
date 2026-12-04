@@ -144,9 +144,10 @@ def load_config(path: str | Path | None) -> dict:
     if not path or not Path(path).exists():
         return {}
     cfg = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-    out = {k: v for k, v in cfg.items() if k not in ("holistic", "llm") and v is not None}
+    out = {k: v for k, v in cfg.items() if k not in ("holistic", "llm", "tts") and v is not None}
     out["holistic"] = {**HOLISTIC_DEFAULTS, **(cfg.get("holistic") or {})}
     out["llm"] = dict(cfg.get("llm") or {})
+    out["tts"] = dict(cfg.get("tts") or {})
     return out
 
 
@@ -163,7 +164,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--cooldown", type=int, default=10, help="(sliding) Số frame chờ sau mỗi từ được chốt")
     p.add_argument("--mode", choices=["segment", "sliding"], default="segment",
                    help="segment: chốt từ khi tay hạ xuống (khuyên dùng); sliding: chốt ngay khi đang ký")
-    p.add_argument("--end-gap", type=int, default=4,
+    p.add_argument("--end-gap", type=int, default=8,
                    help="(segment) Số frame liên tiếp không thấy tay để coi là hết một ký hiệu")
     p.add_argument("--mirror-display", action="store_true", help="Lật ảnh HIỂN THỊ như gương (không ảnh hưởng mô hình)")
     p.add_argument("--preview-stride", type=int, default=1, help="(segment) Chạy dự đoán tạm mỗi N frame (máy yếu: 2–3)")
@@ -175,7 +176,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--crop-size", type=int, default=0, help="(crop) resize ảnh cắt về N×N (0 = giữ độ phân giải)")
     p.add_argument("--llm-mode", choices=["auto", "always", "off"], default=None,
                    help="LLM hoàn thiện câu: auto (chỉ khi luật phải đoán) | always | off (ghi đè llm.mode)")
-    p.set_defaults(holistic=dict(HOLISTIC_DEFAULTS), llm={})
+    p.add_argument("--no-sound", action="store_true", help="Tắt đọc câu thành tiếng")
+    p.set_defaults(holistic=dict(HOLISTIC_DEFAULTS), llm={}, tts={})
     return p
 
 
@@ -184,7 +186,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = build_arg_parser()
     pre, _ = parser.parse_known_args(argv)
     cfg = load_config(pre.config)
-    unknown = set(cfg) - {a.dest for a in parser._actions} - {"holistic", "llm"}
+    unknown = set(cfg) - {a.dest for a in parser._actions} - {"holistic", "llm", "tts"}
     if unknown:
         raise SystemExit(f"Khóa không hợp lệ trong {pre.config}: {sorted(unknown)}")
     parser.set_defaults(**cfg)
@@ -219,6 +221,16 @@ def run(args: argparse.Namespace) -> dict:
     refiner = SentenceRefiner.from_config(llm_cfg)
     refiner.warmup_async()
     print(f"[câu] LLM: {', '.join(refiner.backend_names) or 'không có (chỉ dùng luật)'}", flush=True)
+    # Đọc câu thành tiếng: giọng neural tiếng Việt (cần mạng) -> giọng Tiếng Việt của Windows (offline)
+    from src.inference.tts import Speaker
+
+    tts_cfg = dict(getattr(args, "tts", None) or {})
+    if getattr(args, "no_sound", False):
+        tts_cfg["enabled"] = False
+    speaker = Speaker.from_config(tts_cfg)
+    auto_speak_sec = float(tts_cfg.get("auto_speak_after_idle_sec", 1.5))
+    spoken_key: tuple[str, ...] | None = None
+    no_hand_since: float | None = None
     latencies: list[float] = []  # giây, từ lúc hạ tay (frame cuối có tay) tới lúc chốt từ
     last_hand_ts: float | None = None
     hcfg = {**HOLISTIC_DEFAULTS, **(getattr(args, "holistic", None) or {})}
@@ -266,6 +278,9 @@ def run(args: argparse.Namespace) -> dict:
             frame_dict, results, frame = runner.process(frame)
             if frame_dict.get("left_hand_mask") or frame_dict.get("right_hand_mask"):
                 last_hand_ts = time.perf_counter()
+                no_hand_since = None
+            elif no_hand_since is None:
+                no_hand_since = time.perf_counter()
             res = predictor.step(frame_dict)
             if res.committed_word:
                 committed_words.append(res.committed_word)
@@ -315,12 +330,23 @@ def run(args: argparse.Namespace) -> dict:
             vis[:band_h] = (vis[:band_h] * 0.48).astype(vis.dtype)  # nền tối sau chữ
             vis = draw_utf8_text(vis, status, (int(12 * k), int(10 * k)),
                                  color_bgr=status_color, font_size=fs(23))
-            words_disp = " · ".join(res.sentence[-8:])
-            if len(res.sentence) > 8:
+            mean = predictor.meaning()
+            words_disp = " · ".join(mean.words[-8:])
+            if mean.changed:
+                words_disp += "  (đã sửa theo nghĩa: " + ", ".join(f"{a}→{b}" for _, a, b in mean.changed[-2:]) + ")"
+            if len(mean.words) > 8:
                 words_disp = "... · " + words_disp
             vis = draw_utf8_text(vis, f"Từ: {words_disp}", (int(12 * k), int(44 * k)), font_size=fs(20))
-            ref = refiner.request(predictor.sentence)
+            ref = refiner.request(mean.words)
             tag = f" [{ref.source}]" if ref.source != "luật" else ""
+            if mean.words and mean.issues:  # không bịa câu: báo rõ câu chưa có nghĩa
+                tag += f"  ⚠ chưa rõ nghĩa: {mean.issues[0]} (z: xóa từ)"
+            # Tự đọc câu khi người ký dừng tay đủ lâu (chỉ đọc câu có nghĩa, mỗi câu một lần)
+            key_now = tuple(mean.words)
+            if (auto_speak_sec > 0 and mean.words and not mean.issues and key_now != spoken_key
+                    and no_hand_since is not None and now - no_hand_since >= auto_speak_sec
+                    and speaker.speak_async(ref.sentence)):
+                spoken_key = key_now
             vis = draw_utf8_text(vis, f"Câu: {ref.sentence}{tag}", (int(12 * k), int(74 * k)),
                                  color_bgr=(255, 255, 0), font_size=fs(22))
 
@@ -329,6 +355,10 @@ def run(args: argparse.Namespace) -> dict:
             hint = f"[{frame_fix}] z:Xóa từ | c:Xóa câu | Enter:Chốt | f:Đổi khung | m:Gương | s:Đọc | q:Thoát"
             vis = draw_utf8_text(vis, hint, (int(10 * k), vis.shape[0] - int(25 * k)),
                                  color_bgr=(210, 210, 210), font_size=fs(13))
+            if speaker.last_status:
+                vis = draw_utf8_text(vis, speaker.last_status[:70], (int(10 * k), vis.shape[0] - footer_h - int(24 * k)),
+                                     color_bgr=(200, 255, 200) if "🔇" not in speaker.last_status else (80, 160, 255),
+                                     font_size=fs(14))
             vis = draw_utf8_text(vis, f"FPS {fps:.1f}", (vis.shape[1] - int(95 * k), vis.shape[0] - int(26 * k)),
                                  font_size=fs(16))
 
@@ -338,6 +368,7 @@ def run(args: argparse.Namespace) -> dict:
                 break
             elif key == ord("c"):
                 predictor.clear_sentence()
+                spoken_key = None
                 last_commit_banner = None
             elif key in (8, ord("z")):  # Backspace / z
                 predictor.pop_last_word()
@@ -363,13 +394,15 @@ def run(args: argparse.Namespace) -> dict:
                     max_side=max_side,
                 )
             elif key == ord("s"):
-                predictor.speak_sentence_async(refiner.request(predictor.sentence).sentence)
+                speaker.speak_async(refiner.request(predictor.meaningful_words()).sentence)
+                spoken_key = tuple(predictor.meaningful_words())
             elif key == ord(" "):
                 paused = True
     finally:
         runner.close()
-        final = refiner.refine_sync(predictor.sentence) if predictor.sentence else None
+        final = refiner.refine_sync(predictor.meaningful_words()) if predictor.sentence else None
         refiner.close()
+        speaker.close()
 
     cap.release()
     cv2.destroyAllWindows()

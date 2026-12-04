@@ -113,3 +113,62 @@ def test_ollama_live_output_is_validated() -> None:
     r = SentenceRefiner([OllamaBackend(timeout=60)], mode="always")
     res = r.refine_sync(["sách", "đọc", "em"])
     assert res.sentence and validate_llm_sentence(res.sentence, ["sách", "đọc", "em"], res.rule_sentence) or res.source == "luật"
+
+
+# ---------------------------------------------------------------- chọn tổ hợp có nghĩa
+from src.preprocess.sentence_meaning import choose_meaningful
+
+
+@pytest.mark.parametrize("cands,words", [
+    ([[("em", .9)], [("đọc", .55), ("uống", .35)], [("nước", .9)]], ["em", "uống", "nước"]),   # đọc nước -> uống nước
+    ([[("em", .9)], [("sách", .5), ("đọc", .4)], [("sách", .6)]], ["em", "đọc", "sách"]),
+    ([[("nhà", .6), ("đi", .3)], [("trường đại học", .9)]], ["đi", "trường đại học"]),       # có hành động
+    ([[("báo cáo", .7)], [("mùa hè", .8)], [("mùa hè", .7)]], ["báo cáo", "mùa hè"]),          # bỏ từ lặp
+    ([[("buổi sáng", .95)], [("em", .9)], [("đi", .9)], [("trường đại học", .9)]],
+     ["buổi sáng", "em", "đi", "trường đại học"]),                                              # đúng sẵn giữ nguyên
+])
+def test_choose_meaningful_combination(cands, words) -> None:
+    assert choose_meaningful(cands).words == words
+
+
+def test_unlikely_alternative_not_used_and_issue_reported() -> None:
+    r = choose_meaningful([[("em", .9)], [("đọc", .9), ("uống", .05)], [("nước", .9)]])
+    assert r.words == ["em", "đọc", "nước"] and not r.meaningful and "không hợp" in r.issues[0]
+
+
+# ---------------------------------------------------------------- predictor: người ký, lặp từ
+def test_predictor_ignores_hands_without_visible_signer_and_repeats(tmp_path: Path) -> None:
+    import json
+
+    import numpy as np
+
+    from src.inference.predictor import VSLRealtimePredictor, signer_visible
+    from src.preprocess.landmark_schema import HAND_N
+    from tests.test_linh_realtime import _make_model, _meta
+    from tests.test_stage3_stage4 import _synthetic_raw
+
+    labels = [f"lop_{i}" for i in range(4)]
+    onnx_path, _ = _make_model(tmp_path, 4, labels)
+    meta_path = tmp_path / "feature_meta.json"
+    meta_path.write_text(json.dumps(_meta(4, labels)), encoding="utf-8")
+    raw = _synthetic_raw(T=12)
+    frames = [{k: v[t] for k, v in raw.items()} for t in range(12)]
+    assert signer_visible(frames[0])
+    idle = {**frames[0], "left_hand": np.zeros((HAND_N, 3), np.float32), "right_hand": np.zeros((HAND_N, 3), np.float32),
+            "left_hand_mask": False, "right_hand_mask": False}
+
+    # tay có nhưng vai ra ngoài khung -> không tính là ký hiệu
+    no_signer = [{**f, "pose": np.where(np.arange(33)[:, None] >= 0, f["pose"] + [0, 1.5, 0, 0], 0).astype(np.float32)}
+                 for f in frames]
+    p = VSLRealtimePredictor(onnx_path, meta_path, min_active_frames=4, conf_threshold=0.0, end_gap=3)
+    for f in no_signer + [idle] * 5:
+        p.step(f)
+    assert p.sentence == []
+
+    # cùng một ký hiệu hai lần liên tiếp -> chỉ chốt một từ; candidates song song với sentence
+    for _ in range(2):
+        for f in frames + [idle] * 5:
+            p.step(f)
+    assert len(p.sentence) == 1 and len(p.candidates) == 1 and len(p.candidates[0]) == 3
+    p.pop_last_word()
+    assert p.sentence == [] and p.candidates == []
