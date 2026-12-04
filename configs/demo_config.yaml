@@ -9,11 +9,12 @@ camera: 0                                   # laptop nhiều camera: thử 1, 2
 # Cách chốt từ
 mode: "segment"          # segment: chốt khi hạ tay (khuyên dùng) | sliding: chốt ngay khi đang ký
 conf: 0.65               # ngưỡng tin cậy để chốt từ; chốt nhầm nhiều -> 0.75–0.8
-end_gap: 8               # (segment) số frame liên tiếp không thấy tay = hết một từ (~0,3 giây ở 30 FPS)
-min_active: 10           # số frame thấy tay tối thiểu; đoạn ngắn hơn bị bỏ qua
+min_margin: 0.10         # chênh lệch tối thiểu giữa Top-1 và Top-2 để tránh chốt nhầm khi phân vân
+end_gap: 4               # (segment) số frame liên tiếp không thấy tay = hết một từ (~0,13 giây ở 30 FPS)
+min_active: 8            # số frame thấy tay tối thiểu; đoạn ngắn hơn bị bỏ qua
 preview_stride: 1        # (segment) dự đoán tạm mỗi N frame; máy yếu đặt 2–3
 window: 48               # (sliding) số frame trong cửa sổ trượt
-cooldown: 18             # (sliding) số frame chờ sau mỗi từ được chốt
+cooldown: 10             # (sliding) số frame chờ sau mỗi từ được chốt
 
 # Khung hình webcam không vuông (Bước 13, xem docs/khung_hinh_webcam.md)
 frame_fix: "aspect"      # none | aspect (hiệu chỉnh tỉ lệ khung, tốt nhất khi đo) | crop (cắt vuông quanh người)
