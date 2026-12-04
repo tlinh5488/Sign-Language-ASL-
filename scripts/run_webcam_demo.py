@@ -144,8 +144,9 @@ def load_config(path: str | Path | None) -> dict:
     if not path or not Path(path).exists():
         return {}
     cfg = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-    out = {k: v for k, v in cfg.items() if k != "holistic" and v is not None}
+    out = {k: v for k, v in cfg.items() if k not in ("holistic", "llm") and v is not None}
     out["holistic"] = {**HOLISTIC_DEFAULTS, **(cfg.get("holistic") or {})}
+    out["llm"] = dict(cfg.get("llm") or {})
     return out
 
 
@@ -172,7 +173,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
                    help="Xử lý khung webcam không vuông (Bước 13): aspect = hiệu chỉnh tỉ lệ, crop = cắt vuông quanh người")
     p.add_argument("--crop-scale", type=float, default=1.0, help="(crop) >1 nới rộng khung cắt so với bố cục huấn luyện")
     p.add_argument("--crop-size", type=int, default=0, help="(crop) resize ảnh cắt về N×N (0 = giữ độ phân giải)")
-    p.set_defaults(holistic=dict(HOLISTIC_DEFAULTS))
+    p.add_argument("--llm-mode", choices=["auto", "always", "off"], default=None,
+                   help="LLM hoàn thiện câu: auto (chỉ khi luật phải đoán) | always | off (ghi đè llm.mode)")
+    p.set_defaults(holistic=dict(HOLISTIC_DEFAULTS), llm={})
     return p
 
 
@@ -181,7 +184,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = build_arg_parser()
     pre, _ = parser.parse_known_args(argv)
     cfg = load_config(pre.config)
-    unknown = set(cfg) - {a.dest for a in parser._actions} - {"holistic"}
+    unknown = set(cfg) - {a.dest for a in parser._actions} - {"holistic", "llm"}
     if unknown:
         raise SystemExit(f"Khóa không hợp lệ trong {pre.config}: {sorted(unknown)}")
     parser.set_defaults(**cfg)
@@ -207,6 +210,17 @@ def run(args: argparse.Namespace) -> dict:
         correct_aspect_ratio=args.frame_fix == "aspect",
         min_margin=args.min_margin,
     )
+    # Câu: luật (tức thì) -> Claude -> LLM nhỏ offline (Ollama), LLM chạy nền
+    from src.inference.sentence_llm import SentenceRefiner
+
+    llm_cfg = dict(getattr(args, "llm", None) or {})
+    if getattr(args, "llm_mode", None):
+        llm_cfg["mode"] = args.llm_mode
+    refiner = SentenceRefiner.from_config(llm_cfg)
+    refiner.warmup_async()
+    print(f"[câu] LLM: {', '.join(refiner.backend_names) or 'không có (chỉ dùng luật)'}", flush=True)
+    latencies: list[float] = []  # giây, từ lúc hạ tay (frame cuối có tay) tới lúc chốt từ
+    last_hand_ts: float | None = None
     hcfg = {**HOLISTIC_DEFAULTS, **(getattr(args, "holistic", None) or {})}
     max_side = int(hcfg["max_side"])
     cap = cv2.VideoCapture(args.camera)
@@ -250,10 +264,14 @@ def run(args: argparse.Namespace) -> dict:
             n_frames += 1
             # Ảnh đưa vào Holistic: khung đã thu nhỏ về max_side, hoặc ảnh cắt vuông quanh người
             frame_dict, results, frame = runner.process(frame)
+            if frame_dict.get("left_hand_mask") or frame_dict.get("right_hand_mask"):
+                last_hand_ts = time.perf_counter()
             res = predictor.step(frame_dict)
             if res.committed_word:
                 committed_words.append(res.committed_word)
                 last_commit_banner = (res.committed_word, res.confidence, time.perf_counter() + 0.9)
+                if last_hand_ts is not None:
+                    latencies.append(time.perf_counter() - last_hand_ts)
             if args.clear_after_idle_sec > 0:
                 if frame_dict.get("left_hand_mask") or frame_dict.get("right_hand_mask"):
                     idle_since = None
@@ -276,7 +294,8 @@ def run(args: argparse.Namespace) -> dict:
                 vis = cv2.flip(vis, 1)
 
             if last_commit_banner is not None and now < last_commit_banner[2]:
-                status = f"✓ Đã chốt: {last_commit_banner[0]} ({last_commit_banner[1]:.0%})"
+                lat = f" · {latencies[-1]:.2f} s" if latencies else ""
+                status = f"✓ Đã chốt: {last_commit_banner[0]} ({last_commit_banner[1]:.0%}){lat}"
                 status_color = (80, 255, 80)
             elif res.active and res.probs is not None:
                 top = res.probs.argsort()[::-1][:3]
@@ -300,7 +319,9 @@ def run(args: argparse.Namespace) -> dict:
             if len(res.sentence) > 8:
                 words_disp = "... · " + words_disp
             vis = draw_utf8_text(vis, f"Từ: {words_disp}", (int(12 * k), int(44 * k)), font_size=fs(20))
-            vis = draw_utf8_text(vis, f"Câu: {predictor.sentence_text()}", (int(12 * k), int(74 * k)),
+            ref = refiner.request(predictor.sentence)
+            tag = f" [{ref.source}]" if ref.source != "luật" else ""
+            vis = draw_utf8_text(vis, f"Câu: {ref.sentence}{tag}", (int(12 * k), int(74 * k)),
                                  color_bgr=(255, 255, 0), font_size=fs(22))
 
             footer_h = int(round(30 * k))
@@ -342,11 +363,13 @@ def run(args: argparse.Namespace) -> dict:
                     max_side=max_side,
                 )
             elif key == ord("s"):
-                predictor.speak_sentence_async()
+                predictor.speak_sentence_async(refiner.request(predictor.sentence).sentence)
             elif key == ord(" "):
                 paused = True
     finally:
         runner.close()
+        final = refiner.refine_sync(predictor.sentence) if predictor.sentence else None
+        refiner.close()
 
     cap.release()
     cv2.destroyAllWindows()
@@ -354,8 +377,11 @@ def run(args: argparse.Namespace) -> dict:
     summary = {
         "frames": n_frames,
         "words": committed_words,
-        "sentence": predictor.sentence_text(),
+        "sentence": final.sentence if final else "",
+        "sentence_source": final.source if final else "",
+        "rule_sentence": predictor.sentence_text(),
         "fps": round(fps, 1),
+        "latency_after_hands_down_sec": round(sum(latencies) / len(latencies), 3) if latencies else None,
     }
     print(f"[kết quả] {summary}", flush=True)
     return summary
