@@ -13,7 +13,15 @@ python scripts/run_webcam_demo.py --camera 1 --conf 0.8   # tham số dòng lệ
 
 Mọi tham số nằm trong `configs/demo_config.yaml` (có chú thích từng dòng): mô hình, camera, ngưỡng chốt từ, số frame hạ tay, tham số MediaPipe. Nên chỉnh trong file này để lần nào chạy cũng giống nhau. Khóa sai tên sẽ bị báo lỗi ngay.
 
-Phím tắt: `c` xóa câu, `s` đọc câu (cần `pyttsx3`), `space` tạm dừng, `q`/`ESC` thoát.
+Phím tắt: `c` xóa câu, `z` xóa từ cuối, `s` đọc câu, `space` tạm dừng, `q`/`ESC` thoát.
+
+**Âm thanh:** câu được đọc bằng **giọng tiếng Việt**.
+- **Tự đọc** khi người ký dừng tay 1,5 giây (chỉ đọc câu có nghĩa, mỗi câu một lần). Bấm `s` để đọc lại.
+- Ưu tiên giọng neural "Hoài My" của Microsoft (gói `edge-tts`, **cần mạng**). Từ lúc yêu cầu đến khi nghe tiếng mất khoảng 2–4 s.
+- **Không có mạng:** dùng giọng Tiếng Việt cài trong Windows (`pyttsx3`). Máy chưa có giọng này thì vào Settings → Time & language → Speech → Add voices → Tiếng Việt.
+- Không có giọng tiếng Việt nào thì chương trình **không đọc bằng giọng tiếng Anh** (nghe không ra chữ), mà hiện dòng "🔇 không đọc được…" kèm lý do.
+- Thử loa nhanh: `python -m src.inference.tts "Xin chào"`.
+- Cấu hình ở mục `tts:` trong `configs/demo_config.yaml`. Tắt tiếng: `--no-sound`.
 
 **Cách chốt từ (mặc định `--mode segment`):** ký xong một từ thì **hạ tay xuống khỏi khung hình khoảng 0,3–0,5 giây**. Chương trình gom toàn bộ các frame từ lúc thấy tay đến lúc tay hạ xuống rồi phân loại cả ký hiệu một lần, giống cách tạo mẫu huấn luyện. Trong lúc đang ký, dòng trên cùng chỉ hiện dự đoán tạm.
 
@@ -36,6 +44,14 @@ Tham khảo ngưỡng (đo trên 760 mẫu test, chưa qua EMA): mẫu đúng c�
 
 ### Ghép câu và tốc độ
 
+**Để câu có nghĩa**, trước khi ghép câu có 3 lớp lọc:
+
+1. **Chỉ nhận ký hiệu khi thấy rõ người ký:** hai vai phải nằm trong khung hình, như mọi video huấn luyện. Khi người ra khỏi khung hoặc chỉ thấy một phần cơ thể, "tay" bắt được sẽ bị bỏ, không sinh từ rác.
+2. **Không chốt cùng một từ hai lần liên tiếp.**
+3. **Chọn tổ hợp có nghĩa** (`src/preprocess/sentence_meaning.py`). Mỗi ký hiệu giữ top-3 ứng viên, chương trình chọn tổ hợp vừa có xác suất cao vừa hợp nghĩa. Ví dụ "em · đọc · nước" → "Em uống nước." nếu "uống" là ứng viên thứ 2 đủ lớn; "em · sách · sách" → "Em đọc sách.". Dòng "Từ:" ghi rõ các từ đã sửa. Nếu vẫn không thành câu có nghĩa (động từ không hợp tân ngữ, chỉ có danh từ, hai từ thời gian mâu thuẫn…), dòng "Câu:" hiện **⚠ chưa rõ nghĩa** kèm lý do, để người ký bấm `z` xóa từ sai và ký lại, thay vì hiện một câu vô nghĩa.
+
+Lưu ý: `end_gap` phải ≥ 6 (mặc định 8). Đo trên 20 câu ghép từ video test: `end_gap: 8` cho 17/20 câu đúng, còn `end_gap: 4` chỉ 12/20, vì một ký hiệu bị tách đôi thành hai từ, sinh từ rác làm câu vô nghĩa.
+
 **Ghép câu gồm 3 tầng; tầng sau dự phòng cho tầng trước.** Dòng "Câu:" luôn hiện ngay câu theo luật; câu LLM thay vào khi có, kèm nhãn `[claude]` hoặc `[ollama]`.
 
 1. **Luật** (`build_sentence` trong `src/preprocess/sentence_builder.py`). Luôn chạy, tức thì, không cần mạng.
@@ -53,7 +69,7 @@ Quy tắc dùng LLM:
 Đo trên máy phát triển (CPU 8 luồng), LLM nhỏ `qwen2.5:3b` mất khoảng 3–5 s mỗi câu và hay đổi chủ ngữ hoặc đổi nghĩa (đã bị bộ kiểm tra loại). Bộ luật đã cho câu đúng ở hầu hết các trường hợp, nên LLM chỉ là lớp bổ sung.
 
 **Tốc độ** (máy phát triển, khung 640×480):
-- Từ được chốt sau khi hạ tay khoảng **0,2–0,4 s** (thanh trạng thái hiện thời gian này sau mỗi từ).
+- Từ được chốt sau khi hạ tay khoảng **0,3–0,5 s** với `end_gap: 8` (thanh trạng thái hiện thời gian này sau mỗi từ).
 - Mô hình và bộ suy luận mất khoảng 6 ms/frame.
 - Phần nặng nhất là MediaPipe. Với `holistic.max_side: 480` (mặc định mới) nó mất khoảng 37 ms/frame (~27 FPS), so với 73 ms (~14 FPS) ở 640, mà độ chính xác không đổi (36/40 video test mô phỏng webcam).
 
