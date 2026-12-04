@@ -107,5 +107,5 @@ def test_webcam_script_runs_with_fake_camera(frame_fix: str, monkeypatch: pytest
     monkeypatch.setattr(cv2, "imshow", lambda *a, **k: None)
     monkeypatch.setattr(cv2, "waitKey", lambda *a, **k: 255)
     monkeypatch.setattr(cv2, "destroyAllWindows", lambda *a, **k: None)
-    summary = app.run(app.parse_args(["--frame-fix", frame_fix]))
+    summary = app.run(app.parse_args(["--frame-fix", frame_fix, "--no-sound", "--llm-mode", "off"]))
     assert summary["frames"] == len(frames)
