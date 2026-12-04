@@ -26,3 +26,6 @@ matplotlib>=3.8
 Pillow>=10.0            # vẽ chữ tiếng Việt có dấu trên khung webcam (Phần 4)
 # (Tùy chọn) Claude hoàn thiện câu ở Phần 4; không có khóa API thì tự bỏ qua
 anthropic>=2.0
+# Đọc câu tiếng Việt thành tiếng (Phần 4): giọng neural cần mạng; pyttsx3 dùng giọng Tiếng Việt cài trong Windows (offline)
+edge-tts>=7.0
+pyttsx3>=2.90
