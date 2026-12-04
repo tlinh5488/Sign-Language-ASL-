@@ -24,3 +24,5 @@ onnxruntime>=1.17
 protobuf>=4.25.3,<5        # mediapipe 0.10.14 requires protobuf<5
 matplotlib>=3.8
 Pillow>=10.0            # vẽ chữ tiếng Việt có dấu trên khung webcam (Phần 4)
+# (Tùy chọn) Claude hoàn thiện câu ở Phần 4; không có khóa API thì tự bỏ qua
+anthropic>=2.0

@@ -385,17 +385,18 @@ class VSLRealtimePredictor:
         if not self.sentence:
             return ""
         try:
-            from src.preprocess.sentence_builder import reconstruct_vietnamese_sentence
+            from src.preprocess.sentence_builder import build_sentence
 
-            return reconstruct_vietnamese_sentence(self.sentence)
+            # Sắp trật tự thời gian → chủ ngữ → động từ → tân ngữ, thêm chủ ngữ "tôi" khi thiếu
+            return build_sentence(self.sentence)[0]
         except Exception:
             return " ".join(self.sentence)
 
-    def speak_sentence_async(self) -> None:
-        """Đọc câu hiện tại thành tiếng trên luồng riêng (không chặn webcam)."""
+    def speak_sentence_async(self, text: str | None = None) -> None:
+        """Đọc câu (mặc định câu theo luật) thành tiếng trên luồng riêng (không chặn webcam)."""
         if not self.sentence:
             return
-        text = self.sentence_text()
+        text = text or self.sentence_text()
 
         def _run() -> None:
             try:

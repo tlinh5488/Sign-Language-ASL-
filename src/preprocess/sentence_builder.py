@@ -255,12 +255,134 @@ def _is_adj_or_feeling(role: str) -> bool:
     return role in {"adj_person", "adj_object", "feeling"}
 
 
+_PREDICATE_ROLES: frozenset[str] = frozenset(
+    {"verb_move", "verb_action", "verb_sense", "modal", "feeling", "adj_person", "role"}
+)
+_COMM_OPENERS: frozenset[str] = frozenset({"cảm ơn", "xin lỗi", "giới thiệu", "chúc mừng"})
+_NOUN_ROLES: frozenset[str] = frozenset({"object", "place"})
+
+
+def order_glosses(
+    glosses: Iterable[str],
+    lexicon: Mapping[str, str] | None = None,
+    *,
+    default_subject: str | None = "tôi",
+) -> tuple[list[str], dict[str, Any]]:
+    """Sắp các nhãn về trật tự câu tiếng Việt: THỜI GIAN → CHỦ NGỮ → ĐỘNG TỪ → TÂN NGỮ.
+
+    Ngôn ngữ ký hiệu thường đặt thời gian/chủ đề lên trước và động từ về cuối
+    ("sách đọc", "đi muốn", "khỏe em cảm thấy"); bộ ghép câu đọc trái → phải nên cần
+    chuẩn hóa trước. Các bước (giữ nguyên thứ tự tương đối trong mỗi nhóm):
+
+    1. Từ chỉ thời gian lên đầu câu.
+    2. Chủ ngữ (từ chỉ người đầu tiên) đặt ngay sau thời gian, nếu nó đang nằm sau vị ngữ.
+       Không áp dụng cho câu mở bằng lời giao tiếp ("cảm ơn anh…": "anh" là tân ngữ).
+    3. Đảo các cặp kề nhau: tân ngữ/địa điểm + động từ → động từ + tân ngữ;
+       động từ + muốn/cần → muốn/cần + động từ; tính từ/cảm giác + "cảm thấy" → "cảm thấy" + …
+    4. Câu có vị ngữ mà không có chủ ngữ → thêm ``default_subject`` (``None`` = không thêm).
+
+    Returns:
+        ``(nhãn đã sắp, báo cáo)`` với báo cáo gồm ``reordered``, ``subject_inferred``,
+        ``unknown_words`` (không có trong từ điển ngữ pháp), ``n_predicates``.
+    """
+    items = [str(g).strip() for g in glosses]
+    role_map = dict(lexicon) if lexicon is not None else load_grammar_lexicon(DEFAULT_CLASS_LIST_PATH)
+    report: dict[str, Any] = {"reordered": False, "subject_inferred": False, "unknown_words": [],
+                              "n_predicates": 0}
+    if not items:
+        return items, report
+    keys = [normalize_gloss_key(g) for g in items]
+    report["unknown_words"] = [g for g, k in zip(items, keys) if k not in role_map]
+    entries = [(g, k, role_map.get(k, "object")) for g, k in zip(items, keys)]
+    original = [e[1] for e in entries]
+
+    # 1. Thời gian lên đầu
+    times = [e for e in entries if e[2] == "time"]
+    rest = [e for e in entries if e[2] != "time"]
+
+    # 2. Chủ ngữ ngay sau thời gian
+    comm_opener = bool(rest) and rest[0][1] in _COMM_OPENERS
+    if not comm_opener:
+        first_pred = next((i for i, e in enumerate(rest) if e[2] in _PREDICATE_ROLES or e[2] in _NOUN_ROLES), None)
+        first_person = next((i for i, e in enumerate(rest) if e[2] == "person"), None)
+        if first_person is not None and first_pred is not None and first_person > first_pred:
+            rest.insert(0, rest.pop(first_person))
+
+    # 3. Đảo cặp kề nhau cho tới khi ổn định
+    changed = True
+    guard = 0
+    while changed and guard < 20:
+        changed, guard = False, guard + 1
+        for i in range(len(rest) - 1):
+            (_, ka, ra), (_, kb, rb) = rest[i], rest[i + 1]
+            nxt = rest[i + 2][2] if i + 2 < len(rest) else ""
+            swap = (
+                # "sách đọc" -> "đọc sách" (động từ chưa có tân ngữ phía sau)
+                (ra in _NOUN_ROLES and rb in {"verb_action", "verb_move"} and nxt not in _NOUN_ROLES
+                 and not (i > 0 and rest[i - 1][2] in {"verb_action", "verb_move", "modal"}))
+                # "đi muốn" -> "muốn đi"
+                or (ra in {"verb_action", "verb_move", "verb_sense"} and rb == "modal" and kb in {"muốn", "cần", "thích"})
+                # "khỏe cảm thấy" -> "cảm thấy khỏe"
+                or (ra in {"feeling", "adj_person"} and kb == "cảm thấy")
+            )
+            if swap:
+                rest[i], rest[i + 1] = rest[i + 1], rest[i]
+                changed = True
+                break
+
+    ordered = times + rest
+    # Số cụm vị ngữ: động từ/tình thái, không tính động từ đứng ngay sau "muốn/cần" (cùng một cụm)
+    n_pred = 0
+    for i, e in enumerate(ordered):
+        if e[2] in {"verb_move", "verb_action", "verb_sense", "modal"}:
+            if not (i > 0 and ordered[i - 1][2] == "modal"):
+                n_pred += 1
+    report["n_predicates"] = n_pred
+
+    # 4. Thêm chủ ngữ khi thiếu ("sinh viên đọc sách": danh từ vai trò đứng đầu đã là chủ ngữ)
+    has_person = any(e[2] == "person" for e in ordered) or (bool(rest) and rest[0][2] == "role")
+    has_pred = any(e[2] in _PREDICATE_ROLES - {"role"} for e in ordered)
+    starts_comm = bool(rest) and rest[0][1] in _COMM_OPENERS
+    if default_subject and has_pred and not has_person and not starts_comm:
+        ordered.insert(len(times), (default_subject, normalize_gloss_key(default_subject), "person"))
+        report["subject_inferred"] = True
+
+    report["reordered"] = [e[1] for e in ordered if not (report["subject_inferred"] and e[0] == default_subject)] != original
+    return [e[0] for e in ordered], report
+
+
+def build_sentence(
+    glosses: Iterable[str],
+    class_list_path: str | Path | None = DEFAULT_CLASS_LIST_PATH,
+    *,
+    lexicon: Mapping[str, str] | None = None,
+    default_subject: str | None = "tôi",
+) -> tuple[str, dict[str, Any]]:
+    """Ghép câu bằng luật (sắp trật tự + thêm chủ ngữ) và trả kèm báo cáo cho bước LLM.
+
+    Báo cáo có ``needs_llm=True`` khi luật phải đoán (đảo trật tự, tự thêm chủ ngữ, có từ
+    ngoài từ điển, hoặc có từ 2 vị ngữ trở lên): khi đó nên nhờ LLM kiểm tra/viết lại.
+    """
+    role_map = dict(lexicon) if lexicon is not None else load_grammar_lexicon(class_list_path)
+    items = deduplicate_glosses(glosses)
+    ordered, report = order_glosses(items, role_map, default_subject=default_subject)
+    sentence = reconstruct_vietnamese_sentence(ordered, deduplicate=False, lexicon=role_map,
+                                               reorder=False)
+    report["glosses"] = items
+    report["ordered"] = ordered
+    report["needs_llm"] = bool(report["reordered"] or report["subject_inferred"] or report["unknown_words"]
+                               or report["n_predicates"] >= 2)
+    return sentence, report
+
+
 def reconstruct_vietnamese_sentence(
     glosses: Iterable[str],
     class_list_path: str | Path | None = DEFAULT_CLASS_LIST_PATH,
     *,
     deduplicate: bool = True,
     lexicon: Mapping[str, str] | None = None,
+    reorder: bool = True,
+    default_subject: str | None = None,
 ) -> str:
     """Tái tạo câu tiếng Việt tự nhiên từ danh sách các nhãn từ vựng VSL.
 
@@ -279,6 +401,8 @@ def reconstruct_vietnamese_sentence(
         return ""
 
     role_map = dict(lexicon) if lexicon is not None else load_grammar_lexicon(class_list_path)
+    if reorder:
+        items, _ = order_glosses(items, role_map, default_subject=default_subject)
     keys = [normalize_gloss_key(g) for g in items]
     words = [clean_surface_word(g) for g in items]
     roles = [role_map.get(k, "object") for k in keys]
@@ -628,5 +752,7 @@ __all__ = [
     "deduplicate_glosses",
     "load_grammar_lexicon",
     "normalize_gloss_key",
+    "build_sentence",
+    "order_glosses",
     "reconstruct_vietnamese_sentence",
 ]

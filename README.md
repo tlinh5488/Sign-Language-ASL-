@@ -267,6 +267,8 @@ python -m src.train.train --config configs/train_config.yaml --epochs 5 --output
 
 Hướng dẫn đầy đủ (lệnh chạy, quay video tự kiểm tra, danh sách câu gợi ý, chuẩn bị môi trường): [docs/huong_dan_webcam_phan_4.md](docs/huong_dan_webcam_phan_4.md).
 
+- Ghép câu: luật sắp trật tự thời gian → chủ ngữ → động từ → tân ngữ và tự thêm chủ ngữ "tôi" khi thiếu; khi luật phải đoán, LLM (Claude nếu có mạng và khóa API, hoặc LLM nhỏ offline qua Ollama) viết lại ở luồng nền và chỉ được thêm hư từ (`src/inference/sentence_llm.py`). Chi tiết ở mục "Ghép câu và tốc độ" của hướng dẫn.
+
 - `src/inference/classifier.py` (`SignClassifier`): API dùng chung để phân loại **một ký hiệu trọn vẹn** từ chuỗi đặc trưng, landmark thô hoặc file video, chạy được cả PyTorch (`best_model.pt`) lẫn ONNX. Tiền xử lý dùng đúng `process_sample` như lúc tạo đặc trưng huấn luyện (đã kiểm tra: video gốc qua API cho ra đặc trưng trùng khớp `val.npz`).
   ```python
   from src.inference.classifier import SignClassifier

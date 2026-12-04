@@ -32,4 +32,17 @@ holistic:
   model_complexity: 1
   min_detection_confidence: 0.4
   min_tracking_confidence: 0.4
-  max_side: 640          # thu nhỏ khung hình về cạnh dài 640 px
+  max_side: 480          # thu nhỏ khung về cạnh dài 480 px: nhanh gấp đôi 640 (37 so với 73 ms/frame, ~27 FPS)
+                         # mà độ chính xác không đổi (36/40 video test mô phỏng webcam). Máy mạnh có thể để 640.
+
+# Ghép câu: luật (luôn chạy, tức thì) -> Claude -> LLM nhỏ offline. LLM chạy nền, không làm chậm camera.
+# Câu LLM bị loại nếu thiếu từ đã nhận diện hoặc thêm từ ngoài hư từ (chỉ được sắp lại / thêm chữ nối).
+llm:
+  mode: "auto"                 # auto: chỉ gọi LLM khi luật phải đoán | always | off
+  backends: ["claude", "ollama"]   # thử lần lượt; không dùng được thì bỏ qua
+  default_subject: "tôi"       # chủ ngữ tự thêm khi người ký không ký chủ ngữ
+  claude_model: "claude-opus-5-5"  # cần mạng + biến môi trường ANTHROPIC_API_KEY
+  claude_effort: "low"
+  ollama_model: "qwen2.5:3b"   # cần cài Ollama + `ollama pull qwen2.5:3b`
+  ollama_url: "http://localhost:11434"
+  timeout_sec: 8
