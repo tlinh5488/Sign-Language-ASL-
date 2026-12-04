@@ -5,7 +5,11 @@ Chỉ chạy trực tiếp từ webcam (sau khi đã huấn luyện & export ONN
     python scripts/run_webcam_demo.py --camera 1 --conf 0.8 # tham số dòng lệnh ghi đè config
 
 Phím tắt trên cửa sổ:
-    - c: Xóa câu đang ghép
+    - Backspace / z: Xóa từ vừa chốt cuối cùng
+    - c: Xóa toàn bộ câu đang ghép
+    - Enter: Chốt ngay ký hiệu đang làm (khi chưa hạ tay)
+    - f: Chuyển đổi chế độ khung hình (aspect <-> crop)
+    - m: Bật/tắt lật gương hiển thị
     - s: Đọc câu thành tiếng (nếu có pyttsx3)
     - space: Tạm dừng / tiếp tục
     - q / ESC: Thoát
@@ -77,6 +81,57 @@ def draw_utf8_text(
         return frame_bgr
 
 
+def draw_professional_landmarks(frame_bgr, results, mp_holistic) -> None:
+    """Vẽ khung xương thân trên và 2 bàn tay sắc nét (anti-aliased, không vẽ lên mặt)."""
+    import cv2
+
+    h, w = frame_bgr.shape[:2]
+    scale = max(0.75, w / 640.0)
+    line_w = max(1, int(round(2.0 * scale)))
+    joint_r = max(2, int(round(3.0 * scale)))
+    tip_r = max(3, int(round(4.0 * scale)))
+
+    # 1. Thân trên (bỏ qua 0..10 trên khuôn mặt và 25..32 ở chân để mặt sạch sẽ)
+    if results.pose_landmarks:
+        pose_conns = (
+            (11, 12), (11, 13), (13, 15), (12, 14), (14, 16),
+            (11, 23), (12, 24), (23, 24),
+        )
+        pose_pts = (11, 12, 13, 14, 15, 16, 23, 24)
+        lms = results.pose_landmarks.landmark
+        overlay = frame_bgr.copy()
+        pts = {}
+        for idx in pose_pts:
+            if idx < len(lms) and getattr(lms[idx], "visibility", 1.0) >= 0.35:
+                pts[idx] = (int(round(lms[idx].x * w)), int(round(lms[idx].y * h)))
+        for a, b in pose_conns:
+            if a in pts and b in pts:
+                cv2.line(overlay, pts[a], pts[b], (210, 195, 120), line_w, cv2.LINE_AA)
+        cv2.addWeighted(overlay, 0.55, frame_bgr, 0.45, 0, frame_bgr)
+        for p in pts.values():
+            cv2.circle(frame_bgr, p, joint_r + 1, (210, 195, 120), -1, cv2.LINE_AA)
+            cv2.circle(frame_bgr, p, max(1, joint_r - 1), (255, 255, 255), -1, cv2.LINE_AA)
+
+    # 2. Hai bàn tay: tay trái (Cyan), tay phải (Amber) với điểm khớp 2 lớp sắc nét
+    tips = {0, 4, 8, 12, 16, 20}
+    hands = (
+        (results.left_hand_landmarks, (255, 215, 0), (255, 240, 140)),   # Cyan / Teal
+        (results.right_hand_landmarks, (0, 155, 255), (120, 210, 255)),  # Amber / Orange
+    )
+    for hand_lms, line_color, ring_color in hands:
+        if not hand_lms:
+            continue
+        lms = hand_lms.landmark
+        pts = [(int(round(lm.x * w)), int(round(lm.y * h))) for lm in lms]
+        for a, b in mp_holistic.HAND_CONNECTIONS:
+            if a < len(pts) and b < len(pts):
+                cv2.line(frame_bgr, pts[a], pts[b], line_color, line_w, cv2.LINE_AA)
+        for idx, p in enumerate(pts):
+            r = tip_r if idx in tips else joint_r
+            cv2.circle(frame_bgr, p, r + 1, ring_color, -1, cv2.LINE_AA)
+            cv2.circle(frame_bgr, p, max(1, r - 1), (255, 255, 255), -1, cv2.LINE_AA)
+
+
 DEFAULT_CONFIG = REPO_ROOT / "configs" / "demo_config.yaml"
 HOLISTIC_DEFAULTS = {"model_complexity": 1, "min_detection_confidence": 0.4,
                      "min_tracking_confidence": 0.4, "max_side": 640}
@@ -101,13 +156,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--meta", default="data/features/feature_meta.json")
     p.add_argument("--camera", type=int, default=0, help="Chỉ số webcam (mặc định 0)")
     p.add_argument("--conf", type=float, default=0.65, help="Ngưỡng tin cậy để chốt một từ vào câu")
+    p.add_argument("--min-margin", type=float, default=0.10, help="Chênh lệch tối thiểu giữa Top-1 và Top-2 để chốt từ")
     p.add_argument("--window", type=int, default=48, help="Số frame trong cửa sổ trượt")
-    p.add_argument("--min-active", type=int, default=10, help="Số frame có tay tối thiểu để bắt đầu dự đoán")
-    p.add_argument("--cooldown", type=int, default=18, help="(sliding) Số frame chờ sau mỗi từ được chốt")
+    p.add_argument("--min-active", type=int, default=8, help="Số frame có tay tối thiểu để bắt đầu dự đoán")
+    p.add_argument("--cooldown", type=int, default=10, help="(sliding) Số frame chờ sau mỗi từ được chốt")
     p.add_argument("--mode", choices=["segment", "sliding"], default="segment",
                    help="segment: chốt từ khi tay hạ xuống (khuyên dùng); sliding: chốt ngay khi đang ký")
-    p.add_argument("--end-gap", type=int, default=8,
-                   help="(segment) Số frame liên tiếp không thấy tay để coi là hết một ký hiệu (= max_gap lúc huấn luyện)")
+    p.add_argument("--end-gap", type=int, default=4,
+                   help="(segment) Số frame liên tiếp không thấy tay để coi là hết một ký hiệu")
     p.add_argument("--mirror-display", action="store_true", help="Lật ảnh HIỂN THỊ như gương (không ảnh hưởng mô hình)")
     p.add_argument("--preview-stride", type=int, default=1, help="(segment) Chạy dự đoán tạm mỗi N frame (máy yếu: 2–3)")
     p.add_argument("--clear-after-idle-sec", type=float, default=0.0,
@@ -149,6 +205,7 @@ def run(args: argparse.Namespace) -> dict:
         end_gap=args.end_gap,
         preview_stride=args.preview_stride,
         correct_aspect_ratio=args.frame_fix == "aspect",
+        min_margin=args.min_margin,
     )
     hcfg = {**HOLISTIC_DEFAULTS, **(getattr(args, "holistic", None) or {})}
     max_side = int(hcfg["max_side"])
@@ -157,7 +214,6 @@ def run(args: argparse.Namespace) -> dict:
         raise RuntimeError(f"Không mở được webcam số {args.camera}. Thử --camera 1 hoặc kiểm tra quyền camera.")
 
     mp_holistic = mp.solutions.holistic
-    mp_draw = mp.solutions.drawing_utils
     committed_words: list[str] = []
     n_frames = 0
     paused = False
@@ -165,15 +221,19 @@ def run(args: argparse.Namespace) -> dict:
     fps = 0.0
 
     idle_since: float | None = None
-    crop = {"scale": args.crop_scale, "out_size": args.crop_size} if args.frame_fix == "crop" else None
+    last_commit_banner: tuple[str, float, float] | None = None  # (word, conf, expire_ts)
+    frame_fix = args.frame_fix
+    mirror_display = bool(args.mirror_display)
+    crop = {"scale": args.crop_scale, "out_size": args.crop_size} if frame_fix == "crop" else None
     # Tham số Holistic nên giữ giống lúc trích landmark huấn luyện (configs/preprocess_config.yaml)
-    with HolisticRunner(
+    runner = HolisticRunner(
         crop=crop,
         model_complexity=int(hcfg["model_complexity"]),
         min_detection_confidence=float(hcfg["min_detection_confidence"]),
         min_tracking_confidence=float(hcfg["min_tracking_confidence"]),
         max_side=max_side,
-    ) as runner:
+    )
+    try:
         while True:
             if paused:
                 key = cv2.waitKey(30) & 0xFF
@@ -193,6 +253,7 @@ def run(args: argparse.Namespace) -> dict:
             res = predictor.step(frame_dict)
             if res.committed_word:
                 committed_words.append(res.committed_word)
+                last_commit_banner = (res.committed_word, res.confidence, time.perf_counter() + 0.9)
             if args.clear_after_idle_sec > 0:
                 if frame_dict.get("left_hand_mask") or frame_dict.get("right_hand_mask"):
                     idle_since = None
@@ -210,34 +271,45 @@ def run(args: argparse.Namespace) -> dict:
                 k0 = 480.0 / max(vis.shape[:2])
                 vis = cv2.resize(vis, (int(vis.shape[1] * k0), int(vis.shape[0] * k0)))
             if results is not None:  # None = chế độ crop chưa tìm thấy người
-                for lm, conn in ((results.pose_landmarks, mp_holistic.POSE_CONNECTIONS),
-                                 (results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS),
-                                 (results.right_hand_landmarks, mp_holistic.HAND_CONNECTIONS)):
-                    if lm:
-                        mp_draw.draw_landmarks(vis, lm, conn)
-            if args.mirror_display:
+                draw_professional_landmarks(vis, results, mp_holistic)
+            if mirror_display:
                 vis = cv2.flip(vis, 1)
 
-            if res.active and res.probs is not None:
+            if last_commit_banner is not None and now < last_commit_banner[2]:
+                status = f"✓ Đã chốt: {last_commit_banner[0]} ({last_commit_banner[1]:.0%})"
+                status_color = (80, 255, 80)
+            elif res.active and res.probs is not None:
                 top = res.probs.argsort()[::-1][:3]
                 status = "  |  ".join(
                     f"{predictor.class_names[i]} {res.probs[i]:.0%}" for i in top if i < len(predictor.class_names)
                 )
+                status_color = (0, 220, 0)
             else:
-                status = "Đang tìm người..." if results is None else "Đang chờ tay..."
+                status = "Đang tìm người..." if results is None else "Đang chờ tay (ký xong hạ tay)..."
+                status_color = (0, 180, 255)
             k = vis.shape[1] / 640.0  # co giãn chữ theo độ rộng khung webcam
 
             def fs(base: int) -> int:
                 return max(9, int(round(base * k)))
 
-            band_h = int(round(108 * k))
-            vis[:band_h] = (vis[:band_h] * 0.45).astype(vis.dtype)  # nền tối sau chữ
+            band_h = int(round(112 * k))
+            vis[:band_h] = (vis[:band_h] * 0.48).astype(vis.dtype)  # nền tối sau chữ
             vis = draw_utf8_text(vis, status, (int(12 * k), int(10 * k)),
-                                 color_bgr=(0, 220, 0) if res.active else (0, 180, 255), font_size=fs(24))
-            vis = draw_utf8_text(vis, f"Từ: {' · '.join(res.sentence[-8:])}", (int(12 * k), int(44 * k)), font_size=fs(20))
+                                 color_bgr=status_color, font_size=fs(23))
+            words_disp = " · ".join(res.sentence[-8:])
+            if len(res.sentence) > 8:
+                words_disp = "... · " + words_disp
+            vis = draw_utf8_text(vis, f"Từ: {words_disp}", (int(12 * k), int(44 * k)), font_size=fs(20))
             vis = draw_utf8_text(vis, f"Câu: {predictor.sentence_text()}", (int(12 * k), int(74 * k)),
                                  color_bgr=(255, 255, 0), font_size=fs(22))
-            vis = draw_utf8_text(vis, f"FPS {fps:.1f}", (vis.shape[1] - int(110 * k), vis.shape[0] - int(32 * k)), font_size=fs(18))
+
+            footer_h = int(round(30 * k))
+            vis[-footer_h:] = (vis[-footer_h:] * 0.45).astype(vis.dtype)
+            hint = f"[{frame_fix}] z:Xóa từ | c:Xóa câu | Enter:Chốt | f:Đổi khung | m:Gương | s:Đọc | q:Thoát"
+            vis = draw_utf8_text(vis, hint, (int(10 * k), vis.shape[0] - int(25 * k)),
+                                 color_bgr=(210, 210, 210), font_size=fs(13))
+            vis = draw_utf8_text(vis, f"FPS {fps:.1f}", (vis.shape[1] - int(95 * k), vis.shape[0] - int(26 * k)),
+                                 font_size=fs(16))
 
             cv2.imshow("VSL Real-time Recognition", vis)
             key = cv2.waitKey(1) & 0xFF
@@ -245,10 +317,36 @@ def run(args: argparse.Namespace) -> dict:
                 break
             elif key == ord("c"):
                 predictor.clear_sentence()
+                last_commit_banner = None
+            elif key in (8, ord("z")):  # Backspace / z
+                predictor.pop_last_word()
+                last_commit_banner = None
+            elif key == 13:  # Enter
+                forced = predictor.force_commit_segment()
+                if forced and forced.committed_word:
+                    committed_words.append(forced.committed_word)
+                    last_commit_banner = (forced.committed_word, forced.confidence, time.perf_counter() + 0.9)
+            elif key == ord("m"):
+                mirror_display = not mirror_display
+            elif key == ord("f"):
+                frame_fix = "crop" if frame_fix != "crop" else "aspect"
+                crop = {"scale": args.crop_scale, "out_size": args.crop_size} if frame_fix == "crop" else None
+                predictor.set_aspect_correction(frame_fix == "aspect")
+                predictor.reset_buffer()
+                runner.close()
+                runner = HolisticRunner(
+                    crop=crop,
+                    model_complexity=int(hcfg["model_complexity"]),
+                    min_detection_confidence=float(hcfg["min_detection_confidence"]),
+                    min_tracking_confidence=float(hcfg["min_tracking_confidence"]),
+                    max_side=max_side,
+                )
             elif key == ord("s"):
                 predictor.speak_sentence_async()
             elif key == ord(" "):
                 paused = True
+    finally:
+        runner.close()
 
     cap.release()
     cv2.destroyAllWindows()

@@ -65,6 +65,8 @@ class VSLRealtimePredictor:
         max_segment: int = 120,
         preview_stride: int = 1,
         correct_aspect_ratio: bool = False,
+        min_margin: float = 0.0,
+        multi_crop_voting: bool = True,
     ) -> None:
         if mode not in ("segment", "sliding"):
             raise ValueError("mode phải là 'segment' hoặc 'sliding'")
@@ -95,6 +97,14 @@ class VSLRealtimePredictor:
         self.end_gap = int(end_gap)
         self.max_segment = int(max_segment)
         self.preview_stride = max(1, int(preview_stride))
+        self.min_margin = float(min_margin)
+        self.multi_crop_voting = bool(multi_crop_voting)
+        self.correct_aspect_ratio = bool(correct_aspect_ratio)
+        self._base_cfg = dict(meta.get("config_snapshot") or meta.get("config") or {})
+        if smooth_window >= 3:
+            _sc = dict(self._base_cfg.get("sequence", {}) or {})
+            _sc["smooth_window"] = int(smooth_window)
+            self._base_cfg["sequence"] = _sc
         self._last_preview: PredictionResult | None = None
         self._seg_feats: list[np.ndarray] = []
         self._seg_hands: list[bool] = []
@@ -204,6 +214,24 @@ class VSLRealtimePredictor:
         self.sentence.clear()
         self._last_committed = None
 
+    def pop_last_word(self) -> str | None:
+        """Xóa từ vừa chốt cuối cùng khỏi câu (tiện khi nhận nhầm trên webcam)."""
+        if not self.sentence:
+            return None
+        removed = self.sentence.pop()
+        self._last_committed = self.sentence[-1] if self.sentence else None
+        return removed
+
+    def set_aspect_correction(self, enabled: bool) -> None:
+        """Bật/tắt hiệu chỉnh tỉ lệ khung hình khi chuyển chế độ ``aspect`` / ``crop``."""
+        self.correct_aspect_ratio = bool(enabled)
+        if enabled:
+            from src.inference.classifier import with_aspect_correction
+
+            self.cfg = with_aspect_correction(self._base_cfg)
+        else:
+            self.cfg = dict(self._base_cfg)
+
     def step(self, frame_dict: Mapping[str, Any]) -> PredictionResult:
         """Nhận một frame raw dict (từ ``results_to_arrays``) và trả dự đoán hiện tại."""
         vec = normalize_frame(frame_dict, self.cfg, state=self._norm_state)
@@ -270,6 +298,54 @@ class VSLRealtimePredictor:
         )
         return _softmax(self._predict_logits(X_in, mask_in))
 
+    def _classify_segment(self, feats: list[np.ndarray], hands: list[bool]) -> np.ndarray:
+        """Phân loại đoạn ký hiệu, kết hợp bỏ phiếu đoạn lõi để giảm nhiễu đưa/hạ tay."""
+        probs_full = self._classify(feats, hands)
+        if not self.multi_crop_voting or len(feats) < 14:
+            return probs_full
+        trim = 2 if len(feats) >= 18 else 1
+        core_hands = hands[trim:-trim]
+        if sum(core_hands) < max(4, self.min_active_frames // 2):
+            return probs_full
+        probs_core = self._classify(feats[trim:-trim], core_hands)
+        return 0.6 * probs_full + 0.4 * probs_core
+
+    def _passes_threshold(self, probs: np.ndarray, pid: int) -> bool:
+        conf = float(probs[pid])
+        if conf < self.conf_threshold:
+            return False
+        if self.min_margin > 0.0 and len(probs) >= 2:
+            top2 = float(np.partition(probs, -2)[-2])
+            if (conf - top2) < self.min_margin:
+                return False
+        return True
+
+    def force_commit_segment(self) -> PredictionResult | None:
+        """Ép chốt đoạn ký hiện tại ngay lập tức (khi tay chưa hạ khỏi khung hình)."""
+        if self.mode != "segment" or not self._seg_feats:
+            return None
+        return self._finalize_segment()
+
+    def _finalize_segment(self) -> PredictionResult:
+        end = len(self._seg_hands)
+        while end > 0 and not self._seg_hands[end - 1]:
+            end -= 1
+        feats, hands = self._seg_feats[:end], self._seg_hands[:end]
+        n_hand = int(sum(hands))
+        self._seg_feats, self._seg_hands, self._seg_gap = [], [], 0
+        self._last_preview = None
+        if n_hand < self.min_active_frames or not feats:
+            return self._idle_result()
+        probs = self._classify_segment(feats, hands)
+        pid = int(np.argmax(probs))
+        conf = float(probs[pid])
+        label = self.class_names[pid]
+        committed = None
+        if self._passes_threshold(probs, pid):
+            self.sentence.append(label)
+            committed = label
+        return PredictionResult(True, label, pid, conf, committed, list(self.sentence), probs)
+
     def _idle_result(self) -> PredictionResult:
         return PredictionResult(False, None, None, 0.0, None, list(self.sentence))
 
@@ -302,23 +378,7 @@ class VSLRealtimePredictor:
             return self._last_preview
 
         # Kết thúc đoạn: bỏ các frame không tay ở cuối rồi phân loại cả đoạn
-        end = len(self._seg_hands)
-        while end > 0 and not self._seg_hands[end - 1]:
-            end -= 1
-        feats, hands = self._seg_feats[:end], self._seg_hands[:end]
-        self._seg_feats, self._seg_hands, self._seg_gap = [], [], 0
-        self._last_preview = None
-        if n_hand < self.min_active_frames:
-            return self._idle_result()
-        probs = self._classify(feats, hands)
-        pid = int(np.argmax(probs))
-        conf = float(probs[pid])
-        label = self.class_names[pid]
-        committed = None
-        if conf >= self.conf_threshold:
-            self.sentence.append(label)
-            committed = label
-        return PredictionResult(True, label, pid, conf, committed, list(self.sentence), probs)
+        return self._finalize_segment()
 
     def sentence_text(self) -> str:
         """Câu tiếng Việt tự nhiên ghép từ các từ đã chốt (dùng ``sentence_builder``)."""
