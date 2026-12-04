@@ -448,7 +448,12 @@ def reconstruct_vietnamese_sentence(
             elif prev_role == "role" or in_object_np:
                 # Bổ nghĩa trực tiếp cho danh từ vai trò / đồ vật tân ngữ ("sinh viên chăm chỉ", "laptop mới")
                 pass
-            elif prev_role in {"person", "object", "place"} and next_role != "modal":
+            elif (
+                prev_role in {"person", "object", "place"}
+                and next_role != "modal"
+                and key not in {"cười", "nhầm lẫn"}
+                and not key.startswith("không ")
+            ):
                 tokens.append("rất")
                 has_predicate = True
             else:
