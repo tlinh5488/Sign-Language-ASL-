@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VSL Vision — Nhận diện Ngôn ngữ Ký hiệu Tiếng Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --card: #ffffff;
+      --card-soft: #f5f3ee;
+      --border: #e7e2d8;
+      --text: #1c242b;
+      --muted: #64707d;
+      --primary: #1a5373;
+      --primary-hover: #13415b;
+      --primary-soft: #e6f2f8;
+      --primary-border: #c5dfed;
+      --green-bg: #e7f5ec;
+      --green-text: #157347;
+      --amber: #f59e0b;
+      --cyan: #0ea5e9;
+      --shadow: 0 2px 10px rgba(20, 30, 40, 0.04);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Be Vietnam Pro", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navbar */
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 20px;
+    }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .badge-lang {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--card-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid #cde9d6;
+    }
+
+    /* Main Grid */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 22px 28px;
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Filter / Toggle Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .toggle-chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .toggle-chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    /* Video Stage */
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #14191f;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .video-stage video,
+    .video-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-stage video.mirrored,
+    .video-stage canvas.mirrored {
+      transform: scaleX(-1);
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    }
+    .video-hud {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: flex;
+      gap: 12px;
+      z-index: 4;
+    }
+    .practice-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(26, 83, 115, 0.88);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      z-index: 4;
+      display: none;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--card-soft); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+    .btn-soft:hover { background: #d6ebf6; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+
+    .sim-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .sim-chip {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .sim-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Right Column */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .conf-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+    .sign-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .sign-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .commit-badge {
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sign-word {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #103b54;
+      margin: 4px 0 12px;
+      min-height: 44px;
+    }
+    .progress-track {
+      height: 7px;
+      background: rgba(26, 83, 115, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+    .top3-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .top3-tag {
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .sentence-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .sentence-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .gloss-line {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      min-height: 18px;
+    }
+    .sentence-text {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text);
+      min-height: 26px;
+      margin-bottom: 12px;
+    }
+    .sentence-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .sentence-actions-left {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* History Card */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+    }
+    .history-word {
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .history-meta {
+      font-size: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .history-conf { color: var(--green-text); font-weight: 600; }
+    .history-time { color: var(--muted); }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Practice Tab */
+    .hidden { display: none !important; }
+    .practice-toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: var(--card);
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .vocab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .vocab-word { font-size: 16px; font-weight: 600; color: var(--primary); }
+    .vocab-hand {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card-soft);
+      color: var(--muted);
+    }
+    .vocab-desc { font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-hands-asl-interpreting"></i></div>
+      <div>
+        <div class="brand-title-row">
+          <span class="brand-title">VSL Vision</span>
+          <span class="badge-lang">VSL · Tiếng Việt</span>
+        </div>
+        <div class="brand-sub">Hệ thống nhận diện và luyện tập ngôn ngữ ký hiệu qua thị giác máy tính</div>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tabLiveBtn" onclick="switchTab('live')"><i class="fa-solid fa-tower-broadcast"></i> Nhận diện trực tiếp</button>
+      <button class="nav-tab" id="tabPracticeBtn" onclick="switchTab('practice')"><i class="fa-solid fa-graduation-cap"></i> Luyện tập ký hiệu</button>
+    </div>
+
+    <div class="status-pill" id="headerStatusPill">
+      <i class="fa-regular fa-circle-check"></i> <span id="headerTelemetry">21 Tay + 8 Cơ thể · 0 FPS</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LIVE RECOGNITION -->
+    <section id="tabLive" class="grid-main">
+      <!-- Left Column: Camera & Landmarks -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fa-solid fa-video" style="color: var(--primary);"></i> Khung hình nhận diện</div>
+        </div>
+
+        <div class="chip-row">
+          <button class="toggle-chip active" id="togHands" onclick="toggleOpt('hands')"><i class="fa-solid fa-hand"></i> Khớp tay (21)</button>
+          <button class="toggle-chip active" id="togPose" onclick="toggleOpt('pose')"><i class="fa-solid fa-person"></i> Khớp cơ thể (8)</button>
+          <button class="toggle-chip active" id="togBox" onclick="toggleOpt('box')"><i class="fa-solid fa-expand"></i> Khung tay</button>
+          <button class="toggle-chip" id="togMirror" onclick="toggleOpt('mirror')"><i class="fa-solid fa-camera-rotate"></i> Gương lật cam</button>
+          <button class="toggle-chip" id="togCrop" onclick="toggleFrameFix()"><i class="fa-solid fa-crop-simple"></i> Chế độ: aspect</button>
+        </div>
+
+        <div class="video-stage">
+          <video id="webcamVideo" autoplay playsinline muted></video>
+          <canvas id="overlayCanvas"></canvas>
+
+          <div class="video-placeholder" id="camPlaceholder">
+            <div style="font-size: 34px; opacity: 0.9;"><i class="fa-solid fa-video-slash"></i></div>
+            <div style="font-size: 15px; font-weight: 600;">Camera chưa bật</div>
+            <div style="font-size: 13px; max-width: 340px; opacity: 0.85;">
+              Nhấn <b>"Bật camera thật"</b> để mở webcam và nhận diện trực tiếp bằng mô hình BiGRU ONNX (80 lớp), hoặc dùng các nút <b>Mô phỏng nhanh</b> bên dưới.
+            </div>
+          </div>
+
+          <div class="practice-banner" id="practiceBanner"></div>
+
+          <div class="video-hud">
+            <span id="hudFps">FPS: 0</span>
+            <span id="hudLatency">Độ trễ: -- ms</span>
+            <span id="hudPoints">0 tay + 0 cơ thể</span>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button class="btn btn-primary" id="btnStartCam" onclick="toggleCamera()"><i class="fa-solid fa-video"></i> Bật camera thật</button>
+          <button class="btn btn-soft" id="btnPause" onclick="togglePause()" disabled><i class="fa-solid fa-pause"></i> Tạm dừng</button>
+          <button class="btn" onclick="sendAction('force_commit')"><i class="fa-solid fa-bolt"></i> Chốt từ ngay</button>
+        </div>
+
+        <div class="sim-row">
+          <span>Mô phỏng nhanh:</span>
+          <button class="sim-chip" onclick="simulateWord('buổi sáng')">buổi sáng</button>
+          <button class="sim-chip" onclick="simulateWord('em')">em</button>
+          <button class="sim-chip" onclick="simulateWord('làm việc')">làm việc</button>
+          <button class="sim-chip" onclick="simulateWord('chăm chỉ')">chăm chỉ</button>
+          <button class="sim-chip" onclick="simulateWord('công ty')">công ty</button>
+          <button class="sim-chip" onclick="simulateWord('cảm ơn')">cảm ơn</button>
+          <button class="sim-chip" onclick="simulateWord('giúp đỡ')">giúp đỡ</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Results, Sentence, History & KPIs -->
+      <div class="right-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Kết quả nhận diện</div>
+            <span class="conf-pill" id="confPill">Độ tin cậy 0.0%</span>
+          </div>
+
+          <div class="sign-box">
+            <div class="sign-box-top">
+              <span>Ký hiệu vừa nhận diện</span>
+              <button class="commit-badge" onclick="sendAction('force_commit')"><i class="fa-regular fa-circle-check"></i> Chốt từ</button>
+            </div>
+            <div class="sign-word" id="currentWord">Đang chờ tay...</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="confBar"></div>
+            </div>
+            <div class="top3-row" id="top3Row"></div>
+          </div>
+
+          <div class="sentence-box">
+            <div class="sentence-head">
+              <span>Câu đang ghép</span>
+              <span id="sentenceSourceBadge">Tiếng Việt · luật</span>
+            </div>
+            <div class="gloss-line" id="glossLine">Từ đơn: (chưa có)</div>
+            <div class="sentence-text" id="sentenceText">Hãy ký hoặc chọn mô phỏng nhanh để ghép câu...</div>
+            <div class="sentence-actions">
+              <div class="sentence-actions-left">
+                <button class="btn btn-sm" onclick="sendAction('pop')"><i class="fa-solid fa-delete-left"></i> Xóa từ</button>
+                <button class="btn btn-sm" onclick="sendAction('clear')"><i class="fa-regular fa-trash-can"></i> Xóa câu</button>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="speakCurrent()"><i class="fa-solid fa-volume-high"></i> Đọc thành tiếng</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Lịch sử ký hiệu gần đây</div>
+            <span style="font-size: 12.5px; color: var(--muted);" id="historyCount">0 mục</span>
+          </div>
+          <div class="history-list" id="historyList">
+            <div style="color: var(--muted); font-size: 13px; text-align: center; padding: 14px;">
+              Chưa có từ nào được chốt.
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Độ chính xác</div>
+            <div class="kpi-value" id="kpiAcc">89.6%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Phản hồi AI</div>
+            <div class="kpi-value" id="kpiLatency">-- ms</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Từ vựng VSL</div>
+            <div class="kpi-value" id="kpiVocab">80 từ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRACTICE VOCABULARY -->
+    <section id="tabPractice" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fa-solid fa-graduation-cap" style="color: var(--primary);"></i> Kho 80 từ vựng VSL & Hướng dẫn động tác</div>
+          <span style="font-size: 12.5px; color: var(--muted);" id="vocabCount">80 từ</span>
+        </div>
+        <div class="practice-toolbar">
+          <input type="text" class="search-input" id="vocabSearch" placeholder="Tìm kiếm từ vựng (vd: buổi sáng, cảm ơn, công ty...)" oninput="renderVocab()" />
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const HAND_CONNECTIONS = [
+      [0,1],[1,2],[2,3],[3,4],
+      [0,5],[5,6],[6,7],[7,8],
+      [5,9],[9,10],[10,11],[11,12],
+      [9,13],[13,14],[14,15],[15,16],
+      [13,17],[17,18],[18,19],[19,20],[0,17]
+    ];
+    const POSE_CONNECTIONS = [
+      [11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24]
+    ];
+    const TIPS = new Set([0, 4, 8, 12, 16, 20]);
+
+    const opts = { hands: true, pose: true, box: true, mirror: false };
+    let frameFix = "aspect";
+    let stream = null;
+    let ws = null;
+    let running = false;
+    let paused = false;
+    let sending = false;
+    let lastFrameTs = performance.now();
+    let fpsSmooth = 0;
+    let allClasses = [];
+    let commitBannerWord = null;
+    let commitBannerUntil = 0;
+
+    const video = document.getElementById("webcamVideo");
+    const canvas = document.getElementById("overlayCanvas");
+    const ctx = canvas.getContext("2d");
+    const capCanvas = document.createElement("canvas");
+    const capCtx = capCanvas.getContext("2d");
+
+    function switchTab(tab) {
+      document.getElementById("tabLive").classList.toggle("hidden", tab !== "live");
+      document.getElementById("tabPractice").classList.toggle("hidden", tab !== "practice");
+      document.getElementById("tabLiveBtn").classList.toggle("active", tab === "live");
+      document.getElementById("tabPracticeBtn").classList.toggle("active", tab === "practice");
+    }
+
+    function toggleOpt(key) {
+      opts[key] = !opts[key];
+      const map = { hands: "togHands", pose: "togPose", box: "togBox", mirror: "togMirror" };
+      document.getElementById(map[key]).classList.toggle("active", opts[key]);
+      if (key === "mirror") {
+        video.classList.toggle("mirrored", opts.mirror);
+        canvas.classList.toggle("mirrored", opts.mirror);
+      }
+    }
+
+    async function toggleFrameFix() {
+      frameFix = frameFix === "aspect" ? "crop" : "aspect";
+      const btn = document.getElementById("togCrop");
+      btn.innerHTML = `<i class="fa-solid fa-crop-simple"></i> Chế độ: ${frameFix}`;
+      btn.classList.toggle("active", frameFix === "crop");
+      await fetch("/api/action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "frame_fix", mode: frameFix })
+      });
+    }
+
+    async function toggleCamera() {
+      if (running) {
+        stopCamera();
+      } else {
+        await startCamera();
+      }
+    }
+
+    async function startCamera() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" },
+          audio: false
+        });
+        video.srcObject = stream;
+        await video.play();
+        document.getElementById("camPlaceholder").style.display = "none";
+        document.getElementById("btnStartCam").innerHTML = '<i class="fa-solid fa-video-slash"></i> Tắt camera';
+        document.getElementById("btnPause").disabled = false;
+        running = true;
+        paused = false;
+
+        const proto = location.protocol === "https:" ? "wss:" : "ws:";
+        ws = new WebSocket(`${proto}//${location.host}/ws/recognize`);
+        ws.onopen = () => requestAnimationFrame(sendLoop);
+        ws.onmessage = (ev) => {
+          sending = false;
+          const data = JSON.parse(ev.data);
+          handleRecognitionResult(data);
+        };
+        ws.onclose = () => { sending = false; };
+      } catch (err) {
+        alert("Không mở được camera trình duyệt: " + err.message);
+      }
+    }
+
+    function stopCamera() {
+      running = false;
+      paused = false;
+      if (ws) { ws.close(); ws = null; }
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.getElementById("camPlaceholder").style.display = "flex";
+      document.getElementById("btnStartCam").innerHTML = '<i class="fa-solid fa-video"></i> Bật camera thật';
+      document.getElementById("btnPause").disabled = true;
+      document.getElementById("btnPause").innerHTML = '<i class="fa-solid fa-pause"></i> Tạm dừng';
+    }
+
+    function togglePause() {
+      paused = !paused;
+      document.getElementById("btnPause").innerHTML = paused
+        ? '<i class="fa-solid fa-play"></i> Tiếp tục'
+        : '<i class="fa-solid fa-pause"></i> Tạm dừng';
+      if (!paused && running) requestAnimationFrame(sendLoop);
+    }
+
+    function sendLoop() {
+      if (!running || paused) return;
+      if (ws && ws.readyState === WebSocket.OPEN && !sending && video.videoWidth > 0) {
+        const w = 480, h = Math.round((video.videoHeight / video.videoWidth) * 480);
+        capCanvas.width = w;
+        capCanvas.height = h;
+        capCtx.drawImage(video, 0, 0, w, h);
+        sending = true;
+        ws.send(capCanvas.toDataURL("image/jpeg", 0.72));
+      }
+      setTimeout(() => { if (running && !paused) requestAnimationFrame(sendLoop); }, 35);
+    }
+
+    function handleRecognitionResult(d) {
+      const now = performance.now();
+      const instFps = 1000 / Math.max(16, now - lastFrameTs);
+      fpsSmooth = fpsSmooth ? (0.85 * fpsSmooth + 0.15 * instFps) : instFps;
+      lastFrameTs = now;
+
+      drawLandmarks(d.landmarks, d.label, d.confidence);
+
+      document.getElementById("hudFps").textContent = `FPS: ${Math.round(fpsSmooth)}`;
+      document.getElementById("hudLatency").textContent = `Độ trễ: ${d.latency_ms ?? "--"} ms`;
+      document.getElementById("hudPoints").textContent = `${d.hand_points || 0} tay + ${d.pose_points || 0} cơ thể`;
+      document.getElementById("headerTelemetry").textContent = `${d.hand_points || 0} Tay + ${d.pose_points || 0} Cơ thể · ${Math.round(fpsSmooth)} FPS`;
+      document.getElementById("kpiLatency").textContent = `${d.latency_ms ?? "--"} ms`;
+
+      if (d.committed_word) {
+        commitBannerWord = `${d.committed_word}`;
+        commitBannerUntil = now + 1200;
+      }
+
+      if (now < commitBannerUntil && commitBannerWord) {
+        document.getElementById("currentWord").innerHTML = `<i class="fa-solid fa-check" style="font-size: 22px; margin-right: 6px;"></i>${commitBannerWord}`;
+        document.getElementById("confPill").textContent = `Đã chốt ${d.confidence?.toFixed(1) || "95.0"}%`;
+        document.getElementById("confBar").style.width = `${Math.min(100, d.confidence || 95)}%`;
+      } else if (d.active && d.label) {
+        document.getElementById("currentWord").textContent = d.label;
+        document.getElementById("confPill").textContent = `Độ tin cậy ${d.confidence.toFixed(1)}%`;
+        document.getElementById("confBar").style.width = `${Math.min(100, d.confidence)}%`;
+        document.getElementById("kpiAcc").textContent = `${d.confidence.toFixed(1)}%`;
+      } else {
+        document.getElementById("currentWord").textContent = "Đang chờ tay...";
+        document.getElementById("confBar").style.width = "0%";
+      }
+
+      const top3El = document.getElementById("top3Row");
+      top3El.innerHTML = (d.top3 || [])
+        .map(t => `<span class="top3-tag">${t.label} · ${t.confidence.toFixed(0)}%</span>`)
+        .join("");
+
+      updateSentenceAndHistory(d);
+    }
+
+    function drawLandmarks(lm, label, conf) {
+      if (!video.videoWidth) return;
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!lm) return;
+
+      const W = canvas.width, H = canvas.height;
+
+      // 1. Pose upper body
+      if (opts.pose && lm.pose) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(245, 190, 90, 0.72)";
+        ctx.lineWidth = 2;
+        for (const [a, b] of POSE_CONNECTIONS) {
+          const pa = lm.pose[String(a)], pb = lm.pose[String(b)];
+          if (pa && pb) {
+            ctx.beginPath();
+            ctx.moveTo(pa[0] * W, pa[1] * H);
+            ctx.lineTo(pb[0] * W, pb[1] * H);
+            ctx.stroke();
+          }
+        }
+        for (const p of Object.values(lm.pose)) {
+          ctx.beginPath();
+          ctx.arc(p[0] * W, p[1] * H, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#fde68a";
+          ctx.fill();
+          ctx.strokeStyle = "#d97706";
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 2. Left & Right Hands
+      if (opts.hands) {
+        const hands = [
+          { pts: lm.left_hand, name: "Bàn tay trái", line: "#0ea5e9", fill: "#e0f2fe" },
+          { pts: lm.right_hand, name: "Bàn tay phải", line: "#38bdf8", fill: "#ffffff" },
+        ];
+        for (const h of hands) {
+          if (!h.pts || !h.pts.length) continue;
+          ctx.save();
+          ctx.strokeStyle = h.line;
+          ctx.lineWidth = 2.2;
+          let minX = 1, minY = 1, maxX = 0, maxY = 0;
+          for (const [x, y] of h.pts) {
+            if (x < minX) minX = x; if (y < minY) minY = y;
+            if (x > maxX) maxX = x; if (y > maxY) maxY = y;
+          }
+          for (const [a, b] of HAND_CONNECTIONS) {
+            const pa = h.pts[a], pb = h.pts[b];
+            if (pa && pb) {
+              ctx.beginPath();
+              ctx.moveTo(pa[0] * W, pa[1] * H);
+              ctx.lineTo(pb[0] * W, pb[1] * H);
+              ctx.stroke();
+            }
+          }
+          h.pts.forEach((p, idx) => {
+            const r = TIPS.has(idx) ? 4.2 : 3;
+            ctx.beginPath();
+            ctx.arc(p[0] * W, p[1] * H, r, 0, Math.PI * 2);
+            ctx.fillStyle = h.fill;
+            ctx.fill();
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = h.line;
+            ctx.stroke();
+          });
+
+          if (opts.box) {
+            const pad = 18;
+            const bx = Math.max(4, minX * W - pad), by = Math.max(4, minY * H - pad);
+            const bw = Math.min(W - bx - 4, (maxX - minX) * W + pad * 2);
+            const bh = Math.min(H - by - 4, (maxY - minY) * H + pad * 2);
+            ctx.strokeStyle = "rgba(186, 230, 253, 0.9)";
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(bx, by, bw, bh);
+          }
+          ctx.restore();
+        }
+      }
+    }
+
+    function updateSentenceAndHistory(d) {
+      const words = d.words || [];
+      document.getElementById("glossLine").textContent =
+        words.length ? `Từ đơn: ${words.join(" · ")}` : "Từ đơn: (chưa có)";
+      document.getElementById("sentenceText").textContent =
+        d.sentence || "Hãy ký hoặc chọn mô phỏng nhanh để ghép câu...";
+      document.getElementById("sentenceSourceBadge").textContent =
+        `Tiếng Việt · ${d.sentence_source || "luật"}`;
+
+      const hist = d.history || [];
+      document.getElementById("historyCount").textContent = `${hist.length} mục`;
+      const histEl = document.getElementById("historyList");
+      if (!hist.length) {
+        histEl.innerHTML = `<div style="color: var(--muted); font-size: 13px; text-align: center; padding: 14px;">Chưa có từ nào được chốt.</div>`;
+      } else {
+        histEl.innerHTML = hist.map(item => `
+          <div class="history-item">
+            <div class="history-word"><i class="fa-regular fa-hand" style="color: var(--primary);"></i> ${item.word}</div>
+            <div class="history-meta">
+              <span class="history-conf">${Number(item.confidence).toFixed(1)}%</span>
+              <span class="history-time">${item.time}</span>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    async function sendAction(action, extra = {}) {
+      const res = await fetch("/api/action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, ...extra })
+      });
+      const data = await res.json();
+      updateSentenceAndHistory(data);
+    }
+
+    async function simulateWord(word) {
+      document.getElementById("currentWord").textContent = word;
+      document.getElementById("confPill").textContent = "Độ tin cậy 96.4%";
+      document.getElementById("confBar").style.width = "96.4%";
+      await sendAction("simulate", { word });
+    }
+
+    function speakCurrent() {
+      const text = document.getElementById("sentenceText").textContent;
+      if (!text || text.startsWith("Hãy ký")) return;
+      sendAction("speak");
+    }
+
+    async function loadInitial() {
+      const [stateRes, clsRes] = await Promise.all([fetch("/api/state"), fetch("/api/classes")]);
+      const state = await stateRes.json();
+      updateSentenceAndHistory(state);
+      document.getElementById("kpiVocab").textContent = `${state.num_classes || 80} từ`;
+      const clsData = await clsRes.json();
+      allClasses = clsData.classes || [];
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const q = (document.getElementById("vocabSearch").value || "").trim().toLowerCase();
+      const filtered = allClasses.filter(c =>
+        c.label.toLowerCase().includes(q) || (c.action_description || "").toLowerCase().includes(q)
+      );
+      document.getElementById("vocabCount").textContent = `${filtered.length} / ${allClasses.length} từ`;
+      document.getElementById("vocabGrid").innerHTML = filtered.map(c => `
+        <div class="vocab-card">
+          <div>
+            <div class="vocab-top">
+              <span class="vocab-word">${c.label}</span>
+              <span class="vocab-hand">${c.handedness === "2_tay" ? "2 tay" : "1 tay"}</span>
+            </div>
+            <div class="vocab-desc" style="margin-top: 6px;">${c.action_description || ""}</div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="practiceWord('${c.label.replace(/'/g, "\\'")}')">
+            <i class="fa-solid fa-bullseye"></i> Luyện tập từ này
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function practiceWord(word) {
+      const b = document.getElementById("practiceBanner");
+      b.style.display = "block";
+      b.innerHTML = `<i class="fa-solid fa-bullseye"></i> Đang luyện tập từ: "${word}"`;
+      switchTab("live");
+    }
+
+    loadInitial();
+  </script>
+</body>
+</html>
