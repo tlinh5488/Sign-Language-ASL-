@@ -549,6 +549,9 @@
       color: var(--muted);
     }
     .vocab-desc { font-size: 12.5px; color: var(--muted); }
+      .speak-wrap { display: flex; align-items: center; gap: 10px; }
+    .speak-status { font-size: 13px; color: var(--muted); max-width: 320px; text-align: right; }
+    .speak-status.error { color: #b4472f; }
   </style>
 </head>
 <body>
@@ -664,7 +667,10 @@
                 <button class="btn btn-sm" onclick="sendAction('pop')"><i class="fa-solid fa-delete-left"></i> Xóa từ</button>
                 <button class="btn btn-sm" onclick="sendAction('clear')"><i class="fa-regular fa-trash-can"></i> Xóa câu</button>
               </div>
-              <button class="btn btn-soft btn-sm" onclick="speakCurrent()"><i class="fa-solid fa-volume-high"></i> Đọc thành tiếng</button>
+              <div class="speak-wrap">
+                <span class="speak-status" id="speakStatus" role="status" aria-live="polite"></span>
+                <button class="btn btn-soft btn-sm" id="btnSpeak" onclick="speakCurrent()"><i class="fa-solid fa-volume-high"></i> Đọc thành tiếng</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1015,11 +1021,74 @@
       await sendAction("simulate", { word });
     }
 
-    function speakCurrent() {
-      const text = document.getElementById("sentenceText").textContent;
-      if (!text || text.startsWith("Hãy ký")) return;
-      sendAction("speak");
+    // Đọc câu thành tiếng NGAY TRÊN TRÌNH DUYỆT:
+    // 1) server tạo giọng neural tiếng Việt (mp3, cần mạng) -> trình duyệt phát;
+    // 2) không được thì dùng giọng tiếng Việt có sẵn của trình duyệt (Edge/Chrome);
+    // 3) không có giọng tiếng Việt nào thì báo rõ lý do (không đọc bằng giọng tiếng Anh).
+    let currentAudio = null;
+
+    function setSpeakStatus(msg, isError = false) {
+      const el = document.getElementById("speakStatus");
+      el.textContent = msg;
+      el.classList.toggle("error", isError);
     }
+
+    function vietnameseBrowserVoice() {
+      const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+      return voices.find(v => (v.lang || "").toLowerCase().startsWith("vi")) || null;
+    }
+
+    function speakWithBrowser(text) {
+      const voice = vietnameseBrowserVoice();
+      if (!voice) return false;
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.onend = () => setSpeakStatus("");
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+      return true;
+    }
+
+    async function speakCurrent() {
+      const text = document.getElementById("sentenceText").textContent.trim();
+      if (!text || text.startsWith("Hãy ký")) {
+        setSpeakStatus("Chưa có câu để đọc.", true);
+        return;
+      }
+      const btn = document.getElementById("btnSpeak");
+      btn.disabled = true;
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      setSpeakStatus("Đang tạo giọng đọc…");
+      try {
+        const res = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        if (!res.ok) {
+          let reason = `lỗi máy chủ ${res.status}`;
+          try { reason = (await res.json()).error || reason; } catch (_) {}
+          throw new Error(reason);
+        }
+        const url = URL.createObjectURL(await res.blob());
+        currentAudio = new Audio(url);
+        currentAudio.onended = () => { URL.revokeObjectURL(url); setSpeakStatus(""); };
+        await currentAudio.play();
+        setSpeakStatus("🔊 Đang đọc…");
+      } catch (err) {
+        if (speakWithBrowser(text)) {
+          setSpeakStatus("🔊 Đang đọc bằng giọng tiếng Việt của trình duyệt…");
+        } else {
+          setSpeakStatus(`🔇 Không đọc được: ${err.message} Trình duyệt cũng không có giọng tiếng Việt.`, true);
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
 
     async function loadInitial() {
       const [stateRes, clsRes] = await Promise.all([fetch("/api/state"), fetch("/api/classes")]);

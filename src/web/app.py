@@ -18,7 +18,7 @@ from typing import Any
 
 import cv2
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 import numpy as np
 import yaml
 
@@ -226,6 +226,25 @@ def create_app() -> FastAPI:
         with engine.lock:
             return JSONResponse(engine.state_payload())
 
+    @app.post("/api/tts")
+    async def api_tts(payload: dict[str, Any]) -> Response:
+        """Trả mp3 giọng đọc tiếng Việt của câu (hoặc câu hiện tại) để trình duyệt tự phát."""
+        from src.inference.tts import synthesize_mp3_bytes
+
+        text = str(payload.get("text") or "").strip()[:300]
+        if not text:
+            with engine.lock:
+                text = engine._sentence_payload()[0]
+        if not text:
+            return JSONResponse({"ok": False, "error": "Chưa có câu để đọc."}, status_code=400)
+        tts_cfg = dict(engine.cfg.get("tts") or {})
+        audio = await synthesize_mp3_bytes(text, voice=tts_cfg.get("voice", "vi-VN-HoaiMyNeural"),
+                                           rate=tts_cfg.get("rate", "+0%"), timeout=float(tts_cfg.get("timeout_sec", 10)))
+        if audio is None:
+            return JSONResponse({"ok": False, "error": "Không tạo được giọng neural (cần mạng Internet)."},
+                                status_code=503)
+        return Response(content=audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+
     @app.post("/api/action")
     def do_action(payload: dict[str, Any]) -> JSONResponse:
         act = str(payload.get("action", ""))
@@ -258,6 +277,7 @@ def create_app() -> FastAPI:
                     })
                     engine.history = engine.history[:20]
             elif act == "speak":
+                # Giữ để tương thích: phát qua loa của máy chạy server. Giao diện web dùng /api/tts.
                 sent, _ = engine._sentence_payload()
                 if sent:
                     engine.speaker.speak_async(sent)
