@@ -38,14 +38,15 @@ SYSTEM_PROMPT = """Bạn chuyển chuỗi TỪ KHÓA nhận diện được từ
 
 Quy tắc:
 - Dùng đủ TẤT CẢ từ khóa, giữ nguyên cách viết của chúng; không bỏ từ, không đổi sang từ đồng nghĩa, không thêm ý mới.
-- Người ký thường đặt thời gian lên trước và động từ về cuối: hãy sắp lại theo trật tự tiếng Việt (thời gian → chủ ngữ → động từ → tân ngữ).
+- Người ký thường đặt thời gian lên trước và động từ về cuối: hãy giữ ĐÚNG trật tự tiếng Việt: thời gian → chủ ngữ → động từ → tân ngữ → địa điểm.
 - Được thêm hư từ (là, đã, đang, sẽ, rồi, tới, về, ở, vào, nên, rất, và) và dấu câu.
-- Nếu câu thiếu chủ ngữ, thêm "tôi".
+- Nếu câu thiếu chủ ngữ, thêm "tôi" NGAY SAU trạng ngữ thời gian (nếu có) và TRƯỚC động từ. Tuyệt đối KHÔNG viết "Tôi buổi sáng..." hay đặt "tôi" trước từ chỉ thời gian.
 - Chỉ trả về đúng một câu, không giải thích, không ngoặc kép.
 
 Ví dụ:
 Từ khóa: sách | đọc | em -> Em đọc sách.
 Từ khóa: trường đại học | đi | buổi sáng -> Buổi sáng, tôi đi tới trường đại học.
+Từ khóa: buổi sáng | làm việc | chăm chỉ | công ty -> Buổi sáng, tôi làm việc chăm chỉ ở công ty.
 Từ khóa: mệt | muốn | nghỉ ngơi -> Tôi mệt nên muốn nghỉ ngơi."""
 
 
@@ -78,6 +79,12 @@ def _words(text: str) -> list[str]:
     return re.findall(r"[^\W\d_]+", text.lower())
 
 
+_LEADING_TIME_PHRASES: tuple[str, ...] = (
+    "buổi sáng", "buổi trưa", "buổi chiều", "buổi tối",
+    "bây giờ", "mùa xuân", "mùa hè", "mùa thu", "mùa đông",
+)
+
+
 def validate_llm_sentence(sentence: str, glosses: Sequence[str], rule_sentence: str,
                           *, default_subject: str | None = "tôi") -> bool:
     """Chặt: câu LLM phải chứa ĐỦ mọi từ đã nhận diện (đúng từng chữ), và chỉ được thêm hư từ
@@ -87,6 +94,12 @@ def validate_llm_sentence(sentence: str, glosses: Sequence[str], rule_sentence: 
     """
     if not sentence or len(sentence) > max(3 * len(rule_sentence), len(rule_sentence) + 40):
         return False
+    low = sentence.lower()
+    if default_subject:
+        subj = default_subject.lower()
+        # Không chấp nhận đặt "tôi" trước trạng ngữ thời gian ("Tôi buổi sáng ...")
+        if any(low.startswith(f"{subj} {tp}") for tp in _LEADING_TIME_PHRASES):
+            return False
     toks = _words(sentence)
     used = [False] * len(toks)
     gloss_words = [_words(clean_surface_word(g)) for g in glosses]
