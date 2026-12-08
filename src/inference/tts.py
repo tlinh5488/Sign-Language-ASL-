@@ -51,6 +51,42 @@ def play_audio_file(path: str | Path, timeout: float = 30.0) -> bool:
         return False
 
 
+_MP3_CACHE: dict[tuple[str, str, str], bytes] = {}
+
+
+async def synthesize_mp3_bytes(text: str, voice: str = "vi-VN-HoaiMyNeural", rate: str = "+0%",
+                               timeout: float = 10.0) -> bytes | None:
+    """Tạo giọng đọc tiếng Việt (mp3) để TRÌNH DUYỆT tự phát (giao diện web). ``None`` khi mất mạng/lỗi.
+
+    Có cache theo (câu, giọng, tốc độ): đọc lại cùng câu thì trả ngay.
+    """
+    key = (text, voice, rate)
+    if key in _MP3_CACHE:
+        return _MP3_CACHE[key]
+    try:
+        import edge_tts
+    except ImportError:
+        return None
+
+    async def _collect() -> bytes:
+        buf = bytearray()
+        async for chunk in edge_tts.Communicate(text, voice, rate=rate).stream():
+            if chunk.get("type") == "audio":
+                buf.extend(chunk["data"])
+        return bytes(buf)
+
+    try:
+        data = await asyncio.wait_for(_collect(), timeout)
+    except Exception:  # mất mạng, quá giờ, dịch vụ lỗi
+        return None
+    if not data:
+        return None
+    if len(_MP3_CACHE) > 64:
+        _MP3_CACHE.clear()
+    _MP3_CACHE[key] = data
+    return data
+
+
 class EdgeTTSBackend:
     """Giọng neural tiếng Việt (cần mạng)."""
 
