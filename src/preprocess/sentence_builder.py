@@ -543,7 +543,11 @@ def reconstruct_vietnamese_sentence(
                 tokens.append("về" if key in _HOME_PLACES else "tới")
                 after_move_place = True
                 completed_action_clause = True
-            elif _is_verb(prev_role) or prev_role in {"person", "role"}:
+            elif (
+                _is_verb(prev_role)
+                or prev_role in {"person", "role", "object"}
+                or _is_adj_or_feeling(prev_role)
+            ):
                 if prev_role == "person" and has_bay_gio and not has_predicate:
                     tokens.append("đang")
                 tokens.append("ở")
