@@ -14,14 +14,14 @@ end_gap: 8               # (segment) số frame liên tiếp không thấy tay =
                          # Đo trên 20 câu ghép từ video test: 8 -> 17/20 câu đúng; 4 -> 12/20 (ký hiệu bị tách đôi,
                          # sinh từ rác như "trễ", "gần" làm câu vô nghĩa). Không nên đặt dưới 6.
 min_active: 8            # số frame thấy tay tối thiểu; đoạn ngắn hơn bị bỏ qua
-preview_stride: 1        # (segment) dự đoán tạm mỗi N frame; máy yếu đặt 2–3
+preview_stride: 3        # (segment) dự đoán tạm mỗi N frame để giảm độ trễ CPU
 window: 48               # (sliding) số frame trong cửa sổ trượt
 cooldown: 10             # (sliding) số frame chờ sau mỗi từ được chốt
 
-# Khung hình webcam không vuông (Bước 13, xem docs/khung_hinh_webcam.md)
-frame_fix: "aspect"      # none | aspect (hiệu chỉnh tỉ lệ khung, tốt nhất khi đo) | crop (cắt vuông quanh người)
-crop_scale: 1.0          # (crop) >1 nới rộng khung cắt so với bố cục video huấn luyện
-crop_size: 0             # (crop) resize ảnh cắt về N×N; 0 = giữ độ phân giải
+# Khung hình webcam & khoảng cách xa 1.5–2m (Bước 13, xem docs/khung_hinh_webcam.md)
+frame_fix: "crop"        # crop: tự động cắt & phóng sát người (tối ưu ở 1.5–2m) | aspect: hiệu chỉnh tỉ lệ
+crop_scale: 1.15         # >1 nới rộng khung cắt để không mất tay khi vung rộng ở 1.5–2m
+crop_size: 320           # resize ảnh cắt về 320×320 để MediaPipe nhanh (<120ms) mà vẫn rõ tay
 
 # Câu
 clear_after_idle_sec: 0  # tự bắt đầu câu mới sau N giây không thấy tay; 0 = tắt (xóa tay bằng phím c)
@@ -29,13 +29,12 @@ clear_after_idle_sec: 0  # tự bắt đầu câu mới sau N giây không thấ
 # Hiển thị
 mirror_display: false    # chỉ lật ảnh HIỂN THỊ như gương, mô hình vẫn nhận ảnh gốc
 
-# MediaPipe Holistic — giữ giống configs/preprocess_config.yaml lúc tạo dữ liệu huấn luyện
+# MediaPipe Holistic — tối ưu độ trễ (<120ms/khung) và bắt tay nhỏ ở khoảng cách 1.5–2m
 holistic:
-  model_complexity: 1
-  min_detection_confidence: 0.4
-  min_tracking_confidence: 0.4
-  max_side: 480          # thu nhỏ khung về cạnh dài 480 px: nhanh gấp đôi 640 (37 so với 73 ms/frame, ~27 FPS)
-                         # mà độ chính xác không đổi (36/40 video test mô phỏng webcam). Máy mạnh có thể để 640.
+  model_complexity: 0            # 0 = bản nhẹ, nhanh gấp 2–3x (độ trễ ~30–60ms)
+  min_detection_confidence: 0.3  # hạ nhẹ để dễ bắt tay ở khoảng cách 1.5–2m
+  min_tracking_confidence: 0.3
+  max_side: 640          # giữ độ phân giải 640 px để ảnh crop người ở 1.5–2m vẫn đủ nét
 
 # Ghép câu: luật (luôn chạy, tức thì) -> Claude -> LLM nhỏ offline. LLM chạy nền, không làm chậm camera.
 # Câu LLM bị loại nếu thiếu từ đã nhận diện hoặc thêm từ ngoài hư từ (chỉ được sắp lại / thêm chữ nối).

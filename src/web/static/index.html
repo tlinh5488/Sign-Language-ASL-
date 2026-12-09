@@ -804,12 +804,21 @@
 
         const proto = location.protocol === "https:" ? "wss:" : "ws:";
         ws = new WebSocket(`${proto}//${location.host}/ws/recognize`);
-        ws.onopen = () => requestAnimationFrame(sendLoop);
+        ws.onopen = () => {
+          ws.binaryType = "arraybuffer";
+          requestAnimationFrame(sendLoop);
+        };
         ws.onmessage = (ev) => {
           sending = false;
-          const data = JSON.parse(ev.data);
-          handleRecognitionResult(data);
+          try {
+            const data = JSON.parse(ev.data);
+            handleRecognitionResult(data);
+          } catch (err) {
+            console.error("WS parse/render error:", err);
+          }
+          if (running && !paused) requestAnimationFrame(sendLoop);
         };
+        ws.onerror = () => { sending = false; };
         ws.onclose = () => { sending = false; };
       } catch (err) {
         alert("Không mở được camera trình duyệt: " + err.message);
@@ -841,15 +850,27 @@
 
     function sendLoop() {
       if (!running || paused) return;
-      if (ws && ws.readyState === WebSocket.OPEN && !sending && video.videoWidth > 0) {
-        const w = 480, h = Math.round((video.videoHeight / video.videoWidth) * 480);
-        capCanvas.width = w;
-        capCanvas.height = h;
-        capCtx.drawImage(video, 0, 0, w, h);
-        sending = true;
-        ws.send(capCanvas.toDataURL("image/jpeg", 0.72));
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        setTimeout(() => { if (running && !paused) requestAnimationFrame(sendLoop); }, 100);
+        return;
       }
-      setTimeout(() => { if (running && !paused) requestAnimationFrame(sendLoop); }, 35);
+      if (video.videoWidth === 0 || sending) {
+        setTimeout(() => { if (running && !paused) requestAnimationFrame(sendLoop); }, 30);
+        return;
+      }
+      const w = 640, h = Math.round((video.videoHeight / video.videoWidth) * 640);
+      capCanvas.width = w;
+      capCanvas.height = h;
+      capCtx.drawImage(video, 0, 0, w, h);
+      sending = true;
+      capCanvas.toBlob((blob) => {
+        if (blob && ws && ws.readyState === WebSocket.OPEN) {
+          ws.send(blob);
+        } else {
+          sending = false;
+          setTimeout(() => { if (running && !paused) requestAnimationFrame(sendLoop); }, 30);
+        }
+      }, "image/jpeg", 0.65);
     }
 
     function handleRecognitionResult(d) {
@@ -1093,6 +1114,12 @@
     async function loadInitial() {
       const [stateRes, clsRes] = await Promise.all([fetch("/api/state"), fetch("/api/classes")]);
       const state = await stateRes.json();
+      if (state.frame_fix) {
+        frameFix = state.frame_fix;
+        const btn = document.getElementById("togCrop");
+        btn.innerHTML = `<i class="fa-solid fa-crop-simple"></i> Chế độ: ${frameFix}`;
+        btn.classList.toggle("active", frameFix === "crop");
+      }
       updateSentenceAndHistory(state);
       document.getElementById("kpiVocab").textContent = `${state.num_classes || 80} từ`;
       const clsData = await clsRes.json();
