@@ -48,26 +48,39 @@ def _load_class_metadata() -> list[dict[str, Any]]:
     return list(payload.get("classes", []))
 
 
-def _extract_vis_landmarks(results: Any) -> dict[str, Any]:
-    """Trích tọa độ [0..1] gọn nhẹ cho Canvas frontend (không gửi điểm khuôn mặt)."""
-    out: dict[str, Any] = {"pose": {}, "left_hand": None, "right_hand": None}
+def _extract_vis_landmarks(
+    results: Any,
+    crop_box: Any = None,
+    orig_w: int = 1,
+    orig_h: int = 1,
+) -> dict[str, Any]:
+    """Trích tọa độ [0..1] theo khung ảnh gốc cho Canvas frontend (không gửi điểm khuôn mặt)."""
+    out: dict[str, Any] = {"pose": {}, "left_hand": None, "right_hand": None, "crop_box": None}
+    if crop_box is not None and orig_w > 0 and orig_h > 0:
+        out["crop_box"] = [
+            round(float(crop_box.x0) / orig_w, 4),
+            round(float(crop_box.y0) / orig_h, 4),
+            round(float(crop_box.size) / orig_w, 4),
+            round(float(crop_box.size) / orig_h, 4),
+        ]
+
+    def _map_pt(x: float, y: float) -> list[float]:
+        if crop_box is not None and orig_w > 0 and orig_h > 0:
+            x = (float(crop_box.x0) + float(x) * float(crop_box.size)) / orig_w
+            y = (float(crop_box.y0) + float(y) * float(crop_box.size)) / orig_h
+        return [round(float(x), 4), round(float(y), 4)]
+
     if results is None:
         return out
     if results.pose_landmarks:
         lms = results.pose_landmarks.landmark
         for idx in _UPPER_POSE_IDX:
             if idx < len(lms) and getattr(lms[idx], "visibility", 1.0) >= 0.35:
-                out["pose"][str(idx)] = [round(float(lms[idx].x), 4), round(float(lms[idx].y), 4)]
+                out["pose"][str(idx)] = _map_pt(lms[idx].x, lms[idx].y)
     if results.left_hand_landmarks:
-        out["left_hand"] = [
-            [round(float(lm.x), 4), round(float(lm.y), 4)]
-            for lm in results.left_hand_landmarks.landmark
-        ]
+        out["left_hand"] = [_map_pt(lm.x, lm.y) for lm in results.left_hand_landmarks.landmark]
     if results.right_hand_landmarks:
-        out["right_hand"] = [
-            [round(float(lm.x), 4), round(float(lm.y), 4)]
-            for lm in results.right_hand_landmarks.landmark
-        ]
+        out["right_hand"] = [_map_pt(lm.x, lm.y) for lm in results.right_hand_landmarks.landmark]
     return out
 
 
@@ -163,6 +176,7 @@ class DemoEngine:
         with self.lock:
             runner = self._ensure_runner()
             frame_dict, results, _ = runner.process(bgr)
+            crop_box = runner.cropper.box if runner.cropper is not None else None
             res = self.predictor.step(frame_dict)
             if res.committed_word:
                 self.history.insert(0, {
@@ -186,7 +200,7 @@ class DemoEngine:
                 if int(i) < len(self.predictor.class_names)
             ]
 
-        vis_lm = _extract_vis_landmarks(results)
+        vis_lm = _extract_vis_landmarks(results, crop_box, bgr.shape[1], bgr.shape[0])
         hand_pts = (21 if vis_lm["left_hand"] else 0) + (21 if vis_lm["right_hand"] else 0)
         pose_pts = len(vis_lm["pose"])
         return {
@@ -294,11 +308,20 @@ def create_app() -> FastAPI:
         await ws.accept()
         try:
             while True:
-                msg = await ws.receive_text()
+                pkt = await ws.receive()
+                if pkt.get("type") == "websocket.disconnect":
+                    break
+                raw_bytes = pkt.get("bytes")
+                if raw_bytes:
+                    result = engine.process_jpeg_bytes(raw_bytes)
+                    await ws.send_json(result)
+                    continue
+                msg = pkt.get("text")
+                if not msg:
+                    continue
                 if msg.startswith("data:image"):
                     _, b64 = msg.split(",", 1)
-                    raw = base64.b64decode(b64)
-                    result = engine.process_jpeg_bytes(raw)
+                    result = engine.process_jpeg_bytes(base64.b64decode(b64))
                     await ws.send_json(result)
                 else:
                     try:
