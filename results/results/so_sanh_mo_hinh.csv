@@ -1,0 +1,4 @@
+﻿Mô hình,Accuracy,Macro-F1
+LSTM,0.8118,0.8126
+BiLSTM,0.8803,0.8844
+BiGRU,0.8961,0.901
