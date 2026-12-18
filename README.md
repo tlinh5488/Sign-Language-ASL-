@@ -140,7 +140,6 @@ python scripts/export_onnx.py --checkpoint artifacts/final/best_model.pt
 
 =======
 ### Bước 4: Chạy kiểm thử tự động
->>>>>>> ba378ab72955108bc1e4525e4be8b7b4b3f4dc16
 
 ```powershell
 pytest -v
