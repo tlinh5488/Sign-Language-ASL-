@@ -132,7 +132,7 @@ python -m src.train.train --config configs/train_config.yaml --epochs 2 --limit 
 
 # (Tùy chọn) Xuất lại file ONNX và kiểm tra sai số với PyTorch
 python scripts/export_onnx.py --checkpoint artifacts/final/best_model.pt
->>>>>>> ba378ab72955108bc1e4525e4be8b7b4b3f4dc16
+
 ```
 
 ---
